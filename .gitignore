@@ -1,0 +1,20 @@
+# the client's originals: photos, films and the print files of the menu
+Broc'n Broll
+menu bar new.pdf
+menu food new design.pdf
+media-src/
+
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+*.log
+.DS_Store
+.env*.local
+.impeccable/review/
+.impeccable/mocks/
+
+# generated from content/site.json by "npm run content:export"
+brocnbroll-content.xlsx
+.content-import.json

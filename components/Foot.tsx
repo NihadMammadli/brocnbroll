@@ -1,0 +1,44 @@
+import { contact, LOCALE, ROOT, words, type Lang } from '@/content';
+import { asset } from '@/lib/paths';
+import { Art } from './Art';
+
+export function Foot({ lang }: { lang: Lang }) {
+  const t = words(lang);
+  const c = contact(lang);
+  return (
+    <footer className="foot">
+      <Art name="wordmark" className="foot__word" label={t('brand.name')} />
+      <p>
+        {c.street}
+        <br />
+        {c.town}
+      </p>
+      <p>
+        <a href={c.tel}>{c.phone}</a>
+        <a href={`mailto:${c.email}`}>{c.email}</a>
+      </p>
+      <p>
+        {c.social.map((s) => (
+          <a key={s.name} href={s.url} target="_blank" rel="noopener">
+            {s.name}
+          </a>
+        ))}
+      </p>
+      <p>
+        <a href={asset(`${ROOT[lang]}menu/`)}>{t('nav.menu')}</a>
+        {(['en', 'nl'] as const).filter((l) => l !== lang).map((l) => (
+          <a key={l} href={asset(ROOT[l])} hrefLang={LOCALE[l]} lang={LOCALE[l]}>
+            {l === 'en' ? 'English' : 'Nederlands'}
+          </a>
+        ))}
+      </p>
+      {t('footer.credit') && (
+        <p className="foot__credit">
+          <a href="https://damla-group.com" target="_blank" rel="noopener">
+            {t('footer.credit')}
+          </a>
+        </p>
+      )}
+    </footer>
+  );
+}

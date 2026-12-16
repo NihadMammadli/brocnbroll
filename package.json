@@ -1,0 +1,34 @@
+{
+  "name": "brocnbroll",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Broc'n Broll, Belgian restaurant and vintage bar in Antwerp. Next.js static export, EN and NL.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "node scripts/content-check.mjs && next build && node scripts/postbuild.mjs",
+    "start": "serve out -l 3000",
+    "typecheck": "next typegen && tsc --noEmit",
+    "content:check": "node scripts/content-check.mjs",
+    "content:export": "node scripts/content-export.mjs",
+    "content:update": "node scripts/content-import.mjs",
+    "images": "node scripts/images.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "exceljs": "^4.4.0",
+    "serve": "^14.2.8",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3"
+  }
+}

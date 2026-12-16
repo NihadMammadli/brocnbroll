@@ -1,0 +1,53 @@
+# Broc'n Broll on the shared Hetzner server, beside Damla Group.
+#
+# Traefik (run by Dokploy) already owns ports 80/443 and issues Let's Encrypt
+# certificates, so this publishes no ports: it joins Traefik's network and
+# describes its routes in labels. Lives at /opt/brocnbroll on the server; CI only
+# ever replaces /opt/brocnbroll/site.
+#
+#   cd /opt/brocnbroll && docker compose up -d
+
+services:
+  web:
+    image: nginx:1.27-alpine
+    container_name: brocnbroll-web
+    restart: unless-stopped
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - dokploy-network
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=dokploy-network
+      - traefik.http.services.brocnbroll.loadbalancer.server.port=80
+
+      # https://brocnbroll.be: the site
+      - traefik.http.routers.brocnbroll.rule=Host(`brocnbroll.be`)
+      - traefik.http.routers.brocnbroll.entrypoints=websecure
+      - traefik.http.routers.brocnbroll.tls.certresolver=letsencrypt
+      - traefik.http.routers.brocnbroll.service=brocnbroll
+
+      # http → https (middleware defined by Dokploy)
+      - traefik.http.routers.brocnbroll-http.rule=Host(`brocnbroll.be`)
+      - traefik.http.routers.brocnbroll-http.entrypoints=web
+      - traefik.http.routers.brocnbroll-http.middlewares=redirect-to-https@file
+      - traefik.http.routers.brocnbroll-http.service=brocnbroll
+
+      # www.brocnbroll.be, http or https → https://brocnbroll.be, path kept
+      - traefik.http.middlewares.brocnbroll-tomain.redirectregex.regex=^https?://www\.brocnbroll\.be/(.*)
+      - traefik.http.middlewares.brocnbroll-tomain.redirectregex.replacement=https://brocnbroll.be/$${1}
+      - traefik.http.middlewares.brocnbroll-tomain.redirectregex.permanent=true
+      - traefik.http.routers.brocnbroll-www.rule=Host(`www.brocnbroll.be`)
+      - traefik.http.routers.brocnbroll-www.entrypoints=websecure
+      - traefik.http.routers.brocnbroll-www.tls.certresolver=letsencrypt
+      - traefik.http.routers.brocnbroll-www.middlewares=brocnbroll-tomain
+      - traefik.http.routers.brocnbroll-www.service=brocnbroll
+      - traefik.http.routers.brocnbroll-www-http.rule=Host(`www.brocnbroll.be`)
+      - traefik.http.routers.brocnbroll-www-http.entrypoints=web
+      - traefik.http.routers.brocnbroll-www-http.middlewares=brocnbroll-tomain
+      - traefik.http.routers.brocnbroll-www-http.service=brocnbroll
+
+networks:
+  dokploy-network:
+    external: true
