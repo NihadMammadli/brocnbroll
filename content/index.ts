@@ -1,7 +1,7 @@
 import images from './images.json';
 import site from './site.json';
 import { parseAllergens, parsePrice } from './registry.mjs';
-import { media, mediaFilm } from '@/lib/paths';
+import { media } from '@/lib/paths';
 
 export type Lang = 'en' | 'nl';
 export const LANGS: Lang[] = ['en', 'nl'];
@@ -53,10 +53,9 @@ export type Dish = {
   prices: { size: string; amount: number; label: string }[];
   allergens: string[];
   picture: Picture | null;
-  film?: string;
   home: string;
 };
-export type Section = { id: string; name: string; side: 'food' | 'drinks'; note: string; dishes: Dish[] };
+export type Section = { id: string; name: string; side: 'food' | 'drinks'; icon: string; note: string; dishes: Dish[] };
 
 export function menu(lang: Lang): Section[] {
   const pick = (en: string, nl: string) => (lang === 'nl' && nl) || en;
@@ -66,6 +65,7 @@ export function menu(lang: Lang): Section[] {
       id: slug(s.en),
       name: pick(s.en, s.nl),
       side: s.side as 'food' | 'drinks',
+      icon: s.icon,
       note: pick(s.noteEn, s.noteNl),
       dishes: site.menu
         .filter((m) => m.section === s.en)
@@ -76,7 +76,6 @@ export function menu(lang: Lang): Section[] {
           prices: (parsePrice(m.price) ?? []).map((p: { size: string; amount: number }) => ({ ...p, label: money.format(p.amount) })),
           allergens: parseAllergens(m.allergens),
           picture: m.picture ? picture(m.picture) : null,
-          film: film(m.picture),
           home: m.home,
         })),
     }))
@@ -89,18 +88,8 @@ export const hours = site.hours;
 export const house = (lang: Lang) =>
   site.house.flatMap((h) => {
     const pic = picture(h.picture, lang === 'nl' ? h.altNl : h.altEn);
-    return pic ? [{ title: h[lang], text: lang === 'nl' ? h.textNl : h.textEn, picture: pic }] : [];
+    return pic ? [{ title: h[lang], text: lang === 'nl' ? h.textNl : h.textEn, frame: h.frame, picture: pic }] : [];
   });
-
-/** The single photographs: 'mission', 'mussels', 'visit', 'close'. null when there is none. */
-export function photo(lang: Lang, place: string) {
-  const p = site.photos.find((x) => x.place === place);
-  return p?.picture ? picture(p.picture, lang === 'nl' ? p.altNl : p.altEn) : null;
-}
-
-/** A dish whose picture has a short film: it plays once, then rests on the picture. */
-const FILMS: Record<string, string> = { 'stew-pour': 'stew.mp4', 'beer-pour': 'beer.mp4' };
-export const film = (name: string) => (FILMS[name] ? mediaFilm(FILMS[name]) : undefined);
 
 /* ---------------------------------------------------------------- contact */
 export function contact(lang: Lang) {

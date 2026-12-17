@@ -1,4 +1,3 @@
-import { Page } from '@/components/Page';
 import { Shell } from '@/components/Shell';
 import { asset } from '@/lib/paths';
 import { words } from '@/content';
@@ -11,11 +10,10 @@ export default function NotFound() {
   return (
     <Shell lang="en" page="none">
       <div className="lost">
-        <h1>{t('a11y.notFound')}</h1>
-        <a className="btn" href={asset('/')}>
-          {t('a11y.notFoundButton')}
+        <h1 className="display display--xl">{t('a11y.notFound')}</h1>
+        <a className="oval" href={asset('/')}>
+          <span>{t('a11y.notFoundButton')}</span>
         </a>
-        <Page />
       </div>
     </Shell>
   );

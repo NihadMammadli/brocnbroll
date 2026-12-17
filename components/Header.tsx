@@ -1,18 +1,18 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Art, Icon } from './Art';
+import { Art, CardFrame, Icon } from './Art';
 
 type Props = {
   root: string;
   links: { href: string; label: string }[];
-  book: { href: string; label: string; short: string };
+  book: { href: string; label: string };
   tel: { href: string; label: string };
   langs: { code: string; hrefLang: string; href: string; name: string; current: boolean }[];
   ui: { nav: string; home: string; open: string; close: string; language: string };
 };
 
-/** Always there, always the same: where am I, how do I call, how do I book. */
+/** The lintel over the door: always there, always the same three ways on. */
 export function Header({ root, links, book, tel, langs, ui }: Props) {
   const [open, setOpen] = useState(false);
   const sheet = useRef<HTMLDialogElement>(null);
@@ -36,6 +36,7 @@ export function Header({ root, links, book, tel, langs, ui }: Props) {
   return (
     <header className="lintel">
       <a className="lintel__home" href={root} aria-label={ui.home}>
+        <Art name="monogram" />
         <Art name="wordmark" className="lintel__word" />
       </a>
       <nav className="lintel__nav" aria-label={ui.nav}>
@@ -51,9 +52,8 @@ export function Header({ root, links, book, tel, langs, ui }: Props) {
           <Icon name="phone" />
           <span>{tel.label}</span>
         </a>
-        <a className="btn btn--small" href={book.href} target="_blank" rel="noopener" aria-label={book.label}>
-          <span className="wide">{book.label}</span>
-          <span className="short">{book.short}</span>
+        <a className="oval oval--small" href={book.href} target="_blank" rel="noopener">
+          <span>{book.label}</span>
         </a>
         <button type="button" className="lintel__more" aria-label={ui.open} aria-expanded={open} onClick={() => setOpen(true)}>
           <Icon name="menu" />
@@ -61,6 +61,7 @@ export function Header({ root, links, book, tel, langs, ui }: Props) {
       </div>
 
       <dialog ref={sheet} className="sheet" aria-label={ui.nav} onClose={() => setOpen(false)}>
+        <CardFrame />
         <button type="button" className="sheet__close" aria-label={ui.close} onClick={() => setOpen(false)}>
           <Icon name="close" />
         </button>
@@ -71,8 +72,8 @@ export function Header({ root, links, book, tel, langs, ui }: Props) {
             </a>
           ))}
         </nav>
-        <a className="btn" href={book.href} target="_blank" rel="noopener">
-          {book.label}
+        <a className="oval" href={book.href} target="_blank" rel="noopener">
+          <span>{book.label}</span>
         </a>
         <a className="sheet__tel" href={tel.href}>
           {tel.label}

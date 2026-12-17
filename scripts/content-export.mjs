@@ -61,7 +61,7 @@ function open(cell, value, wrap) {
     ['p', '1.  Type only in the white cells. The coloured ones are labels and are locked.'],
     ['p', '2.  Do not rename the tabs or change the columns. Adding and removing rows is fine.'],
     ['p', '3.  To leave something out, empty the cell. The website leaves that part out and never shows a gap.'],
-    ['p', '4.  Words between *stars* in a heading get the accent colour: A cosy spot in the *centre of Antwerp*'],
+    ['p', '4.  Words between *stars* in a heading appear in the curly handwriting of your logo: Our *menu*'],
     ['p', '5.  For a new line inside a cell, hold Alt and press Enter.'],
     ['t', 'The menu'],
     ['p', 'One row is one dish or drink. The first column says which section it belongs to. New sections go on the "Menu sections" tab.'],

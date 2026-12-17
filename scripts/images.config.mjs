@@ -1,45 +1,51 @@
 /**
  * Every picture the site ships, and how it is cut from its master.
  *
- * The masters live in media-src/ and are not in git.
+ * The masters live in media-src/ and are not in git. The cut-out objects, the
+ * door roses and the room's depth map were made from the client's photographs
+ * and menu PDF with the scripts in scripts/masters/.
  *
  * widths  which sizes to write. Never wider than the master.
  * aspect  width ÷ height to cut to. Leave out to keep the master's shape.
- * crop    [left, top, width, height] as parts of the whole, instead of aspect.
  * focus   [x, y] from 0 to 1: which part to keep when cutting.
- * tone    two colours: the picture is redrawn between them, dark to light.
  * origin  where the picture came from, written into the file itself.
  */
-const OWN = "Client's own photograph, November 2026";
-/* one quiet grade for every photograph, so that phone pictures taken under
-   different lamps look like one series */
-const photo = (name, focus = [0.5, 0.5], aspect = 0.75, widths = [480, 800, 1200, 1600]) => ({ name, src: `photos/${name}.jpg`, widths, aspect, focus, grade: true, quality: 80, origin: OWN });
-const burger = (name) => ({ name, src: `burgers/${name}.png`, widths: [360, 720, 960], quality: 82, origin: "Client's printed menu, 3 December 2026" });
-const door = (name, src, widths) => ({ name, src: `doors/${src}.png`, widths, quality: 90, origin: 'Rendered in 3D for this site, after the client\'s own rose-painted doors' });
+const photo = (name, focus = [0.5, 0.5], aspect = 0.75) => ({
+  name, src: `photos/${name}.jpg`, widths: [480, 800, 1200], aspect, focus, origin: "Client's own photograph, November 2026",
+});
+const object = (name, widths = [360, 720]) => ({
+  name, src: `objects/${name}.png`, widths, origin: "Cut out of the client's own photograph, November 2026",
+});
+const fromMenu = (dir, widths) => (name) => ({
+  name, src: `${dir}/${name}.png`, widths, origin: "Client's printed menu, 3 December 2026",
+});
 
 export const RECIPES = [
-  door('door-tall', 'door-tall', [720, 1080, 1440]),
-  door('door-wide', 'door-wide', [1280, 1920, 2560]),
-  { ...door('door-close', 'door-close', [900, 1400, 2100]), crop: [0.127, 0, 0.75, 1] },   // the doors alone, without the stone beside them
-  /* exactly what the last frame of each door film shows, so one becomes the other unseen */
-  { name: 'room-tall', src: 'room-full-quiet.jpg', widths: [720, 1080, 1440], crop: [0.217, 0.0755, 0.566, 0.849], quality: 80, origin: OWN },
-  { name: 'room-wide', src: 'room-full-quiet.jpg', widths: [1280, 1920, 2400], crop: [0.0958, 0.3694, 0.8085, 0.3411], quality: 80, origin: OWN },
-  { name: 'paper', src: 'wallpaper-tile.png', widths: [940], tone: ['#341012', '#481819'], quality: 93, origin: "The wallpaper on the client's own wall, redrawn in two shades of burgundy" },
+  { name: 'roses', src: 'mural.png', widths: [600, 1100], quality: 78, origin: "The client's own painted doors, straightened from a photograph, November 2026" },
+  { name: 'boards', src: 'boards.png', widths: [238], quality: 70, origin: "The client's own doors, November 2026" },
+  { name: 'room', src: 'room.jpg', widths: [900, 1800], quality: 72, origin: "Client's own photograph, November 2026" },
+  { name: 'room-depth', src: 'room-depth.png', widths: [480], quality: 80, origin: 'Depth map computed from the room photograph' },
 
+  photo('street', [0.45, 0.55]),
   photo('dining-room', [0.5, 0.45]),
   photo('fireplace', [0.5, 0.6]),
-  photo('armchair', [0.45, 0.6]),
   photo('bar', [0.5, 0.5]),
-  photo('table', [0.5, 0.5]),
+  photo('armchair', [0.45, 0.6]),
   photo('glass-roof', [0.5, 0.4]),
-  photo('paintings', [0.5, 0.5]),
   photo('sofa', [0.4, 0.55]),
-  photo('street', [0.45, 0.55], 0.8),
-  photo('fire-table', [0.5, 0.95], 0.8),
-  photo('ribs', [0.5, 0.5], 0.8),
-  photo('stew', [0.5, 0.5], 0.8),
-  { name: 'stew-pour', src: 'photos/stew-end.png', widths: [480, 800, 1080], quality: 82, origin: "Frame of the client's own film, November 2026" },
-  { name: 'beer-pour', src: 'photos/beer-end.png', widths: [480, 800, 1080], quality: 82, origin: "Frame of the client's own film, November 2026" },
+  { name: 'wallpaper', src: 'wallpaper-tile.png', widths: [760], quality: 66, origin: "The wallpaper on the client's own wall, made to repeat, November 2026" },
 
-  ...['ardennes', 'black-angus-tennessee', 'chilli', 'smash', 'roquefort', 'pulled-pork', 'cheesy-melt', 'chicken-avocado', 'veggie', 'fish-burger'].map(burger),
+  object('frame', [420, 840]),
+  object('clock', [420, 840]),
+  object('clock-weight', [180]),
+  object('goat', [480, 960]),
+  object('chandelier', [480, 960]),
+  object('lamp', [360, 720]),
+  object('squirrel', [320]),
+  object('stew', [560, 1100]),
+  object('ribs', [480, 900]),
+  object('burger-pan', [560, 1100]),
+
+  ...['ardennes', 'black-angus-tennessee', 'chilli', 'smash', 'roquefort', 'pulled-pork', 'cheesy-melt', 'chicken-avocado', 'veggie', 'fish-burger'].map(fromMenu('burgers', [320, 720])),
+  ...['mayonnaise', 'ketchup', 'truffle-mayonnaise', 'barbecue', 'tartare', 'blue-cheese', 'burger-sauce', 'sriracha', 'sriracha-mayo', 'vegan-mayonnaise'].map(fromMenu('sauces', [160])),
 ];

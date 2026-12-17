@@ -1,19 +1,18 @@
-import { allergens, menu, words, type Lang } from '@/content';
+import { allergens, menu, picture, words, type Lang } from '@/content';
 import { MenuBoard } from './MenuBoard';
-import { Page } from './Page';
+import { Photo } from './Photo';
 import { Rich } from './Rich';
 
 export function MenuPage({ lang }: { lang: Lang }) {
   const t = words(lang);
   return (
     <div className="menupage">
-      <header className="menupage__head damask">
-        <h1>
+      <header className="menupage__head">
+        <Photo picture={picture('roses')} sizes="34vw" className="menupage__roses menupage__roses--l" priority decorative />
+        <Photo picture={picture('roses')} sizes="34vw" className="menupage__roses menupage__roses--r" priority decorative />
+        <h1 className="display display--xl">
           <Rich>{t('menu.title')}</Rich>
         </h1>
-        <p>
-          <a href="#allergens">{t('menu.key')}</a>
-        </p>
       </header>
       <MenuBoard
         sections={menu(lang)}
@@ -30,7 +29,6 @@ export function MenuPage({ lang }: { lang: Lang }) {
           label: t('a11y.allergens'),
         }}
       />
-      <Page />
     </div>
   );
 }

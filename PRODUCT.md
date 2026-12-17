@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Next.js (App Router) + TypeScript, static export, no animation library. The user asked
+Next.js (App Router) + TypeScript, static export, GSAP for motion. The user asked
 for Next.js, and for every word to be editable from an Excel workbook the client
 fills in, as on KERA. No CMS, no backend. Pictures will move to an object store,
 either RustFS on the Damla server or Cloudflare R2, so their address has to be one
@@ -16,12 +16,7 @@ setting.
 
 ## Users
 
-Mostly people of 30 to 50 and older: couples, elderly couples, middle-aged friends.
-They want a pleasant evening, not a show. They read before they click, they expect
-things to be where they look for them, and some of them carry an older phone (the
-user named the iPhone X and XS).
-
-They are people deciding where to eat or drink in the old centre of Antwerp, mostly on a
+People deciding where to eat or drink in the old centre of Antwerp, mostly on a
 phone, often while already standing near the Cathedral or Grote Markt:
 
 1. **Visitors to the city**, reading English. They want to know what it is, what it
@@ -101,12 +96,10 @@ never completed or corrected by guesswork.
   category ovals, the drink drawings, and typewriter lists on the bar card.
 - "Belgian Cuisine | Vintage Bar" is the line under the wordmark.
 - The user's reference for ambition is KERA: a site with its own unmistakable
-  aesthetic. It should match that level and look nothing like it.
-- **Restraint.** The first draft (11 December 2026) was rejected as too much: too
-  pink, too flowery, too many moving things, "childish" and "cheap". Gone for good:
-  swinging frames, the lampshade fringe, cut-out objects (goat, squirrel,
-  chandelier, clock, stew, ribs), drawn mussels, cartoon beer, scroll scenes.
-- A link to a section goes to that section, without playing what lies between.
+  aesthetic and complex, flowing animation. It should match that level and look
+  nothing like it.
+- The photographs are mainly inspiration. They may appear in parts of the page,
+  such as a carousel.
 
 ## Evidence on Hand
 
@@ -132,9 +125,7 @@ never completed or corrected by guesswork.
 
 ## Accessibility & Inclusion
 
-Phone first, one-handed, often outdoors. It has to run without a stutter on an
-iPhone X. Body text is 18 px and buttons are at least 44 px tall, because many
-readers are over 50. Allergens must be findable and filterable.
-Motion has a complete, still equivalent for visitors who ask for reduced motion or
-have no JavaScript. Contrast meets WCAG 2.2 AA in both
+Phone first, one-handed, often outdoors. Allergens must be findable and filterable.
+All scroll-driven motion needs a complete, static equivalent for visitors who ask
+for reduced motion or have no JavaScript. Contrast meets WCAG 2.2 AA in both
 languages.

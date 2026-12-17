@@ -1,22 +1,19 @@
 import type { Metadata, Viewport } from 'next';
-import { Jost, Viaoda_Libre } from 'next/font/google';
+import { Courier_Prime, Pinyon_Script, Voltaire } from 'next/font/google';
 import { contact, LANGS, LOCALE, ROOT, words, type Lang } from '@/content';
 import { NOINDEX, SITE_URL, asset, media } from '@/lib/paths';
 import { Foot } from './Foot';
 import { Header } from './Header';
 
-/* headings with the thick and thin strokes of the wordmark; a clear sans from the same years for reading */
-const display = Viaoda_Libre({ weight: '400', subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-display' });
-const text = Jost({ weight: ['400', '500'], subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-text' });
+/* the capitals of the printed menu, the handwriting of the logo, the typewriter of the bar card */
+const deco = Voltaire({ weight: '400', subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-deco' });
+const hand = Pinyon_Script({ weight: '400', subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-hand' });
+const type = Courier_Prime({ weight: ['400', '700'], subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-type' });
 
-/**
- * Before the first paint: .motion when the visitor welcomes it, and .arrive when
- * this is also their first page here, so that the doors are what they see first.
- * Both are taken back if the code never comes.
- */
-const MOTION = `(function(){try{var d=document.documentElement,c=d.classList;if(!matchMedia('(prefers-reduced-motion: no-preference)').matches)return;c.add('motion');if(document.currentScript.dataset.page==='home'&&!location.hash&&!sessionStorage.getItem('arrived'))c.add('arrive');setTimeout(function(){if(!d.dataset.ready)c.remove('motion','arrive')},4000)}catch(e){}})()`;
+/** Adds .motion only when motion is welcome, and takes it back if the bundle never comes. */
+const MOTION = `(function(){try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: no-preference)').matches)return;d.classList.add('motion');setTimeout(function(){if(!d.dataset.ready)d.classList.remove('motion')},4000)}catch(e){}})()`;
 
-export const viewport: Viewport = { themeColor: '#1a0c0c', colorScheme: 'light' };
+export const viewport: Viewport = { themeColor: '#4b1213', colorScheme: 'light' };
 
 export const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -30,9 +27,9 @@ export function Shell({ lang, page, children }: { lang: Lang; page: 'home' | 'me
   const root = ROOT[lang];
   const at = (hash: string) => asset(`${root}${hash}`);
   return (
-    <html lang={LOCALE[lang]} className={`${display.variable} ${text.variable}`} style={{ '--damask': `url(${media('paper-940.webp')})` } as React.CSSProperties} suppressHydrationWarning>
+    <html lang={LOCALE[lang]} className={`${deco.variable} ${hand.variable} ${type.variable}`} style={{ '--boards': `url(${media('boards-238.webp')})`, '--paper': `url(${media('wallpaper-760.webp')})` } as React.CSSProperties} suppressHydrationWarning>
       <head>
-        <script data-page={page} dangerouslySetInnerHTML={{ __html: MOTION }} />
+        <script dangerouslySetInnerHTML={{ __html: MOTION }} />
       </head>
       <body data-page={page}>
         <a className="skip" href="#main">
@@ -47,7 +44,7 @@ export function Shell({ lang, page, children }: { lang: Lang; page: 'home' | 'me
             { href: at('#visit'), label: t('nav.visit') },
             { href: asset(`${root}menu/`), label: t('nav.menu') },
           ]}
-          book={{ href: c.book, label: t('nav.book'), short: t('nav.bookShort') }}
+          book={{ href: c.book, label: t('nav.book') }}
           tel={{ href: c.tel, label: c.phone }}
           langs={LANGS.map((l) => ({ code: l, hrefLang: LOCALE[l], href: asset(`${ROOT[l]}${page === 'menu' ? 'menu/' : ''}`), name: l === 'en' ? 'English' : 'Nederlands', current: l === lang }))}
           ui={{ nav: t('a11y.nav'), home: t('a11y.home'), open: t('a11y.openMenu'), close: t('a11y.closeMenu'), language: t('a11y.language') }}

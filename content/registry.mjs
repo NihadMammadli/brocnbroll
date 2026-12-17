@@ -10,7 +10,7 @@
  * owner, not for a developer.
  */
 
-const STARS = 'Words between *stars* get the accent colour.';
+const STARS = 'Words between *stars* are written in the curly handwriting of your logo.';
 
 export const TEXT = [
   { group: 'The restaurant' },
@@ -35,12 +35,12 @@ export const TEXT = [
   { path: 'nav.visit', label: 'Link: visit' },
   { path: 'nav.menu', label: 'Link: menu' },
   { path: 'nav.book', label: 'Text on the booking button' },
-  { path: 'nav.bookShort', label: 'The same, for a phone', help: 'One word. It has to fit beside the logo on a small screen.' },
 
-  { group: 'First screen' },
-  { path: 'hero.title', label: 'Main sentence', multiline: true, emphasis: true, help: `Appears once the doors have opened. Google reads this first. ${STARS}` },
+  { group: 'First screen: the doors' },
+  { path: 'hero.title', label: 'Main sentence', multiline: true, emphasis: true, help: `Appears when the doors open. Google reads this first. ${STARS}` },
+  { path: 'hero.cue', label: 'Words that invite people in', help: 'At the bottom of the closed doors.' },
 
-  { group: 'The house' },
+  { group: 'The house (the wall with the frames)' },
   { path: 'house.title', label: 'Heading', emphasis: true, help: STARS },
   { path: 'house.missionTitle', label: 'Second heading', emphasis: true },
   { path: 'house.mission', label: 'Text under the second heading', multiline: true },
@@ -57,7 +57,7 @@ export const TEXT = [
   { path: 'classics.button', label: 'Text on the button to the menu' },
 
   { group: 'The bar' },
-  { path: 'bar.claim', label: 'First line under the heading', help: 'From the chalkboard at your door. Keep it short.' },
+  { path: 'bar.claim', label: 'The very large words in the beer', help: 'From the chalkboard at your door. Keep it short.' },
   { path: 'bar.title', label: 'Heading', emphasis: true },
   { path: 'bar.text', label: 'Text', multiline: true },
   { path: 'bar.button', label: 'Text on the button to the drinks' },
@@ -74,18 +74,18 @@ export const TEXT = [
   { path: 'visit.opensAt', label: 'When you open later today', help: '{time} is filled in by the site.' },
   { path: 'visit.opensOn', label: 'When you are closed', help: '{day} and {time} are filled in by the site.' },
   { path: 'visit.closed', label: 'Word for a closed day' },
+  { path: 'visit.clock', label: 'Line under the cuckoo clock', help: '{time} is filled in by the site.' },
   { path: 'visit.mapButton', label: 'Text on the map button' },
   { path: 'visit.mapNote', label: 'Small print by the map button', required: false },
   { path: 'visit.mapsLink', label: 'Text on the link to Google Maps' },
 
-  { group: 'Last screen' },
+  { group: 'Last screen: the doors close' },
   { path: 'close.title', label: 'Heading', emphasis: true },
   { path: 'close.text', label: 'Line under it' },
   { path: 'footer.credit', label: 'Small line at the bottom', required: false },
 
   { group: 'The menu page' },
   { path: 'menu.title', label: 'Heading', emphasis: true },
-  { path: 'menu.key', label: 'Line under the heading, about the numbers', help: 'It links to the allergen list at the bottom.' },
   { path: 'menu.food', label: 'Name of the food side' },
   { path: 'menu.drinks', label: 'Name of the drinks side' },
   { path: 'menu.filter', label: 'Allergen button' },
@@ -108,14 +108,15 @@ export const TEXT = [
   { path: 'a11y.openMenu', label: 'Open the menu on a phone' },
   { path: 'a11y.closeMenu', label: 'Close the menu on a phone' },
   { path: 'a11y.language', label: 'Name of the language switch' },
-  { path: 'a11y.next', label: 'Next picture' },
-  { path: 'a11y.previous', label: 'Previous picture' },
+  { path: 'a11y.next', label: 'Next burger' },
+  { path: 'a11y.previous', label: 'Previous burger' },
   { path: 'a11y.allergens', label: 'Word before allergen numbers' },
   { path: 'a11y.notFound', label: 'Page not found' },
   { path: 'a11y.notFoundButton', label: 'Back to the start' },
 ];
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const ICONS = ['', 'cocktails', 'mocktails', 'cider', 'wine', 'digestif', 'draft', 'bottled', 'spirits', 'soft', 'hot'];
 
 export const SHEETS = [
   {
@@ -134,6 +135,7 @@ export const SHEETS = [
       { key: 'en', header: 'Section in English', required: true, width: 24 },
       { key: 'nl', header: 'Section in Dutch', required: true, width: 24 },
       { key: 'side', header: 'Food or drinks', required: true, width: 16, choices: ['food', 'drinks'] },
+      { key: 'icon', header: 'Drawing', width: 14, choices: ICONS.filter(Boolean), help: 'One of the drawings from your bar card. Drinks only.' },
       { key: 'noteEn', header: 'Note in English', width: 52, wrap: true },
       { key: 'noteNl', header: 'Note in Dutch', width: 52, wrap: true },
     ],
@@ -150,17 +152,7 @@ export const SHEETS = [
       { key: 'price', header: 'Price', required: true, width: 34, price: true, help: 'Just the number: 12.00. For sizes: 25cl 3.50 / 33cl 4.50. No € sign.' },
       { key: 'allergens', header: 'Allergens', width: 18, allergens: true, help: 'The numbers from the Allergens sheet, with commas: 1, 3, 7' },
       { key: 'picture', header: 'Picture', width: 24, image: true, help: 'A picture name, or the full link (https://…) of a picture you uploaded.' },
-      { key: 'home', header: 'Home page', width: 12, choices: ['mussels', 'classic'], help: 'mussels = in the mussels list on the home page. classic = with a large photo, needs a picture.' },
-    ],
-  },
-  {
-    key: 'photos', name: 'Photographs', spare: 0, fixed: 'place',
-    intro: 'The single photographs on the home page. To change one, type the name of another picture or paste the full link (https://…) of a picture you uploaded. Empty the picture cell to show none.',
-    columns: [
-      { key: 'place', header: 'Where', required: true, width: 22, choices: ['mission', 'mussels', 'visit', 'close'], help: 'mission = beside "Our place & mission". mussels = beside the mussels. visit = beside the address. close = the last screen.' },
-      { key: 'picture', header: 'Picture', width: 28, image: true },
-      { key: 'altEn', header: 'What the photo shows, in English', width: 60, wrap: true },
-      { key: 'altNl', header: 'What the photo shows, in Dutch', width: 60, wrap: true },
+      { key: 'home', header: 'Home page', width: 12, choices: ['mussels', 'classic'], help: 'mussels = in the mussels list on the home page. classic = with the large photo, needs a picture.' },
     ],
   },
   {
@@ -174,9 +166,10 @@ export const SHEETS = [
   },
   {
     key: 'house', name: 'The house', spare: 6,
-    intro: 'The photographs people can swipe through on the home page, from left to right. Between four and eight work best. Pictures that stand up (taller than wide) fit best.',
+    intro: 'The photographs in the gold frames on the home page, from left to right. Between four and eight work best.',
     columns: [
       { key: 'picture', header: 'Picture', required: true, width: 24, image: true, help: 'A picture name, or the full link (https://…) of a picture you uploaded.' },
+      { key: 'frame', header: 'Frame', required: true, width: 12, choices: ['gold', 'oval'] },
       { key: 'en', header: 'Title in English', required: true, width: 28 },
       { key: 'nl', header: 'Title in Dutch', required: true, width: 28 },
       { key: 'textEn', header: 'Text in English', width: 52, wrap: true },

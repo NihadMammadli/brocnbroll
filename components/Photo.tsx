@@ -1,6 +1,6 @@
 import type { Picture } from '@/content';
 
-type Props = { picture: Picture | null; sizes?: string; className?: string; priority?: boolean; decorative?: boolean };
+type Props = { picture: Picture | null; sizes?: string; className?: string; priority?: boolean; decorative?: boolean; draggable?: boolean };
 
 /** Every picture on the site. Srcset, size and alt text come with the picture. */
 export function Photo({ picture, sizes = '100vw', className, priority, decorative }: Props) {

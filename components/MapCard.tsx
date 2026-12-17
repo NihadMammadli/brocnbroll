@@ -11,8 +11,8 @@ export function MapCard({ embed, title, button, note }: { embed: string; title: 
         <iframe src={embed} title={title} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
       ) : (
         <>
-          <button type="button" className="btn btn--ghost" onClick={() => setOn(true)}>
-            {button}
+          <button type="button" className="oval oval--ink" onClick={() => setOn(true)}>
+            <span>{button}</span>
           </button>
           {note && <p>{note}</p>}
         </>

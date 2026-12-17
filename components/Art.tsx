@@ -1,19 +1,38 @@
 import { ART, type ArtName } from '@/lib/art';
 
-/** The client's wordmark, in the colour of the text around it. */
+/** One of the client's own drawings. Ink is the text colour, ground is --ground. */
 export function Art({ name, className, label }: { name: ArtName; className?: string; label?: string }) {
   const a = ART[name];
   return (
-    <svg className={className} viewBox={`0 0 ${a.w} ${a.h}`} fill="currentColor" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} focusable="false">
-      {a.p.map((p) => (
-        <path key={p.d} d={p.d} />
+    <svg className={className} viewBox={`0 0 ${a.w} ${a.h}`} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} focusable="false">
+      {(a.p as readonly { d: string; f?: number; s?: number; w?: number }[]).map((p, i) => (
+        <path
+          key={i}
+          d={p.d}
+          fill={p.f === undefined ? 'none' : p.f ? 'currentColor' : 'var(--ground)'}
+          stroke={p.s === undefined ? undefined : p.s ? 'currentColor' : 'var(--ground)'}
+          strokeWidth={p.w}
+        />
       ))}
     </svg>
   );
 }
 
+/** The bar card's double line with scrolled corners, around whatever it is put in. */
+export function CardFrame() {
+  return (
+    <span className="cardframe" aria-hidden>
+      {['tl', 'tr', 'bl', 'br'].map((c) => (
+        <Art key={c} name="corner" className={`cardframe__corner cardframe__corner--${c}`} />
+      ))}
+      {['t', 'b', 'l', 'r'].map((c) => (
+        <Art key={c} name="star" className={`cardframe__star cardframe__star--${c}`} />
+      ))}
+    </span>
+  );
+}
+
 const ICON = {
-  filter: 'M3 6h9M17 6h4M3 12h3M11 12h10M3 18h11M19 18h2M14.5 3.5v5M8.5 9.5v5M16.5 15.5v5',
   arrow: 'M3 12h17M14 6l6 6-6 6',
   back: 'M21 12H4M10 6l-6 6 6 6',
   menu: 'M3 8h18M3 16h18',

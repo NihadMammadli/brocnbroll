@@ -1,2312 +1,2310 @@
 {
-  "schema": 1,
-  "text": {
-    "brand.name": {
-      "all": "Broc'n Broll"
-    },
-    "brand.line": {
-      "en": "Belgian Cuisine | Vintage Bar",
-      "nl": "Belgian Cuisine | Vintage Bar"
-    },
-    "contact.phone": {
-      "en": "+32 470 94 46 67",
-      "nl": "+32 470 68 88 41"
-    },
-    "contact.email": {
-      "all": "brocnbrollbe@gmail.com"
-    },
-    "contact.bookingUrl": {
-      "all": "https://mylightspeed.app/reservation/3b1a8bab-43d0-4874-be60-0a5669f03938/reservation"
-    },
-    "contact.instagram": {
-      "all": "brocnbroll"
-    },
-    "contact.tiktok": {
-      "all": "brocnbroll"
-    },
-    "address.street": {
-      "all": "Blauwmoezelstraat 7"
-    },
-    "address.postcode": {
-      "all": "2000"
-    },
-    "address.city": {
-      "en": "Antwerp",
-      "nl": "Antwerpen"
-    },
-    "address.mapsUrl": {
-      "all": "https://maps.app.goo.gl/q9nSe4LXEiVCVwq47"
-    },
-    "nav.house": {
-      "en": "The house",
-      "nl": "Het huis"
-    },
-    "nav.burgers": {
-      "en": "Burgers",
-      "nl": "Burgers"
-    },
-    "nav.bar": {
-      "en": "The bar",
-      "nl": "De bar"
-    },
-    "nav.visit": {
-      "en": "Visit",
-      "nl": "Bezoek"
-    },
-    "nav.menu": {
-      "en": "Menu",
-      "nl": "Menukaart"
-    },
-    "nav.book": {
-      "en": "Book a table",
-      "nl": "Reserveer een tafel"
-    },
-    "nav.bookShort": {
-      "en": "Book",
-      "nl": "Reserveer"
-    },
-    "hero.title": {
-      "en": "Belgian comfort food & good vibes in the *heart of Antwerp*",
-      "nl": "Belgische comfortfood & goede vibes in het *hart van Antwerpen*"
-    },
-    "house.title": {
-      "en": "A cosy spot in the *centre of Antwerp*",
-      "nl": "Een gezellige plek in het *centrum van Antwerpen*"
-    },
-    "house.missionTitle": {
-      "en": "Our place & mission",
-      "nl": "Onze zaak & missie"
-    },
-    "house.mission": {
-      "en": "Whether you are stopping by for a casual lunch, a relaxed dinner or drinks with friends, our place is made for easy moments and good company.",
-      "nl": "Of je nu langskomt voor een informele lunch, een ontspannen diner of een drankje met vrienden, onze zaak is de ideale plek voor ongedwongen momenten en goed gezelschap."
-    },
-    "burgers.title": {
-      "en": "Our burgers",
-      "nl": "Onze burgers"
-    },
-    "burgers.note": {
-      "en": "All burgers are served with homemade buns and a 180 g patty. Beef patties are served medium by default. Please let us know if you prefer otherwise.",
-      "nl": "Al onze burgers worden geserveerd met een huisgemaakt broodje en een burger van 180 g. Rundvlees bakken we standaard medium. Heb je het liever anders? Laat het ons weten."
-    },
-    "classics.title": {
-      "en": "Our favourite dishes",
-      "nl": "Onze favoriete gerechten"
-    },
-    "classics.text": {
-      "en": "Our kitchen focuses on Belgian cuisine with generous flavours and familiar favourites. Come for a quick bite, stay for dinner, or drop in for drinks with friends: our menu is made for every kind of visit.",
-      "nl": "Onze keuken richt zich op de Belgische gastronomie met rijke smaken en vertrouwde klassiekers. Kom langs voor een snelle hap, blijf voor het diner of geniet van een drankje met vrienden: onze kaart is geschikt voor elk moment."
-    },
-    "classics.mussels": {
-      "en": "Mussels",
-      "nl": "Mosselen"
-    },
-    "classics.musselsNote": {
-      "en": "Served with fries or croquettes.",
-      "nl": "Geserveerd met frietjes of kroketten."
-    },
-    "classics.button": {
-      "en": "See the full menu",
-      "nl": "Bekijk de hele menukaart"
-    },
-    "bar.claim": {
-      "en": "20+ Belgian beers",
-      "nl": "20+ Belgische bieren"
-    },
-    "bar.title": {
-      "en": "The vintage bar",
-      "nl": "De vintage bar"
-    },
-    "bar.text": {
-      "en": "Ice-cold beer on tap, Belgian bottles, cocktails, wine and digestifs, with alcohol or without.",
-      "nl": "IJskoud bier van het vat, Belgische flessen, cocktails, wijn en digestieven, met of zonder alcohol."
-    },
-    "bar.button": {
-      "en": "See all drinks",
-      "nl": "Bekijk alle dranken"
-    },
-    "visit.title": {
-      "en": "Look for the roses",
-      "nl": "Zoek de rozen"
-    },
-    "visit.text": {
-      "en": "We are behind the painted doors at number 7, beside the Cathedral of Our Lady, on the ground floor of Hotel Mezonvin.",
-      "nl": "Je vindt ons achter de beschilderde deuren op nummer 7, naast de Onze-Lieve-Vrouwekathedraal, op het gelijkvloers van Hotel Mezonvin."
-    },
-    "visit.hours": {
-      "en": "Opening hours",
-      "nl": "Openingsuren"
-    },
-    "visit.address": {
-      "en": "Address",
-      "nl": "Adres"
-    },
-    "visit.contact": {
-      "en": "Contact us",
-      "nl": "Contacteer ons"
-    },
-    "visit.follow": {
-      "en": "Follow us",
-      "nl": "Volg ons"
-    },
-    "visit.booking": {
-      "en": "We hold your table for 15 minutes. Coming with more than 12 people? Give us a call.",
-      "nl": "We houden je tafel 15 minuten vrij. Kom je met meer dan 12 personen? Bel ons even."
-    },
-    "visit.openNow": {
-      "en": "Open now, until {time}",
-      "nl": "Nu open, tot {time}"
-    },
-    "visit.opensAt": {
-      "en": "Opens today at {time}",
-      "nl": "Vandaag open vanaf {time}"
-    },
-    "visit.opensOn": {
-      "en": "Closed now. Open again {day} at {time}",
-      "nl": "Nu gesloten. Weer open op {day} om {time}"
-    },
-    "visit.closed": {
-      "en": "Closed",
-      "nl": "Gesloten"
-    },
-    "visit.mapButton": {
-      "en": "Show the map",
-      "nl": "Toon de kaart"
-    },
-    "visit.mapNote": {
-      "en": "The map comes from Google and only loads when you ask for it.",
-      "nl": "De kaart komt van Google en laadt pas als je erom vraagt."
-    },
-    "visit.mapsLink": {
-      "en": "Open in Google Maps",
-      "nl": "Open in Google Maps"
-    },
-    "close.title": {
-      "en": "Come by soon",
-      "nl": "Kom snel langs"
-    },
-    "close.text": {
-      "en": "We are waiting for you!",
-      "nl": "We kijken ernaar uit je te zien!"
-    },
-    "footer.credit": {
-      "en": "A Damla Group restaurant",
-      "nl": "Een restaurant van Damla Group"
-    },
-    "menu.title": {
-      "en": "Our menu",
-      "nl": "Onze menukaart"
-    },
-    "menu.key": {
-      "en": "The small numbers beside the dishes are allergens.",
-      "nl": "De kleine cijfers bij de gerechten zijn allergenen."
-    },
-    "menu.food": {
-      "en": "Food",
-      "nl": "Eten"
-    },
-    "menu.drinks": {
-      "en": "Drinks",
-      "nl": "Dranken"
-    },
-    "menu.filter": {
-      "en": "Allergens",
-      "nl": "Allergenen"
-    },
-    "menu.filterHelp": {
-      "en": "Choose what you cannot eat. Dishes that contain it disappear from the list.",
-      "nl": "Kies wat je niet mag eten. Gerechten die het bevatten verdwijnen uit de lijst."
-    },
-    "menu.filterClear": {
-      "en": "Show everything",
-      "nl": "Toon alles"
-    },
-    "menu.hidden": {
-      "en": "Dishes hidden: {n}",
-      "nl": "Verborgen gerechten: {n}"
-    },
-    "menu.allergens": {
-      "en": "Allergens",
-      "nl": "Allergenen"
-    },
-    "menu.advice": {
-      "en": "Do you have an allergy? Always tell our team before you order.",
-      "nl": "Heb je een allergie? Vertel het altijd aan ons team voor je bestelt."
-    },
-    "seo.homeTitle": {
-      "en": "Broc'n Broll | Burgers & Belgian Mussels in Antwerp",
-      "nl": "Broc'n Broll | Burgers & Belgische mosselen in Antwerpen"
-    },
-    "seo.homeText": {
-      "en": "Belgian comfort food, ice-cold drinks and good vibes beside the Cathedral in Antwerp. Homemade buns, mussels, stew and 20+ Belgian beers. Book a table.",
-      "nl": "Belgische comfortfood, ijskoude drankjes en goede vibes naast de kathedraal in Antwerpen. Huisgemaakte broodjes, mosselen, stoofvlees en 20+ Belgische bieren."
-    },
-    "seo.menuTitle": {
-      "en": "Menu: burgers, mussels & beers | Broc'n Broll Antwerp",
-      "nl": "Menukaart: burgers, mosselen & bieren | Broc'n Broll Antwerpen"
-    },
-    "seo.menuText": {
-      "en": "The full menu of Broc'n Broll in Antwerp with prices and allergens: burgers on homemade buns, Belgian mussels, stew, ribs, cocktails and Belgian beers.",
-      "nl": "De volledige menukaart van Broc'n Broll in Antwerpen met prijzen en allergenen: burgers, mosselen, stoofvlees, ribbetjes, cocktails en Belgische bieren."
-    },
-    "a11y.skip": {
-      "en": "Skip to the content",
-      "nl": "Naar de inhoud"
-    },
-    "a11y.home": {
-      "en": "Broc'n Broll, to the start",
-      "nl": "Broc'n Broll, naar het begin"
-    },
-    "a11y.nav": {
-      "en": "Main menu",
-      "nl": "Hoofdmenu"
-    },
-    "a11y.openMenu": {
-      "en": "Open the menu",
-      "nl": "Open het menu"
-    },
-    "a11y.closeMenu": {
-      "en": "Close the menu",
-      "nl": "Sluit het menu"
-    },
-    "a11y.language": {
-      "en": "Language",
-      "nl": "Taal"
-    },
-    "a11y.next": {
-      "en": "Next picture",
-      "nl": "Volgende foto"
-    },
-    "a11y.previous": {
-      "en": "Previous picture",
-      "nl": "Vorige foto"
-    },
-    "a11y.allergens": {
-      "en": "Allergens",
-      "nl": "Allergenen"
-    },
-    "a11y.notFound": {
-      "en": "This door leads nowhere",
-      "nl": "Deze deur leidt nergens heen"
-    },
-    "a11y.notFoundButton": {
-      "en": "Back to the entrance",
-      "nl": "Terug naar de ingang"
-    }
+ "schema": 1,
+ "text": {
+  "brand.name": {
+   "all": "Broc'n Broll"
   },
-  "hours": [
-    {
-      "day": "Monday",
-      "open": "13:00",
-      "close": "23:00"
-    },
-    {
-      "day": "Tuesday",
-      "open": "13:00",
-      "close": "23:00"
-    },
-    {
-      "day": "Wednesday",
-      "open": "",
-      "close": ""
-    },
-    {
-      "day": "Thursday",
-      "open": "13:00",
-      "close": "23:00"
-    },
-    {
-      "day": "Friday",
-      "open": "12:00",
-      "close": "01:00"
-    },
-    {
-      "day": "Saturday",
-      "open": "12:00",
-      "close": "01:00"
-    },
-    {
-      "day": "Sunday",
-      "open": "12:00",
-      "close": "23:00"
-    }
-  ],
-  "sections": [
-    {
-      "en": "Starters",
-      "nl": "Voorgerechten",
-      "side": "food",
-      "noteEn": "",
-      "noteNl": ""
-    },
-    {
-      "en": "Side dishes",
-      "nl": "Bijgerechten",
-      "side": "food",
-      "noteEn": "",
-      "noteNl": ""
-    },
-    {
-      "en": "Burgers",
-      "nl": "Burgers",
-      "side": "food",
-      "noteEn": "All burgers are served with homemade buns and a 180 g patty. Beef patties are served medium by default. Please let us know if you prefer otherwise.",
-      "noteNl": "Al onze burgers worden geserveerd met een huisgemaakt broodje en een burger van 180 g. Rundvlees bakken we standaard medium. Heb je het liever anders? Laat het ons weten."
-    },
-    {
-      "en": "Extra toppings",
-      "nl": "Extra toppings",
-      "side": "food",
-      "noteEn": "",
-      "noteNl": ""
-    },
-    {
-      "en": "Fish & seafood",
-      "nl": "Vis & zeevruchten",
-      "side": "food",
-      "noteEn": "Mussels are served with fries or croquettes.",
-      "noteNl": "Mosselen worden geserveerd met frietjes of kroketten."
-    },
-    {
-      "en": "Main courses",
-      "nl": "Hoofdgerechten",
-      "side": "food",
-      "noteEn": "",
-      "noteNl": ""
-    },
-    {
-      "en": "Sauces",
-      "nl": "Sauzen",
-      "side": "food",
-      "noteEn": "",
-      "noteNl": ""
-    },
-    {
-      "en": "Desserts",
-      "nl": "Desserts",
-      "side": "food",
-      "noteEn": "Our ice cream is homemade.",
-      "noteNl": "Ons ijs is huisgemaakt."
-    },
-    {
-      "en": "Cocktails",
-      "nl": "Cocktails",
-      "side": "drinks",
-      "noteEn": "",
-      "noteNl": ""
-    },
-    {
-      "en": "Mocktails",
-      "nl": "Mocktails",
-      "side": "drinks",
-      "noteEn": "",
-      "noteNl": ""
-    },
-    {
-      "en": "Draft beer",
-      "nl": "Bier van het vat",
-      "side": "drinks",
-      "noteEn": "",
-      "noteNl": ""
-    },
-    {
-      "en": "Bottled beer",
-      "nl": "Bier op fles",
-      "side": "drinks",
-      "noteEn": "",
-      "noteNl": ""
-    },
-    {
-      "en": "Cider",
-      "nl": "Cider",
-      "side": "drinks",
-      "noteEn": "Cidernation A Cider, 100% Belgian. Recommended!",
-      "noteNl": "Cidernation A Cider, 100% Belgisch. Aanrader!"
-    },
-    {
-      "en": "Wine",
-      "nl": "Wijn",
-      "side": "drinks",
-      "noteEn": "",
-      "noteNl": ""
-    },
-    {
-      "en": "Digestif",
-      "nl": "Digestief",
-      "side": "drinks",
-      "noteEn": "",
-      "noteNl": ""
-    },
-    {
-      "en": "Spirits",
-      "nl": "Sterkedrank",
-      "side": "drinks",
-      "noteEn": "",
-      "noteNl": ""
-    },
-    {
-      "en": "Soft drinks",
-      "nl": "Frisdrank",
-      "side": "drinks",
-      "noteEn": "",
-      "noteNl": ""
-    },
-    {
-      "en": "Hot drinks",
-      "nl": "Warme dranken",
-      "side": "drinks",
-      "noteEn": "",
-      "noteNl": ""
-    }
-  ],
-  "menu": [
-    {
-      "section": "Starters",
-      "en": "Buffalo chicken wings",
-      "nl": "Buffalo-kippenvleugels",
-      "textEn": "Buffalo chicken wings with blue cheese sauce",
-      "textNl": "Buffalo-kippenvleugels met blauwekaassaus",
-      "price": "12.00",
-      "allergens": "1, 7, 9",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Starters",
-      "en": "Chicken nuggets",
-      "nl": "Kipnuggets",
-      "textEn": "Homemade chicken nuggets with truffle mayonnaise",
-      "textNl": "Huisgemaakte kipnuggets met truffelmayonaise",
-      "price": "12.00",
-      "allergens": "1, 3",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Starters",
-      "en": "Croque monsieur",
-      "nl": "",
-      "textEn": "Croque monsieur sandwich with truffle & side salad",
-      "textNl": "Croque monsieur met truffel en een slaatje",
-      "price": "11.00",
-      "allergens": "1, 7, 10",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Starters",
-      "en": "Chicken Caesar salad",
-      "nl": "Caesarsalade met kip",
-      "textEn": "Classic Caesar salad with chicken nuggets & bacon",
-      "textNl": "Klassieke caesarsalade met kipnuggets en spek",
-      "price": "18.00",
-      "allergens": "1, 3, 7, 10",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Starters",
-      "en": "Soup of the day",
-      "nl": "Soep van de dag",
-      "textEn": "Served with bread and butter",
-      "textNl": "Geserveerd met brood en boter",
-      "price": "9.00",
-      "allergens": "1, 7",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Starters",
-      "en": "Nachos with guacamole",
-      "nl": "Nacho’s met guacamole",
-      "textEn": "Crispy tortilla chips served with fresh, creamy guacamole",
-      "textNl": "Krokante tortillachips met verse, romige guacamole",
-      "price": "12.00",
-      "allergens": "1, 7",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Side dishes",
-      "en": "Fries",
-      "nl": "Frietjes",
-      "textEn": "",
-      "textNl": "",
-      "price": "3.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Side dishes",
-      "en": "Hash browns",
-      "nl": "Aardappelrösti",
-      "textEn": "",
-      "textNl": "",
-      "price": "4.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Side dishes",
-      "en": "Side salad",
-      "nl": "Slaatje",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Side dishes",
-      "en": "Sweet potatoes with Parmesan",
-      "nl": "Zoete aardappelen met Parmezaanse kaas",
-      "textEn": "",
-      "textNl": "",
-      "price": "6.00",
-      "allergens": "7",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Side dishes",
-      "en": "Garlic bread",
-      "nl": "Lookbrood",
-      "textEn": "",
-      "textNl": "",
-      "price": "4.00",
-      "allergens": "1",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Burgers",
-      "en": "Ardennes",
-      "nl": "",
-      "textEn": "Beef patty, cheddar cheese, creamy mushroom sauce, tomato, lettuce & pickles",
-      "textNl": "Rundvleesburger, cheddar, romige champignonsaus, tomaat, sla & augurk",
-      "price": "19.00",
-      "allergens": "1, 3, 7, 10",
-      "picture": "ardennes",
-      "home": ""
-    },
-    {
-      "section": "Burgers",
-      "en": "Black Angus Tennessee",
-      "nl": "",
-      "textEn": "Beef patty, cheddar cheese, crispy bacon, tomatoes, onion, pickled cucumber, lettuce, BBQ sauce & tartare sauce",
-      "textNl": "Rundvleesburger, cheddar, krokant spek, tomaat, ui, augurk, sla, BBQ-saus & tartaarsaus",
-      "price": "19.00",
-      "allergens": "1, 3, 7, 10, 11",
-      "picture": "black-angus-tennessee",
-      "home": ""
-    },
-    {
-      "section": "Burgers",
-      "en": "Chilli",
-      "nl": "",
-      "textEn": "Beef patty, cheddar cheese, pickled jalapeño, sriracha sauce, tomato & lettuce",
-      "textNl": "Rundvleesburger, cheddar, ingelegde jalapeño, srirachasaus, tomaat & sla",
-      "price": "18.00",
-      "allergens": "1, 3, 7, 10",
-      "picture": "chilli",
-      "home": ""
-    },
-    {
-      "section": "Burgers",
-      "en": "Smash",
-      "nl": "",
-      "textEn": "Two smashed beef patties, cheddar cheese, tomato, pickles, lettuce & burger sauce",
-      "textNl": "Dubbele smashburger, cheddar, tomaat, augurk, sla & burgersaus",
-      "price": "17.00",
-      "allergens": "1, 3, 7, 10",
-      "picture": "smash",
-      "home": ""
-    },
-    {
-      "section": "Burgers",
-      "en": "Roquefort",
-      "nl": "",
-      "textEn": "Black Angus beef patty, tartare sauce, burger sauce, lettuce, tomatoes, onion & Roquefort blue cheese",
-      "textNl": "Black Angus-rundvleesburger, tartaarsaus, burgersaus, sla, tomaat, ui & roquefortkaas",
-      "price": "19.00",
-      "allergens": "1, 3, 7, 10",
-      "picture": "roquefort",
-      "home": ""
-    },
-    {
-      "section": "Burgers",
-      "en": "Pulled pork",
-      "nl": "",
-      "textEn": "Smoked, slow-cooked pulled pork, coleslaw, pickles, tomato, lettuce & BBQ sauce",
-      "textNl": "Gerookte en langzaam gegaarde pulled pork, koolsalade, augurk, tomaat, sla & BBQ-saus",
-      "price": "18.00",
-      "allergens": "1, 3, 7, 10, 12",
-      "picture": "pulled-pork",
-      "home": ""
-    },
-    {
-      "section": "Burgers",
-      "en": "Cheesy Melt",
-      "nl": "",
-      "textEn": "Beef patty, tartare sauce, burger sauce, lettuce, tomatoes, crispy onion & melted cheese",
-      "textNl": "Rundvleesburger, tartaarsaus, burgersaus, sla, tomaat, krokante ui & gesmolten kaas",
-      "price": "19.00",
-      "allergens": "1, 3, 7, 10",
-      "picture": "cheesy-melt",
-      "home": ""
-    },
-    {
-      "section": "Burgers",
-      "en": "Chicken Avocado",
-      "nl": "",
-      "textEn": "Chicken patty, cheddar cheese, tomatoes, lettuce, pickles, avocado & tartare sauce",
-      "textNl": "Kipburger, cheddar, tomaat, sla, augurk, avocado & tartaarsaus",
-      "price": "16.00",
-      "allergens": "1, 3, 7, 10",
-      "picture": "chicken-avocado",
-      "home": ""
-    },
-    {
-      "section": "Burgers",
-      "en": "Veggie",
-      "nl": "",
-      "textEn": "Falafel patty, tomatoes, cucumber, red onion, sesame, coleslaw, lettuce, ketchup & vegan mayonnaise",
-      "textNl": "Falafelburger, tomaat, komkommer, rode ui, sesam, koolsalade, sla, ketchup & vegan mayonaise",
-      "price": "15.00",
-      "allergens": "1, 6, 10, 11, 12, 13",
-      "picture": "veggie",
-      "home": ""
-    },
-    {
-      "section": "Burgers",
-      "en": "Fish Burger",
-      "nl": "",
-      "textEn": "Deep-fried fish fillet, fresh cucumber, tomato, lettuce, crispy onions, tartare sauce & sesame sauce",
-      "textNl": "Gefrituurde visfilet, verse komkommer, tomaat, sla, krokante ui, tartaarsaus & sesamsaus",
-      "price": "18.00",
-      "allergens": "1, 3, 4, 7, 10, 11",
-      "picture": "fish-burger",
-      "home": ""
-    },
-    {
-      "section": "Extra toppings",
-      "en": "Crispy bacon",
-      "nl": "Krokant spek",
-      "textEn": "",
-      "textNl": "",
-      "price": "3.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Extra toppings",
-      "en": "Fried egg",
-      "nl": "Gebakken ei",
-      "textEn": "",
-      "textNl": "",
-      "price": "2.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Extra toppings",
-      "en": "Jalapeños",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "2.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Extra toppings",
-      "en": "Gluten-free bun",
-      "nl": "Glutenvrij broodje",
-      "textEn": "",
-      "textNl": "",
-      "price": "2.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Fish & seafood",
-      "en": "Fish & Chips",
-      "nl": "",
-      "textEn": "Crispy golden-battered fish with a tender, flaky centre, served with golden fries, sesame sauce and tartare sauce.",
-      "textNl": "Krokant gebakken vis in een luchtig beslag, heerlijk mals vanbinnen. Geserveerd met goudgele frietjes, sesamsaus en tartaarsaus.",
-      "price": "27.00",
-      "allergens": "1, 3, 4, 11",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Fish & seafood",
-      "en": "Natural Mussels",
-      "nl": "Mosselen Natuur",
-      "textEn": "Fresh mussels, simply steamed to perfection, allowing their natural sea flavour to shine.",
-      "textNl": "Verse mosselen, puur en perfect gestoomd, zodat hun natuurlijke zilte smaak volledig tot zijn recht komt.",
-      "price": "27.00",
-      "allergens": "9, 14",
-      "picture": "",
-      "home": "mussels"
-    },
-    {
-      "section": "Fish & seafood",
-      "en": "Wine Mussels",
-      "nl": "Mosselen met Witte Wijn",
-      "textEn": "Fresh mussels steamed in white wine, bringing out their natural sweetness and delicate flavour.",
-      "textNl": "Verse mosselen gestoomd in witte wijn, waardoor hun natuurlijke, verfijnde smaak volledig tot zijn recht komt.",
-      "price": "28.00",
-      "allergens": "9, 12, 14",
-      "picture": "",
-      "home": "mussels"
-    },
-    {
-      "section": "Fish & seafood",
-      "en": "Garlic Cream Mussels",
-      "nl": "Mosselen met Lookroom",
-      "textEn": "Fresh mussels cooked in a rich and creamy garlic sauce, combining delicate seafood flavours with aromatic garlic.",
-      "textNl": "Verse mosselen bereid in een rijke, romige looksaus, waarin de verfijnde smaak van mosselen en aromatische look samenkomen.",
-      "price": "28.00",
-      "allergens": "7, 9, 14",
-      "picture": "",
-      "home": "mussels"
-    },
-    {
-      "section": "Fish & seafood",
-      "en": "Antwerp Mussels",
-      "nl": "Antwerpse Mosselen",
-      "textEn": "Antwerp-inspired mussels, cooked in Belgian beer with a delicious blend of flavours for an authentic local experience.",
-      "textNl": "Onze Antwerpse mosselen, bereid in Belgisch bier met een heerlijke combinatie van smaken voor een authentieke lokale ervaring.",
-      "price": "28.00",
-      "allergens": "1, 9, 14",
-      "picture": "",
-      "home": "mussels"
-    },
-    {
-      "section": "Fish & seafood",
-      "en": "Chef’s Mussels Tom Kha",
-      "nl": "Mosselen van de Chef Tom Kha",
-      "textEn": "Our chef’s special: fresh mussels in a fragrant Thai-inspired Tom Kha broth, with creamy coconut and aromatic Asian flavours.",
-      "textNl": "De specialiteit van de chef: verse mosselen in een Thais geïnspireerde Tom Kha-bouillon met kokosmelk en Aziatische smaakaccenten.",
-      "price": "30.00",
-      "allergens": "2, 4, 6, 14",
-      "picture": "",
-      "home": "mussels"
-    },
-    {
-      "section": "Main courses",
-      "en": "Belgian Beef Stew",
-      "nl": "Vlaamse Stoofvlees",
-      "textEn": "Tender Belgian beef, slowly braised in rich traditional beer sauce. A true Belgian classic, full of flavour.",
-      "textNl": "Mals Belgisch rundvlees, langzaam gestoofd in rijke Belgische biersaus. Een echte Belgische klassieker boordevol smaak.",
-      "price": "27.00",
-      "allergens": "1, 9",
-      "picture": "stew-pour",
-      "home": "classic"
-    },
-    {
-      "section": "Main courses",
-      "en": "Slow-cooked Ribs",
-      "nl": "Langzaam gegaarde Ribbetjes",
-      "textEn": "Tender pork ribs, slow-cooked for 4 hours in a smoker, served with a portion of golden fries and garlic mayonnaise.",
-      "textNl": "Malse varkensribbetjes, 4 uur langzaam gerookt in de rookoven, geserveerd met een portie goudgele frietjes en lookmayonaise.",
-      "price": "26.00",
-      "allergens": "3, 10",
-      "picture": "ribs",
-      "home": "classic"
-    },
-    {
-      "section": "Main courses",
-      "en": "Pork Knuckle with Sauerkraut",
-      "nl": "Varkensschenkel met Zuurkool",
-      "textEn": "Slow-roasted pork knuckle with crispy skin and tender meat, served with traditional sauerkraut. Authentic European flavours.",
-      "textNl": "Langzaam gegaarde varkensschenkel met een krokant korstje en heerlijk mals vlees, geserveerd met traditionele zuurkool. Een stevig gerecht met authentieke Europese smaken.",
-      "price": "28.00",
-      "allergens": "1, 12",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Main courses",
-      "en": "Filet Mignon with Pepper or Mushroom Sauce, 250 g",
-      "nl": "Filet Mignon met Peper- of Champignonsaus, 250 g",
-      "textEn": "Tender beef fillet, grilled to your liking and served with creamy pepper or rich mushroom home-made sauce.",
-      "textNl": "Malse ossenhaas, gegrild naar wens en geserveerd met romige pepersaus of rijke champignonsaus.",
-      "price": "29.00",
-      "allergens": "7",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Main courses",
-      "en": "Ribeye Steak with Herb Butter, 350 g",
-      "nl": "Ribeye met Kruidenboter, 350 g",
-      "textEn": "A juicy, flavourful rib-eye steak, grilled to perfection and finished with aromatic green herb butter that melts beautifully over the meat.",
-      "textNl": "Een sappige, smaakvolle ribeye, perfect gegrild en afgewerkt met aromatische kruidenboter die heerlijk over het vlees smelt.",
-      "price": "34.00",
-      "allergens": "7",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Sauces",
-      "en": "Mayonnaise",
-      "nl": "Mayonaise",
-      "textEn": "",
-      "textNl": "",
-      "price": "1.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Sauces",
-      "en": "Ketchup",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "1.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Sauces",
-      "en": "Truffle mayonnaise",
-      "nl": "Truffelmayonaise",
-      "textEn": "",
-      "textNl": "",
-      "price": "2.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Sauces",
-      "en": "Barbecue",
-      "nl": "Barbecuesaus",
-      "textEn": "",
-      "textNl": "",
-      "price": "2.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Sauces",
-      "en": "Tartare",
-      "nl": "Tartaarsaus",
-      "textEn": "",
-      "textNl": "",
-      "price": "2.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Sauces",
-      "en": "Blue cheese",
-      "nl": "Blauwekaassaus",
-      "textEn": "",
-      "textNl": "",
-      "price": "2.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Sauces",
-      "en": "Burger",
-      "nl": "Burgersaus",
-      "textEn": "",
-      "textNl": "",
-      "price": "2.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Sauces",
-      "en": "Sriracha",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "3.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Sauces",
-      "en": "Sriracha mayo",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "3.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Sauces",
-      "en": "Vegan mayonnaise",
-      "nl": "Vegan mayonaise",
-      "textEn": "",
-      "textNl": "",
-      "price": "3.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Desserts",
-      "en": "Ice cream scoop",
-      "nl": "Bolletje ijs",
-      "textEn": "One scoop of your choice. Please ask our team for available varieties.",
-      "textNl": "Eén bolletje ijs naar keuze. Vraag ons team naar de beschikbare smaken.",
-      "price": "5.00",
-      "allergens": "3, 7",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Desserts",
-      "en": "Sorbet scoop",
-      "nl": "Bolletje sorbet",
-      "textEn": "One scoop of your choice. Please ask our team for available varieties.",
-      "textNl": "Eén bolletje sorbet naar keuze. Vraag ons team naar de beschikbare smaken.",
-      "price": "5.00",
-      "allergens": "6",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Desserts",
-      "en": "Stracciatella Ice Cream",
-      "nl": "Stracciatella-ijs",
-      "textEn": "Creamy gelato with mixed nuts & chocolate drops.",
-      "textNl": "Romig Italiaans ijs met gemengde noten & chocoladestukjes.",
-      "price": "6.00",
-      "allergens": "3, 7, 8",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Desserts",
-      "en": "Dame Blanche",
-      "nl": "",
-      "textEn": "A Belgian classic dessert: creamy vanilla ice cream topped with warm chocolate sauce and served with whipped cream.",
-      "textNl": "Een Belgische dessertklassieker: romig vanille-ijs overgoten met warme chocoladesaus en geserveerd met slagroom.",
-      "price": "6.00",
-      "allergens": "3, 7",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Desserts",
-      "en": "Chocolate Lava Cake",
-      "nl": "Moelleux au chocolat",
-      "textEn": "A warm chocolate cake with a soft, molten chocolate centre, served with a scoop of vanilla ice cream.",
-      "textNl": "Een warme chocoladetaart met een zachte, vloeibare chocoladekern, geserveerd met een bolletje vanille-ijs.",
-      "price": "6.00",
-      "allergens": "1, 3, 7",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Cocktails",
-      "en": "Aperol Spritz",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "9.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Cocktails",
-      "en": "Limoncello Spritz",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "9.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Cocktails",
-      "en": "Campari Spritz",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "10.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Cocktails",
-      "en": "Gin Tonic",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "11.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Cocktails",
-      "en": "Hugo",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "11.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Cocktails",
-      "en": "Campari Orange",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "9.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Cocktails",
-      "en": "Kir Royal",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "9.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Cocktails",
-      "en": "Vermouth Bianco",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "7.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Cocktails",
-      "en": "Vermouth Rouge",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "7.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Cocktails",
-      "en": "Porto Rouge",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "6.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Cocktails",
-      "en": "Negroni",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "13.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Cocktails",
-      "en": "Mojito",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "11.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Cocktails",
-      "en": "Porn Star Martini",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "12.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Cocktails",
-      "en": "Espresso Martini",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "12.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Cocktails",
-      "en": "Lazy Red Cheeks",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "12.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Cocktails",
-      "en": "Aperitif Maison",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "9.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Cocktails",
-      "en": "Bloody Mary",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "11.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Mocktails",
-      "en": "Aperitif Maison 0.0%",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "8.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Mocktails",
-      "en": "Mojito 0.0%",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "9.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Mocktails",
-      "en": "Hugo 0.0%",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "9.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Mocktails",
-      "en": "Porn Star Martini 0.0%",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "9.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Mocktails",
-      "en": "Limoncello Spritz 0.0%",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "8.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Draft beer",
-      "en": "Cristal 5.0%",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "25cl 3.50 / 33cl 4.50 / 50cl 7.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Draft beer",
-      "en": "Hoegaarden 4.9%",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "25cl 4.50 / 50cl 8.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Draft beer",
-      "en": "Grimbergen Blond (X-MAS) 6.7%",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "25cl 4.50 / 33cl 5.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Draft beer",
-      "en": "La Chouffe Blond 8%",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "25cl 5.00 / 33cl 6.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Draft beer",
-      "en": "Triple d’Anvers 8%",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "33cl 6.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Draft beer",
-      "en": "Bolleke De Koninck 5%",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "25cl 5.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Bottled beer",
-      "en": "Duvel 33cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Bottled beer",
-      "en": "Seef Blonde 33cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Bottled beer",
-      "en": "Tripel Karmeliet 33cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "6.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Bottled beer",
-      "en": "Westmalle Tripel 33cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "6.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Bottled beer",
-      "en": "Desperados 33cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Bottled beer",
-      "en": "Corona 33cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Bottled beer",
-      "en": "Westmalle Dubbel",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Bottled beer",
-      "en": "La Chouffe Cherry 33cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "6.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Bottled beer",
-      "en": "Kasteel Rouge 33cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Bottled beer",
-      "en": "Vedett IPA",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Bottled beer",
-      "en": "Liefmans Fruitesse 25cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Bottled beer",
-      "en": "Lindemans Kriek 25cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Bottled beer",
-      "en": "Lindemans Peach 25cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Bottled beer",
-      "en": "Cristal 0.0% 25cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "4.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Bottled beer",
-      "en": "Maes 0.0% 25cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "4.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Bottled beer",
-      "en": "La Chouffe 0.0%",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Bottled beer",
-      "en": "La Chouffe Cherry 0.0%",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Cider",
-      "en": "Dry Apple 20cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "7.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Cider",
-      "en": "Citra Hopped 20cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "7.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Cider",
-      "en": "Ginger Lemon 20cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "7.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Wine",
-      "en": "Cava",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "8.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Wine",
-      "en": "Prosecco",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "6.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Wine",
-      "en": "White: Chardonnay",
-      "nl": "Wit: Chardonnay",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Wine",
-      "en": "White: Chenin Blanc",
-      "nl": "Wit: Chenin Blanc",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Wine",
-      "en": "Rosé: Pinot Grigio",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Wine",
-      "en": "Red: Merlot",
-      "nl": "Rood: Merlot",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Wine",
-      "en": "Sweet wine: Gewürztraminer",
-      "nl": "Zoete wijn: Gewürztraminer",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Wine",
-      "en": "Sparkling 0.0%: Chardonnay",
-      "nl": "Bruisend 0.0%: Chardonnay",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Wine",
-      "en": "House wine, bottle 75cl",
-      "nl": "Huiswijn, fles 75cl",
-      "textEn": "",
-      "textNl": "",
-      "price": "25.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Wine",
-      "en": "Ruinart Blanc de Blancs Champagne, bottle",
-      "nl": "Ruinart Blanc de Blancs Champagne, fles",
-      "textEn": "",
-      "textNl": "",
-      "price": "120.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Digestif",
-      "en": "Jenever Braeckman Jonge",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "3.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Digestif",
-      "en": "Jenever Braeckman Oude",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "4.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Digestif",
-      "en": "Elixir d’Anvers",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "6.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Digestif",
-      "en": "Grappa di Moscato",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "7.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Digestif",
-      "en": "Chartreuse Jaune",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "8.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Digestif",
-      "en": "Chartreuse Verte",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "8.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Digestif",
-      "en": "Crème de Cassis",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Digestif",
-      "en": "Jägermeister",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Digestif",
-      "en": "Mandarine Napoléon",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "6.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Digestif",
-      "en": "Limoncello",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Digestif",
-      "en": "Ricard",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "6.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Digestif",
-      "en": "Baileys Irish Cream",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "6.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Digestif",
-      "en": "Homemade Digestif 5cl",
-      "nl": "Huisgemaakt digestief 5cl",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Spirits",
-      "en": "Jack Daniel’s",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "7.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Spirits",
-      "en": "Laphroaig 10YO",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "7.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Spirits",
-      "en": "Nikka From The Barrel",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "11.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Spirits",
-      "en": "Talisker 10YO",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "8.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Spirits",
-      "en": "Dewar’s White Label",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "7.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Spirits",
-      "en": "Grey Goose",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "8.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Spirits",
-      "en": "Absolut",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "6.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Spirits",
-      "en": "Diplomático Reserva Exclusiva 12YO",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "9.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Spirits",
-      "en": "Don Papa Baroko",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "7.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Spirits",
-      "en": "Espolòn Blanco",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "6.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Spirits",
-      "en": "Espolòn Reposado",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "7.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Spirits",
-      "en": "Hendrick’s",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "10.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Spirits",
-      "en": "Bombay",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "8.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Soft drinks",
-      "en": "Chaudfontaine Water",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "25cl 3.50 / 50cl 6.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Soft drinks",
-      "en": "Minute Maid Juice 20cl",
-      "nl": "Minute Maid fruitsap 20cl",
-      "textEn": "Orange, apple, multivitamin or tomato",
-      "textNl": "Sinaasappel, appel, multivitamine of tomaat",
-      "price": "3.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Soft drinks",
-      "en": "Cola / Fanta / Sprite 20cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "3.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Soft drinks",
-      "en": "Nordic Tonic 20cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "3.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Soft drinks",
-      "en": "Nordic Agrumes 20cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "3.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Soft drinks",
-      "en": "Nordic Bitter Lemon 20cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "3.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Soft drinks",
-      "en": "Fuze Tea Green 20cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "3.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Soft drinks",
-      "en": "Fuze Tea Sparkling Lemon 20cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "3.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Soft drinks",
-      "en": "Fuze Tea Peach Hibiscus 20cl",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "3.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Soft drinks",
-      "en": "Homemade Lemonade",
-      "nl": "Huisgemaakte limonade",
-      "textEn": "",
-      "textNl": "",
-      "price": "4.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Hot drinks",
-      "en": "Tea of your choice",
-      "nl": "Thee naar keuze",
-      "textEn": "",
-      "textNl": "",
-      "price": "3.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Hot drinks",
-      "en": "Espresso",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "3.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Hot drinks",
-      "en": "Café",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "3.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Hot drinks",
-      "en": "Double Espresso",
-      "nl": "Dubbele espresso",
-      "textEn": "",
-      "textNl": "",
-      "price": "4.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Hot drinks",
-      "en": "Cappuccino",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "4.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Hot drinks",
-      "en": "Latte",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.00",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Hot drinks",
-      "en": "Flat White",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Hot drinks",
-      "en": "Iced Latte",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "5.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    },
-    {
-      "section": "Hot drinks",
-      "en": "Irish / Antwerp Coffee",
-      "nl": "",
-      "textEn": "",
-      "textNl": "",
-      "price": "8.50",
-      "allergens": "",
-      "picture": "",
-      "home": ""
-    }
-  ],
-  "photos": [
-    {
-      "place": "mission",
-      "picture": "fire-table",
-      "altEn": "A laid table beside a fringed lamp, with the open fire burning behind it",
-      "altNl": "Een gedekte tafel naast een schemerlamp, met het haardvuur erachter"
-    },
-    {
-      "place": "mussels",
-      "picture": "",
-      "altEn": "",
-      "altNl": ""
-    },
-    {
-      "place": "visit",
-      "picture": "paintings",
-      "altEn": "Tables along a wall of gold-framed paintings under the glass roof",
-      "altNl": "Tafels langs een muur met schilderijen in gouden lijsten onder het glazen dak"
-    },
-    {
-      "place": "close",
-      "picture": "door-close",
-      "altEn": "",
-      "altNl": ""
-    }
-  ],
-  "allergens": [
-    {
-      "no": "1",
-      "en": "Gluten (cereals containing gluten)",
-      "nl": "Gluten (glutenbevattende granen)"
-    },
-    {
-      "no": "2",
-      "en": "Crustaceans",
-      "nl": "Schaaldieren"
-    },
-    {
-      "no": "3",
-      "en": "Eggs",
-      "nl": "Eieren"
-    },
-    {
-      "no": "4",
-      "en": "Fish",
-      "nl": "Vis"
-    },
-    {
-      "no": "5",
-      "en": "Peanuts",
-      "nl": "Pinda’s"
-    },
-    {
-      "no": "6",
-      "en": "Soy",
-      "nl": "Soja"
-    },
-    {
-      "no": "7",
-      "en": "Milk (including lactose)",
-      "nl": "Melk (inclusief lactose)"
-    },
-    {
-      "no": "8",
-      "en": "Nuts (almonds, hazelnuts, walnuts, cashew nuts, pecans, pistachios, macadamia and brazil nuts)",
-      "nl": "Noten (amandelen, hazelnoten, walnoten, cashewnoten, pecannoten, pistachenoten, macadamia- en brazilnoten)"
-    },
-    {
-      "no": "9",
-      "en": "Celery",
-      "nl": "Selderij"
-    },
-    {
-      "no": "10",
-      "en": "Mustard",
-      "nl": "Mosterd"
-    },
-    {
-      "no": "11",
-      "en": "Sesame",
-      "nl": "Sesam"
-    },
-    {
-      "no": "12",
-      "en": "Sulphur dioxide and sulphites in concentrations of more than 10 mg/kg or 10 mg/l",
-      "nl": "Zwaveldioxide en sulfieten in concentraties van meer dan 10 mg/kg of 10 mg/l"
-    },
-    {
-      "no": "13",
-      "en": "Lupin",
-      "nl": "Lupine"
-    },
-    {
-      "no": "14",
-      "en": "Molluscs",
-      "nl": "Weekdieren"
-    }
-  ],
-  "house": [
-    {
-      "picture": "dining-room",
-      "en": "Under the glass roof",
-      "nl": "Onder het glazen dak",
-      "textEn": "Plants overhead, rugs underfoot and a table for everyone.",
-      "textNl": "Planten boven je hoofd, tapijten onder je voeten en een tafel voor iedereen.",
-      "altEn": "The dining room: wooden chairs and white tablecloths under a glass roof hung with plants",
-      "altNl": "De eetzaal: houten stoelen en witte tafelkleden onder een glazen dak vol planten"
-    },
-    {
-      "picture": "fireplace",
-      "en": "Lounge area",
-      "nl": "Loungegedeelte",
-      "textEn": "Our lounge offers a warm and relaxed setting for starters, drinks and cosy evenings.",
-      "textNl": "Onze lounge biedt een warme setting voor voorgerechten, drankjes en gezellige avonden.",
-      "altEn": "A lit fireplace in a burgundy wall beside a leather armchair and a fringed lamp",
-      "altNl": "Een brandende haard in een bordeauxrode muur naast een leren fauteuil en een lamp met franjes"
-    },
-    {
-      "picture": "bar",
-      "en": "The bar",
-      "nl": "De bar",
-      "textEn": "A seat under the glasses, with the whole room in view.",
-      "textNl": "Een plek onder de glazen, met zicht op de hele zaal.",
-      "altEn": "Wine glasses hanging above the bar, looking out over the dining room",
-      "altNl": "Wijnglazen boven de bar, met zicht op de eetzaal"
-    },
-    {
-      "picture": "armchair",
-      "en": "The quiet corner",
-      "nl": "Het rustige hoekje",
-      "textEn": "An armchair, a lamp and nowhere else to be.",
-      "textNl": "Een fauteuil, een lamp en verder niets aan je hoofd.",
-      "altEn": "A button-back leather armchair under a lit lamp and a lace curtain",
-      "altNl": "Een gecapitonneerde leren fauteuil onder een brandende lamp en een kanten gordijn"
-    },
-    {
-      "picture": "table",
-      "en": "A table for two, or twelve",
-      "nl": "Een tafel voor twee, of voor twaalf",
-      "textEn": "Wooden chairs, white linen and old paintings on the wall.",
-      "textNl": "Houten stoelen, wit linnen en oude schilderijen aan de muur.",
-      "altEn": "A wooden table laid with a white cloth under a framed winter landscape",
-      "altNl": "Een houten tafel met een wit tafelkleed onder een ingelijst winterlandschap"
-    },
-    {
-      "picture": "street",
-      "en": "Relax outside",
-      "nl": "Ontspan buiten",
-      "textEn": "Enjoy a calm moment on our terrace with the laid-back atmosphere of Antwerp.",
-      "textNl": "Geniet van een rustig moment op ons terras in de gemoedelijke sfeer van Antwerpen.",
-      "altEn": "The rose-painted doors of the restaurant standing open, with a painted barrel and flowers beside them",
-      "altNl": "De met rozen beschilderde deuren van het restaurant staan open, met ernaast een beschilderd vat en bloemen"
-    }
-  ]
+  "brand.line": {
+   "en": "Belgian Cuisine | Vintage Bar",
+   "nl": "Belgian Cuisine | Vintage Bar"
+  },
+  "contact.phone": {
+   "en": "+32 470 94 46 67",
+   "nl": "+32 470 68 88 41"
+  },
+  "contact.email": {
+   "all": "brocnbrollbe@gmail.com"
+  },
+  "contact.bookingUrl": {
+   "all": "https://mylightspeed.app/reservation/3b1a8bab-43d0-4874-be60-0a5669f03938/reservation"
+  },
+  "contact.instagram": {
+   "all": "brocnbroll"
+  },
+  "contact.tiktok": {
+   "all": "brocnbroll"
+  },
+  "address.street": {
+   "all": "Blauwmoezelstraat 7"
+  },
+  "address.postcode": {
+   "all": "2000"
+  },
+  "address.city": {
+   "en": "Antwerp",
+   "nl": "Antwerpen"
+  },
+  "address.mapsUrl": {
+   "all": "https://maps.app.goo.gl/q9nSe4LXEiVCVwq47"
+  },
+  "nav.house": {
+   "en": "The house",
+   "nl": "Het huis"
+  },
+  "nav.burgers": {
+   "en": "Burgers",
+   "nl": "Burgers"
+  },
+  "nav.bar": {
+   "en": "The bar",
+   "nl": "De bar"
+  },
+  "nav.visit": {
+   "en": "Visit",
+   "nl": "Bezoek"
+  },
+  "nav.menu": {
+   "en": "Menu",
+   "nl": "Menukaart"
+  },
+  "nav.book": {
+   "en": "Book a table",
+   "nl": "Reserveer een tafel"
+  },
+  "hero.title": {
+   "en": "Belgian comfort food, ice-cold drinks & *good vibes* in the heart of Antwerp.",
+   "nl": "Belgische comfortfood, ijskoude drankjes & *goede vibes* in het hart van Antwerpen."
+  },
+  "hero.cue": {
+   "en": "Come in",
+   "nl": "Kom binnen"
+  },
+  "house.title": {
+   "en": "A cosy spot in the *centre of Antwerp*",
+   "nl": "Een gezellige plek in het *centrum van Antwerpen*"
+  },
+  "house.missionTitle": {
+   "en": "Our place & *mission*",
+   "nl": "Onze zaak & *missie*"
+  },
+  "house.mission": {
+   "en": "Whether you are stopping by for a casual lunch, a relaxed dinner or drinks with friends, our place is made for easy moments and good company.",
+   "nl": "Of je nu langskomt voor een informele lunch, een ontspannen diner of een drankje met vrienden, onze zaak is de ideale plek voor ongedwongen momenten en goed gezelschap."
+  },
+  "burgers.title": {
+   "en": "Burgers with our *name on them*",
+   "nl": "Burgers met onze *naam erop*"
+  },
+  "burgers.note": {
+   "en": "All burgers are served with homemade buns and a 180 g patty. Beef patties are served medium by default. Please let us know if you prefer otherwise.",
+   "nl": "Al onze burgers worden geserveerd met een huisgemaakt broodje en een burger van 180 g. Rundvlees bakken we standaard medium. Heb je het liever anders? Laat het ons weten."
+  },
+  "classics.title": {
+   "en": "Our *favourite dishes*",
+   "nl": "Onze *favoriete gerechten*"
+  },
+  "classics.text": {
+   "en": "Our kitchen focuses on Belgian cuisine with generous flavours and familiar favourites. Come for a quick bite, stay for dinner, or drop in for drinks with friends: our menu is made for every kind of visit.",
+   "nl": "Onze keuken richt zich op de Belgische gastronomie met rijke smaken en vertrouwde klassiekers. Kom langs voor een snelle hap, blijf voor het diner of geniet van een drankje met vrienden: onze kaart is geschikt voor elk moment."
+  },
+  "classics.mussels": {
+   "en": "Mussels",
+   "nl": "Mosselen"
+  },
+  "classics.musselsNote": {
+   "en": "Served with fries or croquettes.",
+   "nl": "Geserveerd met frietjes of kroketten."
+  },
+  "classics.button": {
+   "en": "See the full menu",
+   "nl": "Bekijk de hele menukaart"
+  },
+  "bar.claim": {
+   "en": "20+ Belgian beers",
+   "nl": "20+ Belgische bieren"
+  },
+  "bar.title": {
+   "en": "The vintage *bar*",
+   "nl": "De vintage *bar*"
+  },
+  "bar.text": {
+   "en": "On tap, by the bottle or by the glass, with alcohol or without.",
+   "nl": "Van het vat, uit de fles of per glas, met of zonder alcohol."
+  },
+  "bar.button": {
+   "en": "See all drinks",
+   "nl": "Bekijk alle dranken"
+  },
+  "visit.title": {
+   "en": "Look for *the roses*",
+   "nl": "Zoek *de rozen*"
+  },
+  "visit.text": {
+   "en": "We are behind the painted doors at number 7, beside the Cathedral of Our Lady, on the ground floor of Hotel Mezonvin.",
+   "nl": "Je vindt ons achter de beschilderde deuren op nummer 7, naast de Onze-Lieve-Vrouwekathedraal, op het gelijkvloers van Hotel Mezonvin."
+  },
+  "visit.hours": {
+   "en": "Opening hours",
+   "nl": "Openingsuren"
+  },
+  "visit.address": {
+   "en": "Address",
+   "nl": "Adres"
+  },
+  "visit.contact": {
+   "en": "Contact us",
+   "nl": "Contacteer ons"
+  },
+  "visit.follow": {
+   "en": "Follow us",
+   "nl": "Volg ons"
+  },
+  "visit.booking": {
+   "en": "We hold your table for 15 minutes. Coming with more than 12 people? Give us a call.",
+   "nl": "We houden je tafel 15 minuten vrij. Kom je met meer dan 12 personen? Bel ons even."
+  },
+  "visit.openNow": {
+   "en": "Open now, until {time}",
+   "nl": "Nu open, tot {time}"
+  },
+  "visit.opensAt": {
+   "en": "Opens today at {time}",
+   "nl": "Vandaag open vanaf {time}"
+  },
+  "visit.opensOn": {
+   "en": "Closed now. Open again {day} at {time}",
+   "nl": "Nu gesloten. Weer open op {day} om {time}"
+  },
+  "visit.closed": {
+   "en": "Closed",
+   "nl": "Gesloten"
+  },
+  "visit.clock": {
+   "en": "It is {time} in Antwerp.",
+   "nl": "Het is {time} in Antwerpen."
+  },
+  "visit.mapButton": {
+   "en": "Show the map",
+   "nl": "Toon de kaart"
+  },
+  "visit.mapNote": {
+   "en": "The map comes from Google and only loads when you ask for it.",
+   "nl": "De kaart komt van Google en laadt pas als je erom vraagt."
+  },
+  "visit.mapsLink": {
+   "en": "Open in Google Maps",
+   "nl": "Open in Google Maps"
+  },
+  "close.title": {
+   "en": "Come by *soon*",
+   "nl": "Kom *snel langs*"
+  },
+  "close.text": {
+   "en": "We are waiting for you!",
+   "nl": "We kijken ernaar uit je te zien!"
+  },
+  "footer.credit": {
+   "en": "A Damla Group restaurant",
+   "nl": "Een restaurant van Damla Group"
+  },
+  "menu.title": {
+   "en": "Our *menu*",
+   "nl": "Onze *menukaart*"
+  },
+  "menu.food": {
+   "en": "Food",
+   "nl": "Eten"
+  },
+  "menu.drinks": {
+   "en": "Drinks",
+   "nl": "Dranken"
+  },
+  "menu.filter": {
+   "en": "Allergens",
+   "nl": "Allergenen"
+  },
+  "menu.filterHelp": {
+   "en": "Choose what you cannot eat. Dishes that contain it disappear from the list.",
+   "nl": "Kies wat je niet mag eten. Gerechten die het bevatten verdwijnen uit de lijst."
+  },
+  "menu.filterClear": {
+   "en": "Show everything",
+   "nl": "Toon alles"
+  },
+  "menu.hidden": {
+   "en": "{n} dishes hidden",
+   "nl": "{n} gerechten verborgen"
+  },
+  "menu.allergens": {
+   "en": "Allergens",
+   "nl": "Allergenen"
+  },
+  "menu.advice": {
+   "en": "Do you have an allergy? Always tell our team before you order.",
+   "nl": "Heb je een allergie? Vertel het altijd aan ons team voor je bestelt."
+  },
+  "seo.homeTitle": {
+   "en": "Broc'n Broll | Burgers & Belgian Mussels in Antwerp",
+   "nl": "Broc'n Broll | Burgers & Belgische mosselen in Antwerpen"
+  },
+  "seo.homeText": {
+   "en": "Belgian comfort food, ice-cold drinks and good vibes beside the Cathedral in Antwerp. Homemade buns, mussels, stew and 20+ Belgian beers. Book a table.",
+   "nl": "Belgische comfortfood, ijskoude drankjes en goede vibes naast de kathedraal in Antwerpen. Huisgemaakte broodjes, mosselen, stoofvlees en 20+ Belgische bieren."
+  },
+  "seo.menuTitle": {
+   "en": "Menu: burgers, mussels & beers | Broc'n Broll Antwerp",
+   "nl": "Menukaart: burgers, mosselen & bieren | Broc'n Broll Antwerpen"
+  },
+  "seo.menuText": {
+   "en": "The full menu of Broc'n Broll in Antwerp with prices and allergens: burgers on homemade buns, Belgian mussels, stew, ribs, cocktails and Belgian beers.",
+   "nl": "De volledige menukaart van Broc'n Broll in Antwerpen met prijzen en allergenen: burgers, mosselen, stoofvlees, ribbetjes, cocktails en Belgische bieren."
+  },
+  "a11y.skip": {
+   "en": "Skip to the content",
+   "nl": "Naar de inhoud"
+  },
+  "a11y.home": {
+   "en": "Broc'n Broll, to the start",
+   "nl": "Broc'n Broll, naar het begin"
+  },
+  "a11y.nav": {
+   "en": "Main menu",
+   "nl": "Hoofdmenu"
+  },
+  "a11y.openMenu": {
+   "en": "Open the menu",
+   "nl": "Open het menu"
+  },
+  "a11y.closeMenu": {
+   "en": "Close the menu",
+   "nl": "Sluit het menu"
+  },
+  "a11y.language": {
+   "en": "Language",
+   "nl": "Taal"
+  },
+  "a11y.next": {
+   "en": "Next burger",
+   "nl": "Volgende burger"
+  },
+  "a11y.previous": {
+   "en": "Previous burger",
+   "nl": "Vorige burger"
+  },
+  "a11y.allergens": {
+   "en": "Allergens",
+   "nl": "Allergenen"
+  },
+  "a11y.notFound": {
+   "en": "This door leads nowhere",
+   "nl": "Deze deur leidt nergens heen"
+  },
+  "a11y.notFoundButton": {
+   "en": "Back to the entrance",
+   "nl": "Terug naar de ingang"
+  }
+ },
+ "hours": [
+  {
+   "day": "Monday",
+   "open": "13:00",
+   "close": "23:00"
+  },
+  {
+   "day": "Tuesday",
+   "open": "13:00",
+   "close": "23:00"
+  },
+  {
+   "day": "Wednesday",
+   "open": "",
+   "close": ""
+  },
+  {
+   "day": "Thursday",
+   "open": "13:00",
+   "close": "23:00"
+  },
+  {
+   "day": "Friday",
+   "open": "12:00",
+   "close": "01:00"
+  },
+  {
+   "day": "Saturday",
+   "open": "12:00",
+   "close": "01:00"
+  },
+  {
+   "day": "Sunday",
+   "open": "12:00",
+   "close": "23:00"
+  }
+ ],
+ "sections": [
+  {
+   "en": "Starters",
+   "nl": "Voorgerechten",
+   "side": "food",
+   "icon": "",
+   "noteEn": "",
+   "noteNl": ""
+  },
+  {
+   "en": "Side dishes",
+   "nl": "Bijgerechten",
+   "side": "food",
+   "icon": "",
+   "noteEn": "",
+   "noteNl": ""
+  },
+  {
+   "en": "Burgers",
+   "nl": "Burgers",
+   "side": "food",
+   "icon": "",
+   "noteEn": "All burgers are served with homemade buns and a 180 g patty. Beef patties are served medium by default. Please let us know if you prefer otherwise.",
+   "noteNl": "Al onze burgers worden geserveerd met een huisgemaakt broodje en een burger van 180 g. Rundvlees bakken we standaard medium. Heb je het liever anders? Laat het ons weten."
+  },
+  {
+   "en": "Extra toppings",
+   "nl": "Extra toppings",
+   "side": "food",
+   "icon": "",
+   "noteEn": "",
+   "noteNl": ""
+  },
+  {
+   "en": "Fish & seafood",
+   "nl": "Vis & zeevruchten",
+   "side": "food",
+   "icon": "",
+   "noteEn": "Mussels are served with fries or croquettes.",
+   "noteNl": "Mosselen worden geserveerd met frietjes of kroketten."
+  },
+  {
+   "en": "Main courses",
+   "nl": "Hoofdgerechten",
+   "side": "food",
+   "icon": "",
+   "noteEn": "",
+   "noteNl": ""
+  },
+  {
+   "en": "Sauces",
+   "nl": "Sauzen",
+   "side": "food",
+   "icon": "",
+   "noteEn": "",
+   "noteNl": ""
+  },
+  {
+   "en": "Desserts",
+   "nl": "Desserts",
+   "side": "food",
+   "icon": "",
+   "noteEn": "Our ice cream is homemade.",
+   "noteNl": "Ons ijs is huisgemaakt."
+  },
+  {
+   "en": "Cocktails",
+   "nl": "Cocktails",
+   "side": "drinks",
+   "icon": "cocktails",
+   "noteEn": "",
+   "noteNl": ""
+  },
+  {
+   "en": "Mocktails",
+   "nl": "Mocktails",
+   "side": "drinks",
+   "icon": "mocktails",
+   "noteEn": "",
+   "noteNl": ""
+  },
+  {
+   "en": "Draft beer",
+   "nl": "Bier van het vat",
+   "side": "drinks",
+   "icon": "draft",
+   "noteEn": "",
+   "noteNl": ""
+  },
+  {
+   "en": "Bottled beer",
+   "nl": "Bier op fles",
+   "side": "drinks",
+   "icon": "bottled",
+   "noteEn": "",
+   "noteNl": ""
+  },
+  {
+   "en": "Cider",
+   "nl": "Cider",
+   "side": "drinks",
+   "icon": "cider",
+   "noteEn": "Cidernation A Cider, 100% Belgian. Recommended!",
+   "noteNl": "Cidernation A Cider, 100% Belgisch. Aanrader!"
+  },
+  {
+   "en": "Wine",
+   "nl": "Wijn",
+   "side": "drinks",
+   "icon": "wine",
+   "noteEn": "",
+   "noteNl": ""
+  },
+  {
+   "en": "Digestif",
+   "nl": "Digestief",
+   "side": "drinks",
+   "icon": "digestif",
+   "noteEn": "",
+   "noteNl": ""
+  },
+  {
+   "en": "Spirits",
+   "nl": "Sterkedrank",
+   "side": "drinks",
+   "icon": "spirits",
+   "noteEn": "",
+   "noteNl": ""
+  },
+  {
+   "en": "Soft drinks",
+   "nl": "Frisdrank",
+   "side": "drinks",
+   "icon": "soft",
+   "noteEn": "",
+   "noteNl": ""
+  },
+  {
+   "en": "Hot drinks",
+   "nl": "Warme dranken",
+   "side": "drinks",
+   "icon": "hot",
+   "noteEn": "",
+   "noteNl": ""
+  }
+ ],
+ "menu": [
+  {
+   "section": "Starters",
+   "en": "Buffalo chicken wings",
+   "nl": "Buffalo-kippenvleugels",
+   "textEn": "Buffalo chicken wings with blue cheese sauce",
+   "textNl": "Buffalo-kippenvleugels met blauwekaassaus",
+   "price": "12.00",
+   "allergens": "1, 7, 9",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Starters",
+   "en": "Chicken nuggets",
+   "nl": "Kipnuggets",
+   "textEn": "Homemade chicken nuggets with truffle mayonnaise",
+   "textNl": "Huisgemaakte kipnuggets met truffelmayonaise",
+   "price": "12.00",
+   "allergens": "1, 3",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Starters",
+   "en": "Croque monsieur",
+   "nl": "",
+   "textEn": "Croque monsieur sandwich with truffle & side salad",
+   "textNl": "Croque monsieur met truffel en een slaatje",
+   "price": "11.00",
+   "allergens": "1, 7, 10",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Starters",
+   "en": "Chicken Caesar salad",
+   "nl": "Caesarsalade met kip",
+   "textEn": "Classic Caesar salad with chicken nuggets & bacon",
+   "textNl": "Klassieke caesarsalade met kipnuggets en spek",
+   "price": "18.00",
+   "allergens": "1, 3, 7, 10",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Starters",
+   "en": "Soup of the day",
+   "nl": "Soep van de dag",
+   "textEn": "Served with bread and butter",
+   "textNl": "Geserveerd met brood en boter",
+   "price": "9.00",
+   "allergens": "1, 7",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Starters",
+   "en": "Nachos with guacamole",
+   "nl": "Nacho’s met guacamole",
+   "textEn": "Crispy tortilla chips served with fresh, creamy guacamole",
+   "textNl": "Krokante tortillachips met verse, romige guacamole",
+   "price": "12.00",
+   "allergens": "1, 7",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Side dishes",
+   "en": "Fries",
+   "nl": "Frietjes",
+   "textEn": "",
+   "textNl": "",
+   "price": "3.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Side dishes",
+   "en": "Hash browns",
+   "nl": "Aardappelrösti",
+   "textEn": "",
+   "textNl": "",
+   "price": "4.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Side dishes",
+   "en": "Side salad",
+   "nl": "Slaatje",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Side dishes",
+   "en": "Sweet potatoes with Parmesan",
+   "nl": "Zoete aardappelen met Parmezaanse kaas",
+   "textEn": "",
+   "textNl": "",
+   "price": "6.00",
+   "allergens": "7",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Side dishes",
+   "en": "Garlic bread",
+   "nl": "Lookbrood",
+   "textEn": "",
+   "textNl": "",
+   "price": "4.00",
+   "allergens": "1",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Burgers",
+   "en": "Ardennes",
+   "nl": "",
+   "textEn": "Beef patty, cheddar cheese, creamy mushroom sauce, tomato, lettuce & pickles",
+   "textNl": "Rundvleesburger, cheddar, romige champignonsaus, tomaat, sla & augurk",
+   "price": "19.00",
+   "allergens": "1, 3, 7, 10",
+   "picture": "ardennes",
+   "home": ""
+  },
+  {
+   "section": "Burgers",
+   "en": "Black Angus Tennessee",
+   "nl": "",
+   "textEn": "Beef patty, cheddar cheese, crispy bacon, tomatoes, onion, pickled cucumber, lettuce, BBQ sauce & tartare sauce",
+   "textNl": "Rundvleesburger, cheddar, krokant spek, tomaat, ui, augurk, sla, BBQ-saus & tartaarsaus",
+   "price": "19.00",
+   "allergens": "1, 3, 7, 10, 11",
+   "picture": "black-angus-tennessee",
+   "home": ""
+  },
+  {
+   "section": "Burgers",
+   "en": "Chilli",
+   "nl": "",
+   "textEn": "Beef patty, cheddar cheese, pickled jalapeño, sriracha sauce, tomato & lettuce",
+   "textNl": "Rundvleesburger, cheddar, ingelegde jalapeño, srirachasaus, tomaat & sla",
+   "price": "18.00",
+   "allergens": "1, 3, 7, 10",
+   "picture": "chilli",
+   "home": ""
+  },
+  {
+   "section": "Burgers",
+   "en": "Smash",
+   "nl": "",
+   "textEn": "Two smashed beef patties, cheddar cheese, tomato, pickles, lettuce & burger sauce",
+   "textNl": "Dubbele smashburger, cheddar, tomaat, augurk, sla & burgersaus",
+   "price": "17.00",
+   "allergens": "1, 3, 7, 10",
+   "picture": "smash",
+   "home": ""
+  },
+  {
+   "section": "Burgers",
+   "en": "Roquefort",
+   "nl": "",
+   "textEn": "Black Angus beef patty, tartare sauce, burger sauce, lettuce, tomatoes, onion & Roquefort blue cheese",
+   "textNl": "Black Angus-rundvleesburger, tartaarsaus, burgersaus, sla, tomaat, ui & roquefortkaas",
+   "price": "19.00",
+   "allergens": "1, 3, 7, 10",
+   "picture": "roquefort",
+   "home": ""
+  },
+  {
+   "section": "Burgers",
+   "en": "Pulled pork",
+   "nl": "",
+   "textEn": "Smoked, slow-cooked pulled pork, coleslaw, pickles, tomato, lettuce & BBQ sauce",
+   "textNl": "Gerookte en langzaam gegaarde pulled pork, koolsalade, augurk, tomaat, sla & BBQ-saus",
+   "price": "18.00",
+   "allergens": "1, 3, 7, 10, 12",
+   "picture": "pulled-pork",
+   "home": ""
+  },
+  {
+   "section": "Burgers",
+   "en": "Cheesy Melt",
+   "nl": "",
+   "textEn": "Beef patty, tartare sauce, burger sauce, lettuce, tomatoes, crispy onion & melted cheese",
+   "textNl": "Rundvleesburger, tartaarsaus, burgersaus, sla, tomaat, krokante ui & gesmolten kaas",
+   "price": "19.00",
+   "allergens": "1, 3, 7, 10",
+   "picture": "cheesy-melt",
+   "home": ""
+  },
+  {
+   "section": "Burgers",
+   "en": "Chicken Avocado",
+   "nl": "",
+   "textEn": "Chicken patty, cheddar cheese, tomatoes, lettuce, pickles, avocado & tartare sauce",
+   "textNl": "Kipburger, cheddar, tomaat, sla, augurk, avocado & tartaarsaus",
+   "price": "16.00",
+   "allergens": "1, 3, 7, 10",
+   "picture": "chicken-avocado",
+   "home": ""
+  },
+  {
+   "section": "Burgers",
+   "en": "Veggie",
+   "nl": "",
+   "textEn": "Falafel patty, tomatoes, cucumber, red onion, sesame, coleslaw, lettuce, ketchup & vegan mayonnaise",
+   "textNl": "Falafelburger, tomaat, komkommer, rode ui, sesam, koolsalade, sla, ketchup & vegan mayonaise",
+   "price": "15.00",
+   "allergens": "1, 6, 10, 11, 12, 13",
+   "picture": "veggie",
+   "home": ""
+  },
+  {
+   "section": "Burgers",
+   "en": "Fish Burger",
+   "nl": "",
+   "textEn": "Deep-fried fish fillet, fresh cucumber, tomato, lettuce, crispy onions, tartare sauce & sesame sauce",
+   "textNl": "Gefrituurde visfilet, verse komkommer, tomaat, sla, krokante ui, tartaarsaus & sesamsaus",
+   "price": "18.00",
+   "allergens": "1, 3, 4, 7, 10, 11",
+   "picture": "fish-burger",
+   "home": ""
+  },
+  {
+   "section": "Extra toppings",
+   "en": "Crispy bacon",
+   "nl": "Krokant spek",
+   "textEn": "",
+   "textNl": "",
+   "price": "3.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Extra toppings",
+   "en": "Fried egg",
+   "nl": "Gebakken ei",
+   "textEn": "",
+   "textNl": "",
+   "price": "2.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Extra toppings",
+   "en": "Jalapeños",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "2.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Extra toppings",
+   "en": "Gluten-free bun",
+   "nl": "Glutenvrij broodje",
+   "textEn": "",
+   "textNl": "",
+   "price": "2.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Fish & seafood",
+   "en": "Fish & Chips",
+   "nl": "",
+   "textEn": "Crispy golden-battered fish with a tender, flaky centre, served with golden fries, sesame sauce and tartare sauce.",
+   "textNl": "Krokant gebakken vis in een luchtig beslag, heerlijk mals vanbinnen. Geserveerd met goudgele frietjes, sesamsaus en tartaarsaus.",
+   "price": "27.00",
+   "allergens": "1, 3, 4, 11",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Fish & seafood",
+   "en": "Natural Mussels",
+   "nl": "Mosselen Natuur",
+   "textEn": "Fresh mussels, simply steamed to perfection, allowing their natural sea flavour to shine.",
+   "textNl": "Verse mosselen, puur en perfect gestoomd, zodat hun natuurlijke zilte smaak volledig tot zijn recht komt.",
+   "price": "27.00",
+   "allergens": "9, 14",
+   "picture": "",
+   "home": "mussels"
+  },
+  {
+   "section": "Fish & seafood",
+   "en": "Wine Mussels",
+   "nl": "Mosselen met Witte Wijn",
+   "textEn": "Fresh mussels steamed in white wine, bringing out their natural sweetness and delicate flavour.",
+   "textNl": "Verse mosselen gestoomd in witte wijn, waardoor hun natuurlijke, verfijnde smaak volledig tot zijn recht komt.",
+   "price": "28.00",
+   "allergens": "9, 12, 14",
+   "picture": "",
+   "home": "mussels"
+  },
+  {
+   "section": "Fish & seafood",
+   "en": "Garlic Cream Mussels",
+   "nl": "Mosselen met Lookroom",
+   "textEn": "Fresh mussels cooked in a rich and creamy garlic sauce, combining delicate seafood flavours with aromatic garlic.",
+   "textNl": "Verse mosselen bereid in een rijke, romige looksaus, waarin de verfijnde smaak van mosselen en aromatische look samenkomen.",
+   "price": "28.00",
+   "allergens": "7, 9, 14",
+   "picture": "",
+   "home": "mussels"
+  },
+  {
+   "section": "Fish & seafood",
+   "en": "Antwerp Mussels",
+   "nl": "Antwerpse Mosselen",
+   "textEn": "Antwerp-inspired mussels, cooked in Belgian beer with a delicious blend of flavours for an authentic local experience.",
+   "textNl": "Onze Antwerpse mosselen, bereid in Belgisch bier met een heerlijke combinatie van smaken voor een authentieke lokale ervaring.",
+   "price": "28.00",
+   "allergens": "1, 9, 14",
+   "picture": "",
+   "home": "mussels"
+  },
+  {
+   "section": "Fish & seafood",
+   "en": "Chef’s Mussels Tom Kha",
+   "nl": "Mosselen van de Chef Tom Kha",
+   "textEn": "Our chef’s special: fresh mussels in a fragrant Thai-inspired Tom Kha broth, with creamy coconut and aromatic Asian flavours.",
+   "textNl": "De specialiteit van de chef: verse mosselen in een Thais geïnspireerde Tom Kha-bouillon met kokosmelk en Aziatische smaakaccenten.",
+   "price": "30.00",
+   "allergens": "2, 4, 6, 14",
+   "picture": "",
+   "home": "mussels"
+  },
+  {
+   "section": "Main courses",
+   "en": "Belgian Beef Stew",
+   "nl": "Vlaamse Stoofvlees",
+   "textEn": "Tender Belgian beef, slowly braised in rich traditional beer sauce. A true Belgian classic, full of flavour.",
+   "textNl": "Mals Belgisch rundvlees, langzaam gestoofd in rijke Belgische biersaus. Een echte Belgische klassieker boordevol smaak.",
+   "price": "27.00",
+   "allergens": "1, 9",
+   "picture": "stew",
+   "home": "classic"
+  },
+  {
+   "section": "Main courses",
+   "en": "Slow-cooked Ribs",
+   "nl": "Langzaam gegaarde Ribbetjes",
+   "textEn": "Tender pork ribs, slow-cooked for 4 hours in a smoker, served with a portion of golden fries and garlic mayonnaise.",
+   "textNl": "Malse varkensribbetjes, 4 uur langzaam gerookt in de rookoven, geserveerd met een portie goudgele frietjes en lookmayonaise.",
+   "price": "26.00",
+   "allergens": "3, 10",
+   "picture": "ribs",
+   "home": "classic"
+  },
+  {
+   "section": "Main courses",
+   "en": "Pork Knuckle with Sauerkraut",
+   "nl": "Varkensschenkel met Zuurkool",
+   "textEn": "Slow-roasted pork knuckle with crispy skin and tender meat, served with traditional sauerkraut. Authentic European flavours.",
+   "textNl": "Langzaam gegaarde varkensschenkel met een krokant korstje en heerlijk mals vlees, geserveerd met traditionele zuurkool. Een stevig gerecht met authentieke Europese smaken.",
+   "price": "28.00",
+   "allergens": "1, 12",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Main courses",
+   "en": "Filet Mignon with Pepper or Mushroom Sauce, 250 g",
+   "nl": "Filet Mignon met Peper- of Champignonsaus, 250 g",
+   "textEn": "Tender beef fillet, grilled to your liking and served with creamy pepper or rich mushroom home-made sauce.",
+   "textNl": "Malse ossenhaas, gegrild naar wens en geserveerd met romige pepersaus of rijke champignonsaus.",
+   "price": "29.00",
+   "allergens": "7",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Main courses",
+   "en": "Ribeye Steak with Herb Butter, 350 g",
+   "nl": "Ribeye met Kruidenboter, 350 g",
+   "textEn": "A juicy, flavourful rib-eye steak, grilled to perfection and finished with aromatic green herb butter that melts beautifully over the meat.",
+   "textNl": "Een sappige, smaakvolle ribeye, perfect gegrild en afgewerkt met aromatische kruidenboter die heerlijk over het vlees smelt.",
+   "price": "34.00",
+   "allergens": "7",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Sauces",
+   "en": "Mayonnaise",
+   "nl": "Mayonaise",
+   "textEn": "",
+   "textNl": "",
+   "price": "1.00",
+   "allergens": "",
+   "picture": "mayonnaise",
+   "home": ""
+  },
+  {
+   "section": "Sauces",
+   "en": "Ketchup",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "1.00",
+   "allergens": "",
+   "picture": "ketchup",
+   "home": ""
+  },
+  {
+   "section": "Sauces",
+   "en": "Truffle mayonnaise",
+   "nl": "Truffelmayonaise",
+   "textEn": "",
+   "textNl": "",
+   "price": "2.00",
+   "allergens": "",
+   "picture": "truffle-mayonnaise",
+   "home": ""
+  },
+  {
+   "section": "Sauces",
+   "en": "Barbecue",
+   "nl": "Barbecuesaus",
+   "textEn": "",
+   "textNl": "",
+   "price": "2.00",
+   "allergens": "",
+   "picture": "barbecue",
+   "home": ""
+  },
+  {
+   "section": "Sauces",
+   "en": "Tartare",
+   "nl": "Tartaarsaus",
+   "textEn": "",
+   "textNl": "",
+   "price": "2.00",
+   "allergens": "",
+   "picture": "tartare",
+   "home": ""
+  },
+  {
+   "section": "Sauces",
+   "en": "Blue cheese",
+   "nl": "Blauwekaassaus",
+   "textEn": "",
+   "textNl": "",
+   "price": "2.00",
+   "allergens": "",
+   "picture": "blue-cheese",
+   "home": ""
+  },
+  {
+   "section": "Sauces",
+   "en": "Burger",
+   "nl": "Burgersaus",
+   "textEn": "",
+   "textNl": "",
+   "price": "2.00",
+   "allergens": "",
+   "picture": "burger-sauce",
+   "home": ""
+  },
+  {
+   "section": "Sauces",
+   "en": "Sriracha",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "3.00",
+   "allergens": "",
+   "picture": "sriracha",
+   "home": ""
+  },
+  {
+   "section": "Sauces",
+   "en": "Sriracha mayo",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "3.00",
+   "allergens": "",
+   "picture": "sriracha-mayo",
+   "home": ""
+  },
+  {
+   "section": "Sauces",
+   "en": "Vegan mayonnaise",
+   "nl": "Vegan mayonaise",
+   "textEn": "",
+   "textNl": "",
+   "price": "3.00",
+   "allergens": "",
+   "picture": "vegan-mayonnaise",
+   "home": ""
+  },
+  {
+   "section": "Desserts",
+   "en": "Ice cream scoop",
+   "nl": "Bolletje ijs",
+   "textEn": "One scoop of your choice. Please ask our team for available varieties.",
+   "textNl": "Eén bolletje ijs naar keuze. Vraag ons team naar de beschikbare smaken.",
+   "price": "5.00",
+   "allergens": "3, 7",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Desserts",
+   "en": "Sorbet scoop",
+   "nl": "Bolletje sorbet",
+   "textEn": "One scoop of your choice. Please ask our team for available varieties.",
+   "textNl": "Eén bolletje sorbet naar keuze. Vraag ons team naar de beschikbare smaken.",
+   "price": "5.00",
+   "allergens": "6",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Desserts",
+   "en": "Stracciatella Ice Cream",
+   "nl": "Stracciatella-ijs",
+   "textEn": "Creamy gelato with mixed nuts & chocolate drops.",
+   "textNl": "Romig Italiaans ijs met gemengde noten & chocoladestukjes.",
+   "price": "6.00",
+   "allergens": "3, 7, 8",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Desserts",
+   "en": "Dame Blanche",
+   "nl": "",
+   "textEn": "A Belgian classic dessert: creamy vanilla ice cream topped with warm chocolate sauce and served with whipped cream.",
+   "textNl": "Een Belgische dessertklassieker: romig vanille-ijs overgoten met warme chocoladesaus en geserveerd met slagroom.",
+   "price": "6.00",
+   "allergens": "3, 7",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Desserts",
+   "en": "Chocolate Lava Cake",
+   "nl": "Moelleux au chocolat",
+   "textEn": "A warm chocolate cake with a soft, molten chocolate centre, served with a scoop of vanilla ice cream.",
+   "textNl": "Een warme chocoladetaart met een zachte, vloeibare chocoladekern, geserveerd met een bolletje vanille-ijs.",
+   "price": "6.00",
+   "allergens": "1, 3, 7",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Cocktails",
+   "en": "Aperol Spritz",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "9.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Cocktails",
+   "en": "Limoncello Spritz",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "9.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Cocktails",
+   "en": "Campari Spritz",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "10.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Cocktails",
+   "en": "Gin Tonic",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "11.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Cocktails",
+   "en": "Hugo",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "11.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Cocktails",
+   "en": "Campari Orange",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "9.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Cocktails",
+   "en": "Kir Royal",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "9.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Cocktails",
+   "en": "Vermouth Bianco",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "7.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Cocktails",
+   "en": "Vermouth Rouge",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "7.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Cocktails",
+   "en": "Porto Rouge",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "6.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Cocktails",
+   "en": "Negroni",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "13.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Cocktails",
+   "en": "Mojito",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "11.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Cocktails",
+   "en": "Porn Star Martini",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "12.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Cocktails",
+   "en": "Espresso Martini",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "12.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Cocktails",
+   "en": "Lazy Red Cheeks",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "12.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Cocktails",
+   "en": "Aperitif Maison",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "9.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Cocktails",
+   "en": "Bloody Mary",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "11.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Mocktails",
+   "en": "Aperitif Maison 0.0%",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "8.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Mocktails",
+   "en": "Mojito 0.0%",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "9.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Mocktails",
+   "en": "Hugo 0.0%",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "9.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Mocktails",
+   "en": "Porn Star Martini 0.0%",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "9.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Mocktails",
+   "en": "Limoncello Spritz 0.0%",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "8.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Draft beer",
+   "en": "Cristal 5.0%",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "25cl 3.50 / 33cl 4.50 / 50cl 7.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Draft beer",
+   "en": "Hoegaarden 4.9%",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "25cl 4.50 / 50cl 8.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Draft beer",
+   "en": "Grimbergen Blond (X-MAS) 6.7%",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "25cl 4.50 / 33cl 5.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Draft beer",
+   "en": "La Chouffe Blond 8%",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "25cl 5.00 / 33cl 6.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Draft beer",
+   "en": "Triple d’Anvers 8%",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "33cl 6.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Draft beer",
+   "en": "Bolleke De Koninck 5%",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "25cl 5.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Bottled beer",
+   "en": "Duvel 33cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Bottled beer",
+   "en": "Seef Blonde 33cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Bottled beer",
+   "en": "Tripel Karmeliet 33cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "6.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Bottled beer",
+   "en": "Westmalle Tripel 33cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "6.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Bottled beer",
+   "en": "Desperados 33cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Bottled beer",
+   "en": "Corona 33cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Bottled beer",
+   "en": "Westmalle Dubbel",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Bottled beer",
+   "en": "La Chouffe Cherry 33cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "6.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Bottled beer",
+   "en": "Kasteel Rouge 33cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Bottled beer",
+   "en": "Vedett IPA",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Bottled beer",
+   "en": "Liefmans Fruitesse 25cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Bottled beer",
+   "en": "Lindemans Kriek 25cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Bottled beer",
+   "en": "Lindemans Peach 25cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Bottled beer",
+   "en": "Cristal 0.0% 25cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "4.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Bottled beer",
+   "en": "Maes 0.0% 25cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "4.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Bottled beer",
+   "en": "La Chouffe 0.0%",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Bottled beer",
+   "en": "La Chouffe Cherry 0.0%",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Cider",
+   "en": "Dry Apple 20cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "7.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Cider",
+   "en": "Citra Hopped 20cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "7.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Cider",
+   "en": "Ginger Lemon 20cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "7.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Wine",
+   "en": "Cava",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "8.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Wine",
+   "en": "Prosecco",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "6.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Wine",
+   "en": "White: Chardonnay",
+   "nl": "Wit: Chardonnay",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Wine",
+   "en": "White: Chenin Blanc",
+   "nl": "Wit: Chenin Blanc",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Wine",
+   "en": "Rosé: Pinot Grigio",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Wine",
+   "en": "Red: Merlot",
+   "nl": "Rood: Merlot",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Wine",
+   "en": "Sweet wine: Gewürztraminer",
+   "nl": "Zoete wijn: Gewürztraminer",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Wine",
+   "en": "Sparkling 0.0%: Chardonnay",
+   "nl": "Bruisend 0.0%: Chardonnay",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Wine",
+   "en": "House wine, bottle 75cl",
+   "nl": "Huiswijn, fles 75cl",
+   "textEn": "",
+   "textNl": "",
+   "price": "25.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Wine",
+   "en": "Ruinart Blanc de Blancs Champagne, bottle",
+   "nl": "Ruinart Blanc de Blancs Champagne, fles",
+   "textEn": "",
+   "textNl": "",
+   "price": "120.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Digestif",
+   "en": "Jenever Braeckman Jonge",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "3.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Digestif",
+   "en": "Jenever Braeckman Oude",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "4.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Digestif",
+   "en": "Elixir d’Anvers",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "6.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Digestif",
+   "en": "Grappa di Moscato",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "7.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Digestif",
+   "en": "Chartreuse Jaune",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "8.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Digestif",
+   "en": "Chartreuse Verte",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "8.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Digestif",
+   "en": "Crème de Cassis",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Digestif",
+   "en": "Jägermeister",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Digestif",
+   "en": "Mandarine Napoléon",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "6.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Digestif",
+   "en": "Limoncello",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Digestif",
+   "en": "Ricard",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "6.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Digestif",
+   "en": "Baileys Irish Cream",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "6.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Digestif",
+   "en": "Homemade Digestif 5cl",
+   "nl": "Huisgemaakt digestief 5cl",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Spirits",
+   "en": "Jack Daniel’s",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "7.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Spirits",
+   "en": "Laphroaig 10YO",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "7.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Spirits",
+   "en": "Nikka From The Barrel",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "11.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Spirits",
+   "en": "Talisker 10YO",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "8.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Spirits",
+   "en": "Dewar’s White Label",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "7.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Spirits",
+   "en": "Grey Goose",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "8.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Spirits",
+   "en": "Absolut",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "6.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Spirits",
+   "en": "Diplomático Reserva Exclusiva 12YO",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "9.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Spirits",
+   "en": "Don Papa Baroko",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "7.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Spirits",
+   "en": "Espolòn Blanco",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "6.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Spirits",
+   "en": "Espolòn Reposado",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "7.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Spirits",
+   "en": "Hendrick’s",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "10.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Spirits",
+   "en": "Bombay",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "8.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Soft drinks",
+   "en": "Chaudfontaine Water",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "25cl 3.50 / 50cl 6.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Soft drinks",
+   "en": "Minute Maid Juice 20cl",
+   "nl": "Minute Maid fruitsap 20cl",
+   "textEn": "Orange, apple, multivitamin or tomato",
+   "textNl": "Sinaasappel, appel, multivitamine of tomaat",
+   "price": "3.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Soft drinks",
+   "en": "Cola / Fanta / Sprite 20cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "3.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Soft drinks",
+   "en": "Nordic Tonic 20cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "3.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Soft drinks",
+   "en": "Nordic Agrumes 20cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "3.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Soft drinks",
+   "en": "Nordic Bitter Lemon 20cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "3.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Soft drinks",
+   "en": "Fuze Tea Green 20cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "3.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Soft drinks",
+   "en": "Fuze Tea Sparkling Lemon 20cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "3.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Soft drinks",
+   "en": "Fuze Tea Peach Hibiscus 20cl",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "3.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Soft drinks",
+   "en": "Homemade Lemonade",
+   "nl": "Huisgemaakte limonade",
+   "textEn": "",
+   "textNl": "",
+   "price": "4.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Hot drinks",
+   "en": "Tea of your choice",
+   "nl": "Thee naar keuze",
+   "textEn": "",
+   "textNl": "",
+   "price": "3.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Hot drinks",
+   "en": "Espresso",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "3.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Hot drinks",
+   "en": "Café",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "3.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Hot drinks",
+   "en": "Double Espresso",
+   "nl": "Dubbele espresso",
+   "textEn": "",
+   "textNl": "",
+   "price": "4.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Hot drinks",
+   "en": "Cappuccino",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "4.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Hot drinks",
+   "en": "Latte",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Hot drinks",
+   "en": "Flat White",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Hot drinks",
+   "en": "Iced Latte",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "5.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Hot drinks",
+   "en": "Irish / Antwerp Coffee",
+   "nl": "",
+   "textEn": "",
+   "textNl": "",
+   "price": "8.50",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  }
+ ],
+ "allergens": [
+  {
+   "no": "1",
+   "en": "Gluten (cereals containing gluten)",
+   "nl": "Gluten (glutenbevattende granen)"
+  },
+  {
+   "no": "2",
+   "en": "Crustaceans",
+   "nl": "Schaaldieren"
+  },
+  {
+   "no": "3",
+   "en": "Eggs",
+   "nl": "Eieren"
+  },
+  {
+   "no": "4",
+   "en": "Fish",
+   "nl": "Vis"
+  },
+  {
+   "no": "5",
+   "en": "Peanuts",
+   "nl": "Pinda’s"
+  },
+  {
+   "no": "6",
+   "en": "Soy",
+   "nl": "Soja"
+  },
+  {
+   "no": "7",
+   "en": "Milk (including lactose)",
+   "nl": "Melk (inclusief lactose)"
+  },
+  {
+   "no": "8",
+   "en": "Nuts (almonds, hazelnuts, walnuts, cashew nuts, pecans, pistachios, macadamia and brazil nuts)",
+   "nl": "Noten (amandelen, hazelnoten, walnoten, cashewnoten, pecannoten, pistachenoten, macadamia- en brazilnoten)"
+  },
+  {
+   "no": "9",
+   "en": "Celery",
+   "nl": "Selderij"
+  },
+  {
+   "no": "10",
+   "en": "Mustard",
+   "nl": "Mosterd"
+  },
+  {
+   "no": "11",
+   "en": "Sesame",
+   "nl": "Sesam"
+  },
+  {
+   "no": "12",
+   "en": "Sulphur dioxide and sulphites in concentrations of more than 10 mg/kg or 10 mg/l",
+   "nl": "Zwaveldioxide en sulfieten in concentraties van meer dan 10 mg/kg of 10 mg/l"
+  },
+  {
+   "no": "13",
+   "en": "Lupin",
+   "nl": "Lupine"
+  },
+  {
+   "no": "14",
+   "en": "Molluscs",
+   "nl": "Weekdieren"
+  }
+ ],
+ "house": [
+  {
+   "picture": "street",
+   "frame": "gold",
+   "en": "Relax outside",
+   "nl": "Ontspan buiten",
+   "textEn": "Enjoy a calm moment on our terrace with the laid-back atmosphere of Antwerp.",
+   "textNl": "Geniet van een rustig moment op ons terras in de gemoedelijke sfeer van Antwerpen.",
+   "altEn": "The rose-painted doors of the restaurant standing open, with a painted barrel and flowers beside them",
+   "altNl": "De met rozen beschilderde deuren van het restaurant staan open, met ernaast een beschilderd vat en bloemen"
+  },
+  {
+   "picture": "dining-room",
+   "frame": "gold",
+   "en": "Under the glass roof",
+   "nl": "Onder het glazen dak",
+   "textEn": "Plants overhead, rugs underfoot and a table for everyone.",
+   "textNl": "Planten boven je hoofd, tapijten onder je voeten en een tafel voor iedereen.",
+   "altEn": "The dining room: wooden chairs and white tablecloths under a glass roof hung with plants",
+   "altNl": "De eetzaal: houten stoelen en witte tafelkleden onder een glazen dak vol planten"
+  },
+  {
+   "picture": "fireplace",
+   "frame": "oval",
+   "en": "Lounge area",
+   "nl": "Loungegedeelte",
+   "textEn": "Our lounge offers a warm and relaxed setting for starters, drinks and cosy evenings.",
+   "textNl": "Onze lounge biedt een warme setting voor voorgerechten, drankjes en gezellige avonden.",
+   "altEn": "A lit fireplace in a burgundy wall beside a leather armchair and a fringed lamp",
+   "altNl": "Een brandende haard in een bordeauxrode muur naast een leren fauteuil en een lamp met franjes"
+  },
+  {
+   "picture": "bar",
+   "frame": "gold",
+   "en": "The bar",
+   "nl": "De bar",
+   "textEn": "A seat under the glasses, with the whole room in view.",
+   "textNl": "Een plek onder de glazen, met zicht op de hele zaal.",
+   "altEn": "Wine glasses hanging above the bar, looking out over the dining room",
+   "altNl": "Wijnglazen boven de bar, met zicht op de eetzaal"
+  },
+  {
+   "picture": "armchair",
+   "frame": "oval",
+   "en": "The quiet corner",
+   "nl": "Het rustige hoekje",
+   "textEn": "An armchair, a lamp and nowhere else to be.",
+   "textNl": "Een fauteuil, een lamp en verder niets aan je hoofd.",
+   "altEn": "A button-back leather armchair under a lit lamp and a lace curtain",
+   "altNl": "Een gecapitonneerde leren fauteuil onder een brandende lamp en een kanten gordijn"
+  },
+  {
+   "picture": "sofa",
+   "frame": "gold",
+   "en": "Make yourself at home",
+   "nl": "Doe alsof je thuis bent",
+   "textEn": "",
+   "textNl": "",
+   "altEn": "A yellow velvet sofa and a carved coffee table under gold-framed paintings",
+   "altNl": "Een gele fluwelen sofa en een gesneden salontafel onder schilderijen in gouden lijsten"
+  }
+ ]
 }

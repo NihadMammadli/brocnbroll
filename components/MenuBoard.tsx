@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Section } from '@/content';
-import { Icon } from './Art';
+import { Art, CardFrame } from './Art';
 import { Photo } from './Photo';
 import { Prices } from './Prices';
 
@@ -12,7 +12,7 @@ type Props = {
   text: { food: string; drinks: string; filter: string; help: string; clear: string; hidden: string; list: string; advice: string; label: string };
 };
 
-/** The whole menu: food on paper, drinks on burgundy. */
+/** The whole menu: food on peach, drinks on the oxblood bar card, as they are printed. */
 export function MenuBoard({ sections, allergens, text }: Props) {
   const [off, setOff] = useState<string[]>([]);
   const [here, setHere] = useState<string | undefined>(sections[0]?.id);
@@ -57,38 +57,24 @@ export function MenuBoard({ sections, allergens, text }: Props) {
     const nav = bar.current;
     const a = nav?.querySelector<HTMLElement>('[aria-current]');
     if (nav && a) nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.clientWidth / 2, behavior: document.documentElement.classList.contains('motion') ? 'smooth' : 'auto' });
-  }, [here, off.length]);
-
-  /* The bar fades out on the side where more sections wait. */
-  useEffect(() => {
-    const nav = bar.current;
-    if (!nav) return;
-    const edge = () => {
-      nav.toggleAttribute('data-before', nav.scrollLeft > 4);
-      nav.toggleAttribute('data-after', nav.scrollLeft < nav.scrollWidth - nav.clientWidth - 4);
-    };
-    edge();
-    nav.addEventListener('scroll', edge, { passive: true });
-    addEventListener('resize', edge);
-    return () => {
-      nav.removeEventListener('scroll', edge);
-      removeEventListener('resize', edge);
-    };
-  }, []);
+  }, [here]);
 
   const side = (name: 'food' | 'drinks') => sections.filter((s) => s.side === name);
   const course = (s: Section) => {
     const dishes = s.dishes.filter((d) => !gone(d.allergens));
     if (!dishes.length) return null;
-    const look = dishes.some((d) => d.picture) && s.id === 'burgers' ? 'burgers' : s.side === 'drinks' ? 'card' : 'list';
+    const look = s.id === 'sauces' ? 'cups' : dishes.some((d) => d.picture) && s.id === 'burgers' ? 'burgers' : s.side === 'drinks' ? 'card' : 'list';
     return (
       <section key={s.id} id={s.id} className={`course course--${look}`} aria-labelledby={`${s.id}-h`}>
-        <h2 id={`${s.id}-h`}>{s.name}</h2>
+        <h2 id={`${s.id}-h`} className="course__title">
+          <span>{s.name}</span>
+          {s.icon && <Art name={s.icon as 'wine'} />}
+        </h2>
         {s.note && <p className="course__note">{s.note}</p>}
         <ul>
           {dishes.map((d) => (
             <li key={d.id} className="dish">
-              {look === 'burgers' && <Photo picture={d.picture} sizes="(max-width: 800px) 110px, 180px" decorative />}
+              {d.picture && (look === 'burgers' || look === 'cups') && <Photo picture={d.picture} sizes={look === 'cups' ? '84px' : '(max-width: 760px) 110px, 190px'} decorative />}
               <div>
                 <h3>{d.name}</h3>
                 {d.text && <p>{d.text}</p>}
@@ -104,7 +90,7 @@ export function MenuBoard({ sections, allergens, text }: Props) {
   return (
     <>
       <div className="menubar">
-        <nav ref={bar} data-after="" aria-label={`${text.food} / ${text.drinks}`}>
+        <nav ref={bar} aria-label={`${text.food} / ${text.drinks}`}>
           {sections.map((s) => (
             <a key={s.id} href={`#${s.id}`} aria-current={here === s.id ? 'true' : undefined}>
               {s.name}
@@ -113,7 +99,6 @@ export function MenuBoard({ sections, allergens, text }: Props) {
         </nav>
         <details className="filter">
           <summary>
-            <Icon name="filter" />
             {text.filter}
             {off.length > 0 && <b>{off.length}</b>}
           </summary>
@@ -142,10 +127,11 @@ export function MenuBoard({ sections, allergens, text }: Props) {
       </div>
       <div className="food">{side('food').map(course)}</div>
       <div className="drinks">
+        <CardFrame />
         <div className="drinks__cols">{side('drinks').map(course)}</div>
       </div>
       <section className="legend" id="allergens">
-        <h2>{text.list}</h2>
+        <h2 className="display display--s">{text.list}</h2>
         <ol>
           {allergens.map((a) => (
             <li key={a.no} value={Number(a.no)}>
