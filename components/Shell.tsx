@@ -10,12 +10,8 @@ const deco = Voltaire({ weight: '400', subsets: ['latin', 'latin-ext'], display:
 const hand = Pinyon_Script({ weight: '400', subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-hand' });
 const type = Courier_Prime({ weight: ['400', '700'], subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-type' });
 
-/**
- * Before the first paint: .motion when the visitor welcomes it, and .arrive when this
- * is also their first page here, so that the doors are what they see first. Both are
- * taken back if the bundle never comes.
- */
-const MOTION = `(function(){try{var d=document.documentElement,c=d.classList;if(!matchMedia('(prefers-reduced-motion: no-preference)').matches)return;c.add('motion');if(document.currentScript.dataset.page==='home'&&!location.hash&&!sessionStorage.getItem('arrived'))c.add('arrive');setTimeout(function(){if(!d.dataset.ready)c.remove('motion','arrive')},4000)}catch(e){}})()`;
+/** Adds .motion only when motion is welcome, and takes it back if the bundle never comes. */
+const MOTION = `(function(){try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: no-preference)').matches)return;d.classList.add('motion');setTimeout(function(){if(!d.dataset.ready)d.classList.remove('motion')},4000)}catch(e){}})()`;
 
 export const viewport: Viewport = { themeColor: '#4b1213', colorScheme: 'light' };
 
@@ -31,9 +27,9 @@ export function Shell({ lang, page, children }: { lang: Lang; page: 'home' | 'me
   const root = ROOT[lang];
   const at = (hash: string) => asset(`${root}${hash}`);
   return (
-    <html lang={LOCALE[lang]} className={`${deco.variable} ${hand.variable} ${type.variable}`} style={{ '--paper': `url(${media('wallpaper-760.webp')})` } as React.CSSProperties} suppressHydrationWarning>
+    <html lang={LOCALE[lang]} className={`${deco.variable} ${hand.variable} ${type.variable}`} style={{ '--boards': `url(${media('boards-238.webp')})`, '--paper': `url(${media('wallpaper-760.webp')})` } as React.CSSProperties} suppressHydrationWarning>
       <head>
-        <script data-page={page} dangerouslySetInnerHTML={{ __html: MOTION }} />
+        <script dangerouslySetInnerHTML={{ __html: MOTION }} />
       </head>
       <body data-page={page}>
         <a className="skip" href="#main">

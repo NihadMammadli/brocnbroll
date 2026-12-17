@@ -1,12 +1,12 @@
 import { contact, hours, house, LOCALE, menu, picture, ROOT, words, type Dish, type Lang } from '@/content';
-import { asset, mediaFilm } from '@/lib/paths';
+import { asset } from '@/lib/paths';
 import { groupHours } from '@/lib/hours';
 import { Art, CardFrame, Icon } from './Art';
 import { Beer } from './Beer';
 import { Clock } from './Clock';
+import { Doors, Leaves, Room } from './Doors';
 import { Film } from './Film';
 import { Fringe } from './Fringe';
-import { Hero } from './Hero';
 import { MapCard } from './MapCard';
 import { Motion } from './Motion';
 import { Photo } from './Photo';
@@ -18,7 +18,7 @@ import { Status } from './Status';
 export function Home({ lang }: { lang: Lang }) {
   return (
     <>
-      <Arrival lang={lang} />
+      <Doors lang={lang} />
       <House lang={lang} />
       <Burgers lang={lang} />
       <Classics lang={lang} />
@@ -27,63 +27,6 @@ export function Home({ lang }: { lang: Lang }) {
       <Close lang={lang} />
       <Motion />
     </>
-  );
-}
-
-/* On phones the sizes below are about three quarters of the real width on purpose.
-   Screens with three pixels per point would otherwise fetch pictures twice as heavy
-   for a sharpness nobody can see. */
-
-/** The closed doors, upright for phones and lying down for everything else. */
-function ClosedDoors({ className, priority }: { className: string; priority?: boolean }) {
-  const tall = picture('door-tall')!;
-  const wide = picture('door-wide')!;
-  return (
-    <picture className={className}>
-      <source media="(max-aspect-ratio: 9/10)" srcSet={tall.srcSet} sizes="(max-width: 800px) 68vw, 100vw" />
-      <img src={wide.src} srcSet={wide.srcSet} sizes="(max-width: 800px) 68vw, 100vw" alt="" width={wide.width} height={wide.height} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} decoding="async" />
-    </picture>
-  );
-}
-
-/* --------------------------------------- the doors open on the dining room */
-function Arrival({ lang }: { lang: Lang }) {
-  const t = words(lang);
-  const c = contact(lang);
-  const tall = picture('room-tall')!;
-  const wide = picture('room-wide')!;
-  return (
-    <section className="hero" id="top">
-      <picture className="hero__room">
-        <source media="(max-aspect-ratio: 9/10)" srcSet={tall.srcSet} sizes="(max-width: 800px) 68vw, 100vw" />
-        <img src={wide.src} srcSet={wide.srcSet} sizes="(max-width: 800px) 68vw, 100vw" alt="" width={wide.width} height={wide.height} fetchPriority="high" />
-      </picture>
-      <ClosedDoors className="hero__doors" priority />
-      <Hero tall={mediaFilm('doors-tall.mp4')} wide={mediaFilm('doors-wide.mp4')} />
-      <div className="hero__text">
-        <h1 className="display display--xl">
-          <Rich>{t('hero.title')}</Rich>
-        </h1>
-        <p className="actions">
-          <a className="oval" href={c.book} target="_blank" rel="noopener">
-            <span>{t('nav.book')}</span>
-          </a>
-          <a className="oval oval--line" href={asset(`${ROOT[lang]}menu/`)}>
-            <span>{t('nav.menu')}</span>
-          </a>
-        </p>
-      </div>
-      <div className="hero__foot">
-        <Status hours={hours} locale={LOCALE[lang]} text={{ openNow: t('visit.openNow'), opensAt: t('visit.opensAt'), opensOn: t('visit.opensOn') }} />
-        <a className="hero__cue" href="#house">
-          {t('hero.cue')}
-          <Icon name="down" />
-        </a>
-        <a className="hero__address" href="#visit">
-          {c.street}, {c.town}
-        </a>
-      </div>
-    </section>
   );
 }
 
@@ -371,21 +314,27 @@ function Visit({ lang }: { lang: Lang }) {
   );
 }
 
-/* ------------------------------------------- and the doors are closed again */
+/* --------------------------------------------------- and the doors close */
 function Close({ lang }: { lang: Lang }) {
   const t = words(lang);
   const c = contact(lang);
   return (
-    <section className="close">
-      <ClosedDoors className="close__doors" />
-      <div className="close__words">
-        <h2 className="display display--xl">
-          <Rich>{t('close.title')}</Rich>
-        </h2>
-        <p>{t('close.text')}</p>
-        <a className="oval" href={c.book} target="_blank" rel="noopener">
-          <span>{t('nav.book')}</span>
-        </a>
+    <section className="close" data-close>
+      <div className="close__stage">
+        <Room className="close__room" lazy />
+        <span className="close__dusk" data-close-dusk aria-hidden />
+        <div className="doors__scene">
+          <Leaves />
+        </div>
+        <div className="close__words" data-close-words>
+          <h2 className="display display--xl">
+            <Rich>{t('close.title')}</Rich>
+          </h2>
+          <p>{t('close.text')}</p>
+          <a className="oval" href={c.book} target="_blank" rel="noopener">
+            <span>{t('nav.book')}</span>
+          </a>
+        </div>
       </div>
     </section>
   );

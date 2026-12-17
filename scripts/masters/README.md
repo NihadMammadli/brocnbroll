@@ -20,14 +20,6 @@ converted with poppler, and a working folder called `.work/`.
 The right door leaf is the left one mirrored and moved up, because no
 photograph shows the right leaf straight on. Replace it when there is one.
 
-## The opening doors
-
-| Script | Makes | Needs |
-|---|---|---|
-| `doors.py` | The frames and the stills of the 3D doors | Blender 4.5 |
-| `photos.mjs` | The photographs of 16 December 2026 as masters, the two dining rooms included | Node, sharp |
-| `room.py` | Puts the dining room behind the doors in the finished frames. No rendering: about ten seconds a film | Python, Pillow |
-| `finish.py`, `brass.py` | Brighter lettering, then the films in `public/film` | Python, ffmpeg |
-
-Another room behind the doors is a new photograph, `room.py` and `finish.py film`. Only
-new doors need Blender. The branch `v2` has the commands in its README.
+`photos.mjs` (Node, sharp) made the masters of the photographs of 16 December 2026, with
+the two dining rooms that stand behind the doors. The carved 3D doors of version 2 and
+their scripts are on the branch `v2`.

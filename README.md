@@ -66,8 +66,8 @@ check all follow. No text a visitor can see belongs in `app/` or `components/`.
 master in `media/masters/` (not in git) to `public/img/`. Give a changed picture a new
 name, because servers and browsers keep the old one.
 
-The films in `public/film/` are the opening doors (one for phones, one for computers) and
-the stew (`stew-s` for phones). Each plays once and rests on a picture.
+The film in `public/film/` is the stew (`stew-s` for phones). It plays once and rests on a
+picture.
 
 They travel with the site until `NEXT_PUBLIC_MEDIA_URL` is set:
 

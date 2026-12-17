@@ -22,16 +22,14 @@ const fromMenu = (dir, widths) => (name) => ({
   name, src: `${dir}/${name}.png`, widths, origin: "Client's printed menu, 3 December 2026",
 });
 
-const door = (name, widths) => ({ name, src: `doors/${name}.png`, widths, quality: 90, origin: "Rendered in 3D for this site, after the client's own rose-painted doors" });
 const mussels = (name, file, rest) => ({ name, src: `mussels/mussels-${file}.jpg`, widths: [480, 800, 1200, 1600], aspect: 1.5, quality: 78, origin: "Client's own photograph, December 2026", ...rest });
 
 export const RECIPES = [
   { name: 'roses', src: 'textures/door-roses.png', widths: [600, 1100], quality: 78, origin: "The client's own painted doors, straightened from a photograph, November 2026" },
 
-  /* the first and the last screen: the doors, and the dining room behind them. The
-     room is cut exactly like the last frame of each film, so one becomes the other unseen */
-  door('door-tall', [720, 1080, 1440]),
-  door('door-wide', [1280, 1920, 2560]),
+  { name: 'boards', src: 'textures/door-boards.png', widths: [238], quality: 70, origin: "The client's own doors, November 2026" },
+
+  /* the dining room behind the doors, on the first and the last screen */
   { name: 'room-tall', src: 'photos/room-tall.jpg', widths: [720, 1080, 1440], crop: [0.225, 0.16, 0.6, 0.8], quality: 66, origin: "Client's own photograph, October 2026" },
   { name: 'room-wide', src: 'photos/room-wide.jpg', widths: [1280, 1920, 2560], crop: [0.065, 0.16, 0.87, 0.7341], quality: 74, origin: "Client's own photograph, October 2026" },
 

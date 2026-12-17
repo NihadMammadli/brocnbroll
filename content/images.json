@@ -297,26 +297,6 @@
   "width": 840,
   "height": 1096
  },
- "door-tall": {
-  "widths": [
-   720,
-   1080,
-   1440
-  ],
-  "width": 1440,
-  "height": 2880,
-  "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoQACAAPu1iqU2ppaOiMAgBMB2JQBOmUABp8FTcT6tyTOK3ZrQA/ngMwJcGXgN3f9hMd1IkAUZTGm6fyk3j13NzRDwlCdrPOrBkvtlAUGta7hAHEJGfds2+seRmm2yEHFrbwIlSTxn3Wt47JoBD+LGDuN8nS0C0AAA="
- },
- "door-wide": {
-  "widths": [
-   1280,
-   1920,
-   2560
-  ],
-  "width": 2560,
-  "height": 1440,
-  "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoQAAkAA4BaJYgCdADw122HQAD+uygLYENmr9KKrAi/pUEJe4ThQfE1Wo8lMPN4AAA="
- },
  "room-tall": {
   "widths": [
    720,
@@ -412,5 +392,13 @@
   "width": 1600,
   "height": 1067,
   "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAQCdASoQAAsAA4BaJbACdAC8iLMscgAA/sJTvLznxinTC0SrxVywR83n0Y6lTVLiYKa43XaGx08faALK+wO0FIVZ2urE66VVEZpErI3/lbqDWdPJd+8TtN5cBy1K7y+0tzm+bgdAAA=="
+ },
+ "boards": {
+  "widths": [
+   238
+  ],
+  "width": 238,
+  "height": 1002,
+  "blur": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAAAQAwCdASoQAEMAPu1yslMppqSipmgBMB2JZQDRRBJIJ8AA/u6laM/5HO9KkxWzzAAAAA=="
  }
 }
