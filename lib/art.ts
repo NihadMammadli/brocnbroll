@@ -1,5 +1,5 @@
 /**
- * The client's own drawings, taken from their printed bar card (menu bar new.pdf)
+ * The client's own drawings, taken from their printed bar card (menu-bar-2026-12.pdf)
  * with scripts/masters/art.py. Do not redraw them by hand.
  *
  * d path · f fill (1 ink, 0 ground) · s stroke (1 ink, 0 ground) · w stroke width

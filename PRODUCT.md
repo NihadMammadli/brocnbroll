@@ -103,12 +103,12 @@ never completed or corrected by guesswork.
 
 ## Evidence on Hand
 
-- `Broc'n Broll/all pics` (144 photos) and `Broc'n Broll/Done` (7 finished photos, 5
-  videos), taken in November 2026. Not in git.
-- `menu food new design.pdf` and `menu bar new.pdf`: the full menu, cut-out pictures
+- `media/originals/photos` (185 photographs, August to November 2026) and
+  `media/originals/videos` (5 films). Not in git.
+- `media/originals/menus`: the food menu and the bar card, December 2026. The full menu, cut-out pictures
   of all ten burgers and ten sauces, and the brand's vector artwork. Not in git.
 - The text of the current site in both languages.
-- **No photographs exist** of mussels, steak, cocktails, the terrace, or the rose
+- **No photographs exist** of mussels, steak, cocktails, or the rose
   doors closed.
 - **Nobody has confirmed** that the staff and guests in the photos agreed to appear
   on a website. Until someone does, no recognisable face goes on the page.

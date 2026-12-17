@@ -2,7 +2,7 @@
 /**
  * Builds the client's workbook from content/site.json.
  *
- *   npm run content:export              → brocnbroll-content.xlsx
+ *   npm run content:export              → media/client/brocnbroll-content.xlsx
  *   npm run content:export -- out.xlsx
  *
  * The workbook always holds the words that are on the site now, so the client
@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import ExcelJS from 'exceljs';
 import { TEXT, FIELDS, SHEETS } from '../content/registry.mjs';
 
-const out = process.argv[2] ?? 'brocnbroll-content.xlsx';
+const out = process.argv[2] ?? 'media/client/brocnbroll-content.xlsx';
 const data = JSON.parse(fs.readFileSync('content/site.json', 'utf8'));
 const pictures = Object.keys(JSON.parse(fs.readFileSync('content/images.json', 'utf8')));
 

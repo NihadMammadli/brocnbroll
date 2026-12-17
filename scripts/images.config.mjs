@@ -1,7 +1,7 @@
 /**
  * Every picture the site ships, and how it is cut from its master.
  *
- * The masters live in media-src/ and are not in git. The cut-out objects, the
+ * The masters live in media/masters/ and are not in git. The cut-out objects, the
  * door roses and the room's depth map were made from the client's photographs
  * and menu PDF with the scripts in scripts/masters/.
  *
@@ -14,17 +14,17 @@ const photo = (name, focus = [0.5, 0.5], aspect = 0.75) => ({
   name, src: `photos/${name}.jpg`, widths: [480, 800, 1200], aspect, focus, origin: "Client's own photograph, November 2026",
 });
 const object = (name, widths = [360, 720]) => ({
-  name, src: `objects/${name}.png`, widths, origin: "Cut out of the client's own photograph, November 2026",
+  name, src: `cutouts/${name}.png`, widths, origin: "Cut out of the client's own photograph, November 2026",
 });
 const fromMenu = (dir, widths) => (name) => ({
   name, src: `${dir}/${name}.png`, widths, origin: "Client's printed menu, 3 December 2026",
 });
 
 export const RECIPES = [
-  { name: 'roses', src: 'mural.png', widths: [600, 1100], quality: 78, origin: "The client's own painted doors, straightened from a photograph, November 2026" },
-  { name: 'boards', src: 'boards.png', widths: [238], quality: 70, origin: "The client's own doors, November 2026" },
-  { name: 'room', src: 'room.jpg', widths: [900, 1800], quality: 72, origin: "Client's own photograph, November 2026" },
-  { name: 'room-depth', src: 'room-depth.png', widths: [480], quality: 80, origin: 'Depth map computed from the room photograph' },
+  { name: 'roses', src: 'textures/door-roses.png', widths: [600, 1100], quality: 78, origin: "The client's own painted doors, straightened from a photograph, November 2026" },
+  { name: 'boards', src: 'textures/door-boards.png', widths: [238], quality: 70, origin: "The client's own doors, November 2026" },
+  { name: 'room', src: 'photos/flower-wall.jpg', widths: [900, 1800], quality: 72, origin: "Client's own photograph, November 2026" },
+  { name: 'room-depth', src: 'photos/flower-wall-depth.png', widths: [480], quality: 80, origin: 'Depth map computed from the room photograph' },
 
   photo('street', [0.45, 0.55]),
   photo('dining-room', [0.5, 0.45]),
@@ -33,7 +33,7 @@ export const RECIPES = [
   photo('armchair', [0.45, 0.6]),
   photo('glass-roof', [0.5, 0.4]),
   photo('sofa', [0.4, 0.55]),
-  { name: 'wallpaper', src: 'wallpaper-tile.png', widths: [760], quality: 66, origin: "The wallpaper on the client's own wall, made to repeat, November 2026" },
+  { name: 'wallpaper', src: 'textures/wallpaper-tile.png', widths: [760], quality: 66, origin: "The wallpaper on the client's own wall, made to repeat, November 2026" },
 
   object('frame', [420, 840]),
   object('clock', [420, 840]),

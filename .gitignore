@@ -1,8 +1,6 @@
-# the client's originals: photos, films and the print files of the menu
-Broc'n Broll
-menu bar new.pdf
-menu food new design.pdf
-media-src/
+# photographs, films and print files: too big for git, see media/README.md
+media/originals/
+media/masters/
 
 node_modules/
 .next/
@@ -16,5 +14,5 @@ next-env.d.ts
 .impeccable/mocks/
 
 # generated from content/site.json by "npm run content:export"
-brocnbroll-content.xlsx
+media/client/*.xlsx
 .content-import.json

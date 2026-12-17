@@ -31,7 +31,7 @@ working.
 ## Changing the words, the menu and the prices
 
 ```bash
-npm run content:export                                       # → brocnbroll-content.xlsx, send this
+npm run content:export                                       # → media/client/brocnbroll-content.xlsx, send this
 npm run content:update -- ~/Downloads/brocnbroll-content.xlsx   # ← when it comes back
 ```
 
@@ -60,7 +60,7 @@ check all follow. No text a visitor can see belongs in `app/` or `components/`.
 ## Pictures, and where they live
 
 `npm run images` cuts every picture listed in `scripts/images.config.mjs` from its
-master in `media-src/` (not in git) to `public/img/`. Give a changed picture a new
+master in `media/masters/` (not in git) to `public/img/`. Give a changed picture a new
 name, because servers and browsers keep the old one.
 
 The pictures travel with the site until `NEXT_PUBLIC_MEDIA_URL` is set:
@@ -86,8 +86,7 @@ straight into the workbook.
 
 ## Design
 
-[DESIGN.md](DESIGN.md) has the rules and [PRODUCT.md](PRODUCT.md) the facts. Three
-things are easy to break by accident:
+[PRODUCT.md](PRODUCT.md) has the facts. Three things are easy to break by accident:
 
 1. **The page is finished without motion.** A script in `<head>` adds `.motion` to
    `<html>` only when the visitor welcomes it, and removes it after four seconds if
@@ -122,8 +121,8 @@ site.
   bar", "The quiet corner" and "Make yourself at home", the headings "Burgers with
   our name on them" and "Look for the roses", and the short text about the bar.
 - **"20+ Belgian beers"** comes from the chalkboard at the door. The bar card lists 21.
-- **Terrace.** The text is from the old site. There is no photo of it, so the frame
-  shows the front door.
+- **Terrace.** The text is from the old site. The frame still shows the front door.
+  Photographs of the terrace arrived on 16 December: `media/originals/photos/terrace`.
 - **Allergens.** Copied from the print. The stray 7 beside the heading "Side dishes"
   was left out: does it apply to every side dish?
 - **Spelling corrected from the print:** "geïnspireer de", "van chef", "gegaard
@@ -131,7 +130,7 @@ site.
 - **Not on the new menu, so not here:** the shrimp Caesar salad and the scampi burger.
 - **Grimbergen (X-MAS)** is seasonal. Take it off in January.
 - **Photographs.** No recognisable faces are used, because nobody has confirmed that
-  staff and guests agreed. Still missing: mussels, cocktails, the terrace, and the
+  staff and guests agreed. Still missing: mussels, cocktails, and the
   doors closed. The fish burger picture in the menu PDF is small (353 px).
 - **The doors.** Who painted them, and do they want to be named?
 
@@ -143,4 +142,6 @@ site.
 | `components/` | One file per scene. `Motion.tsx` moves them |
 | `content/` | The registry, the content, the picture list |
 | `lib/` | Addresses, opening hours, SEO, the client's drawings |
+| `media/` | Photographs, films, menus, logo, and the Excel workbook. [media/README.md](media/README.md) says what is where |
+| `public/` | What the site serves. `public/img` is written by `npm run images`, never by hand |
 | `scripts/` | Excel, pictures, checks, preview. `masters/` records how the cut-outs were made |
