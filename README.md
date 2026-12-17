@@ -32,7 +32,7 @@ working.
 ## Changing the words, the menu and the prices
 
 ```bash
-npm run content:export                                       # → brocnbroll-content.xlsx, send this
+npm run content:export                                       # → media/client/brocnbroll-content.xlsx, send this
 npm run content:update -- ~/Downloads/brocnbroll-content.xlsx   # ← when it comes back
 ```
 
@@ -61,11 +61,11 @@ check all follow. No text a visitor can see belongs in `app/` or `components/`.
 ## Pictures and films, and where they live
 
 `npm run images` cuts every picture listed in `scripts/images.config.mjs` from its
-master in `media-src/` (not in git) to `public/img/`, and gives all photographs the
+master in `media/masters/` (not in git) to `public/img/`, and gives all photographs the
 same quiet grade. Give a changed picture a new name, because servers and browsers
 keep the old one.
 
-What we still need from the client is in [docs/IMAGES-NEEDED.md](docs/IMAGES-NEEDED.md).
+What we still need from the client is in [media/client/pictures-needed.md](media/client/pictures-needed.md).
 
 Three short silent films are in `public/film/`: the doors, the stew and the beer.
 Each plays once and then rests on a still picture. Each has two files, one for phones
@@ -158,4 +158,6 @@ site.
 | `components/` | `Home.tsx` is the page. `Hero`, `Film`, `Slides` and `Page` are the only parts with behaviour |
 | `content/` | The registry, the content, the picture list |
 | `lib/` | Addresses, opening hours, SEO, the client's wordmark |
+| `media/` | Photographs, films, menus, logo, and the Excel workbook. [media/README.md](media/README.md) says what is where |
+| `public/` | What the site serves. `public/img` is written by `npm run images`, never by hand |
 | `scripts/` | Excel, pictures, checks, preview. `masters/` records how the doors and the wallpaper were made |

@@ -36,4 +36,4 @@ Static export, two languages, every word from the workbook, pictures from one co
 
 ## Open decisions
 
-Opening hours, consent for faces, who painted the doors, whether "Broc" means brocante, and the photographs in docs/IMAGES-NEEDED.md.
+Opening hours, consent for faces, who painted the doors, whether "Broc" means brocante, and the photographs in media/client/pictures-needed.md.

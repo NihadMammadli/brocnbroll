@@ -6,18 +6,18 @@
  */
 import sharp from 'sharp';
 
-const TERRACE = "Broc'n Broll/WhatsApp Unknown 2026-12-16 at 09.19.47";
-const INSIDE = "Broc'n Broll/photos interior 28.10";
+const TERRACE = "media/originals/photos/terrace";
+const INSIDE = "media/originals/photos";
 const grade = (im) => im.modulate({ saturation: 0.88 }).linear([1.02, 1, 0.965], [0, 0, 0]);
 
 for (const [from, to, graded] of [
-  [`${TERRACE}/IMG_5131.JPG.jpeg`, 'terrace'],
-  [`${INSIDE}/IMG_5284.JPG`, 'lounge'],
-  [`${INSIDE}/IMG_5278.JPG`, 'long-table'],
-  [`${INSIDE}/IMG_5264.jpg`, 'room-wide', true],
-  [`${INSIDE}/IMG_5271.jpg`, 'room-tall', true],
+  [`${TERRACE}/terrace-tables-5131.jpg`, 'terrace'],
+  [`${INSIDE}/lounge/lounge-fireplace-5284.jpg`, 'lounge'],
+  [`${INSIDE}/interior/long-table-5278.jpg`, 'long-table'],
+  [`${INSIDE}/interior/dining-room-wide-with-sofa-5264.jpg`, 'room-wide', true],
+  [`${INSIDE}/interior/dining-room-tall-5271.jpg`, 'room-tall', true],
 ]) {
   const im = sharp(from).rotate();
-  const { width, height } = await (graded ? grade(im) : im).jpeg({ quality: 95, chromaSubsampling: '4:4:4' }).toFile(`media-src/photos/${to}.jpg`);
+  const { width, height } = await (graded ? grade(im) : im).jpeg({ quality: 95, chromaSubsampling: '4:4:4' }).toFile(`media/masters/photos/${to}.jpg`);
   console.log(`${to}.jpg ${width} × ${height}`);
 }

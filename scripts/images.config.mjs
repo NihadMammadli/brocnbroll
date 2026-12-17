@@ -1,7 +1,7 @@
 /**
  * Every picture the site ships, and how it is cut from its master.
  *
- * The masters live in media-src/ and are not in git.
+ * The masters live in media/masters/ and are not in git.
  *
  * widths  which sizes to write. Never wider than the master.
  * aspect  width ÷ height to cut to. Leave out to keep the master's shape.
@@ -25,7 +25,7 @@ export const RECIPES = [
   /* exactly what the last frame of each door film shows, so one becomes the other unseen */
   { name: 'room-tall', src: 'photos/room-tall.jpg', widths: [720, 1080, 1440], crop: [0.225, 0.16, 0.6, 0.8], quality: 66, origin: INSIDE },
   { name: 'room-wide', src: 'photos/room-wide.jpg', widths: [1280, 1920, 2560], crop: [0.065, 0.16, 0.87, 0.7341], quality: 74, origin: INSIDE },
-  { name: 'paper', src: 'wallpaper-tile.png', widths: [940], tone: ['#341012', '#481819'], quality: 93, origin: "The wallpaper on the client's own wall, redrawn in two shades of burgundy" },
+  { name: 'paper', src: 'textures/wallpaper-tile.png', widths: [940], tone: ['#341012', '#481819'], quality: 93, origin: "The wallpaper on the client's own wall, redrawn in two shades of burgundy" },
 
   photo('dining-room', [0.5, 0.45]),
   { ...photo('lounge'), crop: [0.33, 0.1, 0.45, 0.9], origin: INSIDE },
@@ -40,8 +40,8 @@ export const RECIPES = [
   photo('fire-table', [0.5, 0.95], 0.8),
   photo('ribs', [0.5, 0.5], 0.8),
   photo('stew', [0.5, 0.5], 0.8),
-  { name: 'stew-pour', src: 'photos/stew-end.png', widths: [480, 800, 1080], quality: 82, origin: "Frame of the client's own film, November 2026" },
-  { name: 'beer-pour', src: 'photos/beer-end.png', widths: [480, 800, 1080], quality: 82, origin: "Frame of the client's own film, November 2026" },
+  { name: 'stew-pour', src: 'film-frames/stew-last-frame.png', widths: [480, 800, 1080], quality: 82, origin: "Frame of the client's own film, November 2026" },
+  { name: 'beer-pour', src: 'film-frames/beer-last-frame.png', widths: [480, 800, 1080], quality: 82, origin: "Frame of the client's own film, November 2026" },
 
   ...['ardennes', 'black-angus-tennessee', 'chilli', 'smash', 'roquefort', 'pulled-pork', 'cheesy-melt', 'chicken-avocado', 'veggie', 'fish-burger'].map(burger),
 ];

@@ -1,7 +1,7 @@
 import bpy,bmesh,math,sys
 from mathutils import Vector
 argv=sys.argv[sys.argv.index('--')+1:]; mode=argv[0]; out=argv[1]; frames=argv[2]; samples=int(argv[3]); scale=float(argv[4]) if len(argv)>4 else 1
-P='media-src/'; C='.work/'
+P='media/masters/'; C='.work/'
 bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene
 def link(o): S.collection.objects.link(o); return o
 def mat(name,color=(.8,.8,.8),rough=.5,metal=0,coat=0):
@@ -27,7 +27,7 @@ def paint(side):
         return q.outputs[0]
     MW=1.12; MH=MW*4000/1500   # the painting's size on the leaf, anchored at the hinge
     x=sx.outputs['X']; u=mth('DIVIDE',x if side=='L' else mth('MULTIPLY',x,-1),MW); v=mth('DIVIDE',mth('ADD',sx.outputs['Z'],(.16 if side=='L' else -.52)),MH)
-    L.new(u,cx.inputs[0]); L.new(v,cx.inputs[1]); im=nt.nodes.new('ShaderNodeTexImage'); im.image=bpy.data.images.load(P+'mural.png',check_existing=True); im.extension='CLIP'; L.new(cx.outputs[0],im.inputs[0])
+    L.new(u,cx.inputs[0]); L.new(v,cx.inputs[1]); im=nt.nodes.new('ShaderNodeTexImage'); im.image=bpy.data.images.load(P+'textures/door-roses.png',check_existing=True); im.extension='CLIP'; L.new(cx.outputs[0],im.inputs[0])
     bw=nt.nodes.new('ShaderNodeRGBToBW'); L.new(im.outputs['Color'],bw.inputs[0]); hs=nt.nodes.new('ShaderNodeValToRGB'); L.new(bw.outputs[0],hs.inputs[0]); cr_=hs.color_ramp
     cr_.elements[0].position=.02; cr_.elements[0].color=(.022,.0022,.0045,1); cr_.elements[1].position=.95; cr_.elements[1].color=(.140,.040,.036,1); m_=cr_.elements.new(.35); m_.color=(.064,.0095,.0135,1)
     fade=nt.nodes.new('ShaderNodeMapRange'); fade.interpolation_type='SMOOTHSTEP'; fade.inputs['From Min'].default_value=.92; fade.inputs['From Max'].default_value=.18; L.new(u,fade.inputs['Value'])
@@ -107,7 +107,7 @@ HD=2.2
 for sx in (-1,1): a,b=sorted((sx*1.32,sx*1.4)); box('hall',a,b,.12,HD,-.1,3.2,dark,0)
 floor,fb=mat('floor',(.030,.015,.009),.38); box('floor',-1.4,1.4,.1,HD,-.1,-.004,floor,0); box('ceil',-1.4,1.4,.12,HD,2.95,3.2,dark,0)
 for sx in (-1,1): a,b=sorted((sx*1.44,sx*1.62)); box('hallend',a,b,HD-.05,HD+1.04,-.6,3.8,dark,0)   # the hall runs on to the room, so nothing shows past its end
-rm=bpy.data.materials.new('room'); rm.use_nodes=True; nt=rm.node_tree; nt.nodes.clear(); e=nt.nodes.new('ShaderNodeEmission'); t=nt.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(P+'room.jpg'); o_=nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(t.outputs[0],e.inputs[0]); e.inputs[1].default_value=.85; nt.links.new(e.outputs[0],o_.inputs[0])
+rm=bpy.data.materials.new('room'); rm.use_nodes=True; nt=rm.node_tree; nt.nodes.clear(); e=nt.nodes.new('ShaderNodeEmission'); t=nt.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(P+'photos/flower-wall.jpg'); o_=nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(t.outputs[0],e.inputs[0]); e.inputs[1].default_value=.85; nt.links.new(e.outputs[0],o_.inputs[0])
 bpy.ops.mesh.primitive_plane_add(size=1,location=(0,HD+1.0,1.50),rotation=(math.pi/2,0,0)); rp=bpy.context.object; RW=4.1 if mode=='tall' else 2.95; rp.scale=(RW,RW*4/3,1); rp.location.z=1.657 if mode=='wide' else 1.5; rp.data.materials.append(rm)
 # ---------- light: a street lamp high on the left, dusk, and warmth from inside
 def area(loc,rot,size,power,col,name='a'):

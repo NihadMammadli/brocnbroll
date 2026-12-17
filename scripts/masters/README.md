@@ -1,7 +1,7 @@
 # How the masters were made
 
 A record, not a pipeline. These scripts ran once to turn the client's photographs
-and menu PDFs into files in `media-src/`. They read from and write to a working
+and menu PDFs into files in `media/masters/`. They read from and write to a working
 folder called `.work/`.
 
 | Script | Makes | Needs |
@@ -24,7 +24,7 @@ blender -b --factory-startup -P doors.py -- tall hd/p 1-155 22 1.5 gpu
 blender -b --factory-startup -P doors.py -- wide hd/w 1-155 22 1.2 gpu
 blender -b --factory-startup -P doors.py -- close hd/close 1 128 2.5 gpu
 python finish.py p && python finish.py w
-python room.py p media-src/photos/room-tall.jpg lit room && python room.py w media-src/photos/room-wide.jpg lit room
+python room.py p media/masters/photos/room-tall.jpg lit room && python room.py w media/masters/photos/room-wide.jpg lit room
 python finish.py film p doors-tall && python finish.py film w doors-wide
 ```
 

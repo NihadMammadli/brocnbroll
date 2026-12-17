@@ -13,7 +13,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { RECIPES } from './images.config.mjs';
 
-const SRC = 'media-src';
+const SRC = 'media/masters';
 const OUT = 'public/img';
 const MANIFEST = 'content/images.json';
 const only = process.argv[2];
