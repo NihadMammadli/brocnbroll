@@ -107,7 +107,7 @@ HD=2.2
 for sx in (-1,1): a,b=sorted((sx*1.32,sx*1.4)); box('hall',a,b,.12,HD,-.1,3.2,dark,0)
 floor,fb=mat('floor',(.030,.015,.009),.38); box('floor',-1.4,1.4,.1,HD,-.1,-.004,floor,0); box('ceil',-1.4,1.4,.12,HD,2.95,3.2,dark,0)
 for sx in (-1,1): a,b=sorted((sx*1.44,sx*1.62)); box('hallend',a,b,HD-.05,HD+1.04,-.6,3.8,dark,0)   # the hall runs on to the room, so nothing shows past its end
-rm=bpy.data.materials.new('room'); rm.use_nodes=True; nt=rm.node_tree; nt.nodes.clear(); e=nt.nodes.new('ShaderNodeEmission'); t=nt.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(P+'room-quiet.jpg'); o_=nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(t.outputs[0],e.inputs[0]); e.inputs[1].default_value=.85; nt.links.new(e.outputs[0],o_.inputs[0])
+rm=bpy.data.materials.new('room'); rm.use_nodes=True; nt=rm.node_tree; nt.nodes.clear(); e=nt.nodes.new('ShaderNodeEmission'); t=nt.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(P+'room.jpg'); o_=nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(t.outputs[0],e.inputs[0]); e.inputs[1].default_value=.85; nt.links.new(e.outputs[0],o_.inputs[0])
 bpy.ops.mesh.primitive_plane_add(size=1,location=(0,HD+1.0,1.50),rotation=(math.pi/2,0,0)); rp=bpy.context.object; RW=4.1 if mode=='tall' else 2.95; rp.scale=(RW,RW*4/3,1); rp.location.z=1.657 if mode=='wide' else 1.5; rp.data.materials.append(rm)
 # ---------- light: a street lamp high on the left, dusk, and warmth from inside
 def area(loc,rot,size,power,col,name='a'):

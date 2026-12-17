@@ -2170,9 +2170,9 @@
     },
     {
       "place": "visit",
-      "picture": "paintings",
-      "altEn": "Tables along a wall of gold-framed paintings under the glass roof",
-      "altNl": "Tafels langs een muur met schilderijen in gouden lijsten onder het glazen dak"
+      "picture": "street",
+      "altEn": "The rose-painted doors of the restaurant standing open, with a painted barrel and flowers beside them",
+      "altNl": "De met rozen beschilderde deuren van het restaurant staan open, met ernaast een beschilderd vat en bloemen"
     },
     {
       "place": "close",
@@ -2264,13 +2264,13 @@
       "altNl": "De eetzaal: houten stoelen en witte tafelkleden onder een glazen dak vol planten"
     },
     {
-      "picture": "fireplace",
+      "picture": "lounge",
       "en": "Lounge area",
       "nl": "Loungegedeelte",
       "textEn": "Our lounge offers a warm and relaxed setting for starters, drinks and cosy evenings.",
       "textNl": "Onze lounge biedt een warme setting voor voorgerechten, drankjes en gezellige avonden.",
-      "altEn": "A lit fireplace in a burgundy wall beside a leather armchair and a fringed lamp",
-      "altNl": "Een brandende haard in een bordeauxrode muur naast een leren fauteuil en een lamp met franjes"
+      "altEn": "Leather and velvet armchairs around a low table, in front of a lit fireplace in a red wall",
+      "altNl": "Leren en fluwelen fauteuils rond een lage tafel, voor een brandende haard in een rode muur"
     },
     {
       "picture": "bar",
@@ -2291,22 +2291,22 @@
       "altNl": "Een gecapitonneerde leren fauteuil onder een brandende lamp en een kanten gordijn"
     },
     {
-      "picture": "table",
+      "picture": "long-table",
       "en": "A table for two, or twelve",
       "nl": "Een tafel voor twee, of voor twaalf",
       "textEn": "Wooden chairs, white linen and old paintings on the wall.",
       "textNl": "Houten stoelen, wit linnen en oude schilderijen aan de muur.",
-      "altEn": "A wooden table laid with a white cloth under a framed winter landscape",
-      "altNl": "Een houten tafel met een wit tafelkleed onder een ingelijst winterlandschap"
+      "altEn": "A long table with a white cloth under a painting of the cathedral, with a lit lamp in the corner",
+      "altNl": "Een lange tafel met een wit tafelkleed onder een schilderij van de kathedraal, met een brandende lamp in de hoek"
     },
     {
-      "picture": "street",
+      "picture": "terrace",
       "en": "Relax outside",
       "nl": "Ontspan buiten",
       "textEn": "Enjoy a calm moment on our terrace with the laid-back atmosphere of Antwerp.",
       "textNl": "Geniet van een rustig moment op ons terras in de gemoedelijke sfeer van Antwerpen.",
-      "altEn": "The rose-painted doors of the restaurant standing open, with a painted barrel and flowers beside them",
-      "altNl": "De met rozen beschilderde deuren van het restaurant staan open, met ernaast een beschilderd vat en bloemen"
+      "altEn": "Wooden tables with small lamps and green chairs on the cobbles, against a lit white stone wall at dusk",
+      "altNl": "Houten tafels met lampjes en groene stoelen op de kasseien, tegen een verlichte witte stenen muur bij valavond"
     }
   ]
 }

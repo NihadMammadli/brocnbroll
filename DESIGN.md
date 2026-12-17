@@ -240,9 +240,7 @@ the tile redrawn between `#341012` and `#481819`, 460px wide. The contrast betwe
 the two shades is low on purpose, so that text can sit straight on it. The original
 colours were part of what was rejected.
 
-The real wall shows on the first screen. There it is softened inside the photograph
-(`scripts/masters/quiet.py`: 40% of its colour, 68% of its brightness, a little
-warmer), so that the lamps and the gold frames lead. The film uses the same picture.
+The first screen shows the other side of the dining room, where the wall is plain.
 
 **Lines** are 1px in the text colour of their ground: 20% on paper and night, 22%
 on the wallpaper.
@@ -344,9 +342,9 @@ that way.
 
 **One grade.** Every picture listed with `photo()` in `scripts/images.config.mjs` gets
 the same treatment: saturation 0.88, red times 1.02, blue times 0.965. The pictures
-were taken on phones under different lamps, and this makes them one series. The room
-on the first screen and the last frames of the two food films do not get it, because
-they have to match the film they replace.
+were taken on phones under different lamps, and this makes them one series. The last
+frames of the two food films do not get it, because they have to match the film they
+replace. The room on the first screen has it in its master, film and picture alike.
 
 Icons are 24px with a 1.7px stroke and round ends. There are only those a control
 needs: arrow, back, menu, close, telephone, filter. The wordmark is the client's own artwork,

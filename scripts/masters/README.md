@@ -9,7 +9,8 @@ folder called `.work/`.
 | `doors.py` | The film and the stills of the doors: carved panels, brass name, the dining room behind | Blender 4.5 |
 | `flat.py`, `mural.py`, `heal.py` | Their painted roses, straightened from a photo and lifted off the boards. `doors.py` paints them on the panels | Python, OpenCV |
 | `paper.py` | Their wallpaper as a tile that repeats | Python, OpenCV |
-| `quiet.py` | `room-quiet.jpg` and `room-full-quiet.jpg`: the dining room with the flowers of the wallpaper softened, so that the lamps and the gold frames are what one sees. For the first screen only | Python, Pillow |
+| `photos.mjs` | The photographs of 16 December 2026 as masters: the two dining rooms, the lounge, the long table, the terrace | Node, sharp |
+| `room.py` | Puts the dining room behind the doors in the finished frames. No rendering: about ten seconds a film | Python, Pillow |
 | `art.py`, `vec.py` | The wordmark, from the bar card PDF | Python, poppler |
 | `cut1.py`, `depth.py`, `frame.py`, `masters.py`, `heal2.py` | Cut-outs and a depth map for the first version of the site. No longer used | Python, ONNX |
 
@@ -22,7 +23,9 @@ arguments are the frames, the samples, the scale and `gpu` for the graphics chip
 blender -b --factory-startup -P doors.py -- tall hd/p 1-155 22 1.5 gpu
 blender -b --factory-startup -P doors.py -- wide hd/w 1-155 22 1.2 gpu
 blender -b --factory-startup -P doors.py -- close hd/close 1 128 2.5 gpu
-python finish.py p doors-tall && python finish.py w doors-wide
+python finish.py p && python finish.py w
+python room.py p media-src/photos/room-tall.jpg lit room && python room.py w media-src/photos/room-wide.jpg lit room
+python finish.py film p doors-tall && python finish.py film w doors-wide
 ```
 
 `brass.py` brightens the lettering and nothing else. `finish.py` does that to every

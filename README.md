@@ -135,11 +135,11 @@ site.
 - **The doors on the first screen are drawn in 3D** after the real ones: carved
   panels, the name in brass and the roses in the colour of the paint. The real doors
   are flat boards with the roses in full colour. Is the client happy with that?
-- **The wallpaper on the first screen** is softened in the photograph, so that the
-  flowers do not shout over the text. The real one is brighter.
+- **The sign in the street** (photographs of October 2026) still has the old green logo
+  with the burger. Is it being replaced? Until then the site does not show it.
+- **Terrace photographs.** The neighbours' sign (P6 Antwerp) and a passer-by are in
+  some of them. The one on the site has neither.
 - **"20+ Belgian beers"** comes from the chalkboard at the door. The bar card lists 21.
-- **Terrace.** The text is from the old site. There is no photo of it, so the
-  picture shows the front door.
 - **Allergens.** Copied from the print. The stray 7 beside the heading "Side dishes"
   was left out: does it apply to every side dish?
 - **Spelling corrected from the print:** "geïnspireer de", "van chef", "gegaard
