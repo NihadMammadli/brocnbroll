@@ -6,12 +6,13 @@
  *
  * Nothing is written until the new content passes content:check, so a workbook
  * with a mistake in it leaves the site exactly as it was. On success it prints
- * what changed.
+ * what changed. Columns are found by their heading, so an older workbook with
+ * fewer languages still works: what it does not have stays as it is on the site.
  */
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import ExcelJS from 'exceljs';
-import { FIELDS, SHEETS } from '../content/registry.mjs';
+import { FIELDS, LANGUAGES, SHEETS } from '../content/registry.mjs';
 
 const src = process.argv[2];
 const target = 'content/site.json';
@@ -51,11 +52,23 @@ function read(row, i, col = {}) {
   return tidy(v);
 }
 
+const prev = JSON.parse(fs.readFileSync(target, 'utf8'));
+/** Where each heading is: { English: 2, Nederlands: 3, … } */
+const headings = (ws, n) => {
+  const at = {};
+  ws.getRow(n).eachCell((c, i) => (at[tidy(c.value).replace(/ \*$/, '')] = i));
+  return at;
+};
+
+const pictures = JSON.parse(fs.readFileSync('content/images.json', 'utf8'));
 const text = {};
+const top = headings(need('Text'), 1);
+if (!top.English || !top.id) stop('the headings of the Text sheet are gone.', 'Ask for the original workbook back.');
+const missing = LANGUAGES.filter((l) => !top[l.own]);
 need('Text').eachRow((row, n) => {
   if (n === 1) return;
-  const f = FIELDS.find((x) => x.path === read(row, 5)) ?? FIELDS.find((x) => x.label === read(row, 1) && !text[x.path]);
-  if (f) text[f.path] = f.same ? { all: read(row, 2) } : { en: read(row, 2), nl: read(row, 3) };
+  const f = FIELDS.find((x) => x.path === read(row, top.id)) ?? FIELDS.find((x) => x.label === read(row, 1) && !text[x.path]);
+  if (f) text[f.path] = f.same ? { all: read(row, top.English) } : Object.fromEntries(LANGUAGES.map((l) => [l.code, top[l.own] ? read(row, top[l.own]) : (prev.text?.[f.path]?.[l.code] ?? '')]));
 });
 const lost = FIELDS.filter((f) => !text[f.path]);
 if (lost.length) stop(`${lost.length} row(s) are missing from the Text sheet:`, ...lost.slice(0, 8).map((f) => `• ${f.groupName} › ${f.label}`), 'Was a row deleted? Ask for the original workbook back.');
@@ -63,10 +76,20 @@ if (lost.length) stop(`${lost.length} row(s) are missing from the Text sheet:`, 
 const lists = {};
 for (const sheet of SHEETS) {
   lists[sheet.key] = [];
+  const at = headings(need(sheet.name), 2);
+  const gone = sheet.columns.filter((c) => !at[c.header]);
+  if (gone.some((c) => !LANGUAGES.some((l) => c.header.includes(l.name)))) stop(`the sheet "${sheet.name}" has lost a column: ${gone.map((c) => c.header).join(', ')}.`, 'Ask for the original workbook back.');
   need(sheet.name).eachRow((row, n) => {
     if (n <= 2) return;
-    const item = Object.fromEntries(sheet.columns.map((c, i) => [c.key, read(row, i + 1, c)]));
-    if (Object.values(item).some(Boolean)) lists[sheet.key].push(item);
+    const item = Object.fromEntries(sheet.columns.map((c) => [c.key, at[c.header] ? read(row, at[c.header], c) : '']));
+    if (!Object.values(item).some(Boolean)) return;
+    const old = gone.length && (prev[sheet.key] ?? []).find((o) => o.en === item.en && (o.section ?? '') === (item.section ?? ''));
+    if (old) {
+      for (const c of gone) item[c.key] = old[c.key] ?? '';
+      /* pictures that were replaced on the site since that workbook was made */
+      for (const c of sheet.columns) if (c.image && !/^https:/.test(item[c.key]) && !pictures[item[c.key]]) item[c.key] = old[c.key] ?? '';
+    }
+    lists[sheet.key].push(item);
   });
 }
 
@@ -80,9 +103,9 @@ if (check.status !== 0) {
   process.exit(1);
 }
 
-const prev = JSON.parse(fs.readFileSync(target, 'utf8'));
 const notes = [];
-for (const f of FIELDS) for (const l of f.same ? ['all'] : ['en', 'nl']) {
+if (missing.length) notes.push(`this workbook has no ${missing.map((l) => l.name).join(' or ')}: those texts stay as they were. Check them where the English changed`);
+for (const f of FIELDS) for (const l of f.same ? ['all'] : LANGUAGES.map((x) => x.code)) {
   if (tidy(prev.text?.[f.path]?.[l]) !== text[f.path][l]) notes.push(`${f.groupName} › ${f.label}${f.same ? '' : ` (${l.toUpperCase()})`}`);
 }
 for (const s of SHEETS) {

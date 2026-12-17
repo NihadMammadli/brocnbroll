@@ -4,7 +4,7 @@ The website already works with the pictures we have. These are the ones that wou
 lift it, the most important first. You do not need to send everything at once.
 
 **Received on 16 December 2026, thank you:** the terrace (3), the dining room lying
-down and standing (9, 10) and the fireplace corner (13). The site does not use them yet. The
+down and standing (9, 10) and the fireplace corner (13). Since 17 December also the mussels (1). The
 other numbers stay as they were.
 
 **For every photograph:** the original file from the camera or phone (HEIC, JPG or
@@ -17,7 +17,6 @@ to be on the website.
 
 | # | What | How | Where it goes |
 |---|---|---|---|
-| 1 | **Mussels**, one pot per kind: natural, wine, garlic cream, Antwerp, Tom Kha | In the pot they are served in, on a laid table, from table height. At least one, all five if possible | Beside the mussels on the home page. The place is ready and empty |
 | 2 | **The front doors, closed**, straight on | Standing in the middle of the street, both doors fully in the picture. Once by day, once in the evening with the lamps on | To match the film of the doors to the real ones |
 | 4 | **Cocktails**: two or three house favourites | On the bar, dark background, one light from the side | The bar |
 | 5 | **A Belgian beer** freshly poured, in its own glass | On the bar or on a table | The bar |

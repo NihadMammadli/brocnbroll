@@ -7,7 +7,7 @@
  * build; warnings are printed and let it through.
  */
 import fs from 'node:fs';
-import { FIELDS, SHEETS, parsePrice, parseAllergens } from '../content/registry.mjs';
+import { FIELDS, LANGUAGES, SHEETS, parsePrice, parseAllergens } from '../content/registry.mjs';
 
 const file = process.argv[2] ?? 'content/site.json';
 const pictures = JSON.parse(fs.readFileSync('content/images.json', 'utf8'));
@@ -35,9 +35,9 @@ for (const f of FIELDS) {
     err(where, `the row "${f.path}" is missing.`);
     continue;
   }
-  for (const lang of f.same ? ['all'] : ['en', 'nl']) {
+  for (const lang of f.same ? ['all'] : LANGUAGES.map((l) => l.code)) {
     const v = String(entry[lang] ?? '').trim();
-    const at = f.same ? where : `${where} (${lang === 'en' ? 'English' : 'Nederlands'})`;
+    const at = f.same ? where : `${where} (${LANGUAGES.find((l) => l.code === lang).name})`;
     if (!v) {
       if (f.required !== false) err(at, 'is empty, and this one cannot be left empty.');
       continue;
@@ -49,7 +49,7 @@ for (const f of FIELDS) {
 }
 for (const key of Object.keys(data.text ?? {})) if (!FIELDS.some((f) => f.path === key)) warn('Text', `"${key}" is not used by the site and is ignored.`);
 for (const p of ['contact.bookingUrl', 'address.mapsUrl']) if (!/^https:\/\/\S+$/.test(data.text?.[p]?.all ?? '')) err('Text', `${p} must be a full link that starts with https://`);
-for (const l of ['en', 'nl']) if (!/^\+\d[\d\s]{8,}$/.test(data.text?.['contact.phone']?.[l] ?? '')) err('Text › Phone number', `"${data.text?.['contact.phone']?.[l]}" must start with + and the country code, such as +32 470 00 00 00.`);
+for (const { code: l } of LANGUAGES) if (!/^\+\d[\d\s]{8,}$/.test(data.text?.['contact.phone']?.[l] ?? '')) err('Text › Phone number', `"${data.text?.['contact.phone']?.[l]}" must start with + and the country code, such as +32 470 00 00 00.`);
 
 /* ------------------------------------------------------------------ lists */
 const sections = new Set((data.sections ?? []).map((s) => s.en));
@@ -79,7 +79,7 @@ for (const sheet of SHEETS) {
       if (c.image && !/^https:\/\/\S+$/.test(v) && !pictures[v]) err(where, `there is no picture called "${v}". Use a full https:// link, or one of: ${Object.keys(pictures).join(', ')}.`);
     }
     if (sheet.key === 'hours' && Boolean(row.open) !== Boolean(row.close)) err(where, 'has only one of its two times. Fill in both, or clear both for a closed day.');
-    if (sheet.key === 'menu' && row.home === 'classic' && !row.picture) err(where, 'is marked "classic" for the home page, which needs a picture.');
+    if (sheet.key === 'menu' && row.home && !row.picture) err(where, `is marked "${row.home}" for the home page, which needs a picture.`);
   });
 }
 const days = (data.hours ?? []).map((h) => h.day);
@@ -93,4 +93,4 @@ if (errors.length) {
   console.log(`\ncontent:check: ${errors.length} problem${errors.length === 1 ? '' : 's'} to fix.`);
   process.exit(1);
 }
-console.log(`content:check: ✓ ${FIELDS.length} texts in two languages · ${data.menu.length} dishes and drinks in ${sections.size} sections`);
+console.log(`content:check: ✓ ${FIELDS.length} texts in ${LANGUAGES.length} languages · ${data.menu.length} dishes and drinks in ${sections.size} sections`);

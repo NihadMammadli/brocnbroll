@@ -37,9 +37,10 @@ people are in it. It opens in Excel.
 |---|---|
 | `photos` | Photographs, turned upright and resized. `flower-wall` is the dining room with the flowered wallpaper |
 | `cutouts` · `burgers` · `sauces` | Objects without a background |
+| `mussels` | The client's photographs of 17 December 2026, as they came. Cheese and tomato are not on the menu |
 | `textures` | The roses and the boards of the front door, and the wallpaper as a tile |
-| `doors` | The 3D doors of version 2 |
-| `film-frames` | The last frame of the beer and stew films of version 2 |
+| `doors` | The 3D doors of the first and the last screen |
+| `film-frames` | The last frame of the beer and stew films |
 | `workings` | Steps in between, and the tools that photographed the site for review |
 
 ## Names

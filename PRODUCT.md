@@ -59,7 +59,7 @@ familiar on purpose. Burgers have the house initials branded on the bun.
 
 ## Capabilities and Constraints
 
-**Two languages.** English at `/`, Dutch at `/nl-be/`. Both addresses exist today
+**Four languages.** English at `/`, Dutch at `/nl-be/`, French at `/fr/`, Spanish at `/es/` (the last two since 17 December 2026). The first two addresses exist today
 and must keep working.
 
 **Confirmed facts**
@@ -108,7 +108,7 @@ never completed or corrected by guesswork.
 - `media/originals/menus`: the food menu and the bar card, December 2026. The full menu, cut-out pictures
   of all ten burgers and ten sauces, and the brand's vector artwork. Not in git.
 - The text of the current site in both languages.
-- **No photographs exist** of mussels, steak, cocktails, or the rose
+- **No photographs exist** of steak, cocktails, or the rose
   doors closed.
 - **Nobody has confirmed** that the staff and guests in the photos agreed to appear
   on a website. Until someone does, no recognisable face goes on the page.
@@ -121,7 +121,7 @@ never completed or corrected by guesswork.
    out of their kitchen.
 3. **Booking, calling and finding it are never more than one tap away.**
 4. **The client owns every word.** If it is on the page, it is in the workbook.
-5. **Both languages are first-class.** Dutch is written, not translated back.
+5. **Every language is first-class.** Dutch is written, not translated back.
 
 ## Accessibility & Inclusion
 

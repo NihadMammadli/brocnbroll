@@ -11,7 +11,7 @@
  */
 import fs from 'node:fs';
 import ExcelJS from 'exceljs';
-import { TEXT, FIELDS, SHEETS } from '../content/registry.mjs';
+import { TEXT, FIELDS, LANGUAGES, SHEETS } from '../content/registry.mjs';
 
 const out = process.argv[2] ?? 'media/client/brocnbroll-content.xlsx';
 const data = JSON.parse(fs.readFileSync('content/site.json', 'utf8'));
@@ -56,13 +56,14 @@ function open(cell, value, wrap) {
   ws.getColumn(1).width = 112;
   const lines = [
     ['h', "How to change the Broc'n Broll website"],
-    ['p', 'Every word on the website is in this file, in English and in Dutch. Change what you want, save the file and send it back. That is all.'],
+    ['p', `Every word on the website is in this file, in ${LANGUAGES.map((l) => l.name).join(', ').replace(/, ([^,]*)$/, ' and $1')}. Change what you want, save the file and send it back. That is all.`],
     ['t', 'Five things to know'],
     ['p', '1.  Type only in the white cells. The coloured ones are labels and are locked.'],
     ['p', '2.  Do not rename the tabs or change the columns. Adding and removing rows is fine.'],
     ['p', '3.  To leave something out, empty the cell. The website leaves that part out and never shows a gap.'],
     ['p', '4.  Words between *stars* in a heading appear in the curly handwriting of your logo: Our *menu*'],
     ['p', '5.  For a new line inside a cell, hold Alt and press Enter.'],
+    ['p', 'When you change a text in one language, change it in the others too. They are side by side.'],
     ['t', 'The menu'],
     ['p', 'One row is one dish or drink. The first column says which section it belongs to. New sections go on the "Menu sections" tab.'],
     ['p', 'Prices: just the number, 12.00. For different sizes: 25cl 3.50 / 33cl 4.50. Do not type the € sign.'],
@@ -89,12 +90,13 @@ function open(cell, value, wrap) {
 /* ------------------------------------------------------------------- Text */
 {
   const ws = wb.addWorksheet('Text', { properties: { tabColor: { argb: OX } }, views: [{ state: 'frozen', ySplit: 1, xSplit: 1 }] });
-  ws.columns = [{ width: 32 }, { width: 58 }, { width: 58 }, { width: 52 }, { width: 24, hidden: true }];
-  header(ws, ['What to change', 'English', 'Nederlands', 'Notes', 'id']);
+  const N = LANGUAGES.length;
+  ws.columns = [{ width: 32 }, ...LANGUAGES.map(() => ({ width: 52 })), { width: 52 }, { width: 24, hidden: true }];
+  header(ws, ['What to change', ...LANGUAGES.map((l) => l.own), 'Notes', 'id']);
   for (const f of TEXT) {
     if (f.group) {
       const row = ws.addRow([f.group]);
-      ws.mergeCells(row.number, 1, row.number, 4);
+      ws.mergeCells(row.number, 1, row.number, N + 2);
       row.height = 24;
       row.getCell(1).font = { bold: true, size: 11, color: { argb: ROSE } };
       row.getCell(1).fill = fill(PEACH);
@@ -102,22 +104,23 @@ function open(cell, value, wrap) {
       continue;
     }
     const v = data.text[f.path] ?? {};
-    const notes = [f.help, f.same ? 'Same in both languages.' : '', f.required === false ? 'May be left empty.' : ''].filter(Boolean).join(' ');
-    const row = ws.addRow([f.label, '', '', notes, f.path]);
+    const notes = [f.help, f.same ? 'Same in every language.' : '', f.required === false ? 'May be left empty.' : ''].filter(Boolean).join(' ');
+    const row = ws.addRow([f.label, ...LANGUAGES.map(() => ''), notes, f.path]);
     row.getCell(1).font = { bold: true, size: 11, color: { argb: OX } };
-    row.getCell(4).font = { italic: true, size: 10, color: { argb: GREY } };
-    for (const i of [1, 4]) row.getCell(i).alignment = { vertical: 'top', wrapText: true };
-    open(row.getCell(2), f.same ? v.all ?? '' : v.en ?? '', true);
-    if (f.same) row.getCell(3).fill = fill(SOFT);
-    else open(row.getCell(3), v.nl ?? '', true);
-    row.height = Math.max(20, tall(f.same ? v.all : v.en, 54), tall(v.nl, 54), tall(notes, 50));
+    row.getCell(N + 2).font = { italic: true, size: 10, color: { argb: GREY } };
+    for (const i of [1, N + 2]) row.getCell(i).alignment = { vertical: 'top', wrapText: true };
+    LANGUAGES.forEach((l, i) => {
+      if (f.same && i) row.getCell(i + 2).fill = fill(SOFT);
+      else open(row.getCell(i + 2), (f.same ? v.all : v[l.code]) ?? '', true);
+    });
+    row.height = Math.max(20, ...LANGUAGES.map((l) => tall(f.same ? v.all : v[l.code], 48)), tall(notes, 50));
   }
   await ws.protect('', PROTECT);
 }
 
 /* ------------------------------------------------------------ the lists */
 for (const sheet of SHEETS) {
-  const ws = wb.addWorksheet(sheet.name, { properties: { tabColor: { argb: OX } }, views: [{ state: 'frozen', ySplit: 2 }] });
+  const ws = wb.addWorksheet(sheet.name, { properties: { tabColor: { argb: OX } }, views: [{ state: 'frozen', ySplit: 2, xSplit: sheet.freeze ?? 0 }] });
   ws.columns = sheet.columns.map((c) => ({ width: c.width ?? 24 }));
   const intro = ws.addRow([sheet.intro]);
   ws.mergeCells(1, 1, 1, Math.min(sheet.columns.length, 6));

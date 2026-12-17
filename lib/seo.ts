@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { contact, hours, LANGS, LOCALE, menu, ROOT, words, type Lang } from '@/content';
+import { contact, hours, language, LANGS, LOCALE, menu, ROOT, words, type Lang } from '@/content';
 import { absolute } from './paths';
 
 type Page = 'home' | 'menu';
@@ -18,7 +18,7 @@ export function pageMetadata(lang: Lang, page: Page): Metadata {
       canonical: url,
       languages: { ...Object.fromEntries(LANGS.map((l) => [LOCALE[l], absolute(pagePath(l, page))])), 'x-default': absolute(pagePath('en', page)) },
     },
-    openGraph: { type: 'website', url, siteName: t('brand.name'), locale: lang === 'en' ? 'en_GB' : 'nl_BE', title, description, images: [{ url: ogImage, width: 1200, height: 630, type: 'image/jpeg', alt: t('brand.name') }] },
+    openGraph: { type: 'website', url, siteName: t('brand.name'), locale: language(lang).og, title, description, images: [{ url: ogImage, width: 1200, height: 630, type: 'image/jpeg', alt: t('brand.name') }] },
     twitter: { card: 'summary_large_image', title, description, images: [ogImage] },
   };
 }

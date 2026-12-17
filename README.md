@@ -1,13 +1,13 @@
 # Broc'n Broll
 
 The website of Broc'n Broll, a Belgian restaurant and vintage bar at
-Blauwmoezelstraat 7, Antwerp. English and Dutch. It will replace the Webflow site
+Blauwmoezelstraat 7, Antwerp. English, Dutch, French and Spanish. It will replace the Webflow site
 at https://brocnbroll.be/.
 
-Next.js (App Router) + TypeScript, exported as plain files. GSAP and a little
-WebGL for motion. No CMS and no backend: the client edits an Excel workbook.
+Next.js (App Router) + TypeScript, exported as plain files. GSAP for motion. No CMS and no backend: the client edits an Excel workbook.
 
-**Status: first draft.** Preview: https://nihadmammadli.github.io/brocnbroll/
+**Status: version 1, with the client's first round of changes** (December 2026). The
+untouched version 1 is at `/v1/` of the preview, version 2 on the branch `v2`. Preview: https://nihadmammadli.github.io/brocnbroll/
 (hidden from search engines).
 
 ```bash
@@ -22,11 +22,14 @@ npm run preview    # publishes to GitHub Pages from the gh-pages branch
 
 | Address | Page |
 |---|---|
-| `/` · `/nl-be/` | Home: the doors, the house, burgers, favourite dishes, the bar, visit |
-| `/menu/` · `/nl-be/menu/` | The whole menu with prices, and a filter that hides allergens |
+| `/` · `/nl-be/` · `/fr/` · `/es/` | Home: the doors, the house, burgers, favourite dishes and mussels, the bar, visit |
+| `/menu/` · `/nl-be/menu/` · `/fr/menu/` · `/es/menu/` | The whole menu with prices, and a filter that hides allergens |
 
-Both home addresses exist on the old site, so links and search results keep
-working.
+`/` and `/nl-be/` exist on the old site, so links and search results keep working.
+
+The languages are one list, `LANGUAGES` in `content/registry.mjs`. The workbook, the
+checks, the language switch, the sitemap and the links between languages all read it.
+A new one is a line there, its texts, and a folder in `app/`.
 
 ## Changing the words, the menu and the prices
 
@@ -63,14 +66,15 @@ check all follow. No text a visitor can see belongs in `app/` or `components/`.
 master in `media/masters/` (not in git) to `public/img/`. Give a changed picture a new
 name, because servers and browsers keep the old one.
 
-The pictures travel with the site until `NEXT_PUBLIC_MEDIA_URL` is set:
+The films in `public/film/` are the opening doors (one for phones, one for computers) and
+the stew (`stew-s` for phones). Each plays once and rests on a picture.
 
-1. Upload the folder `public/img` to the bucket as `img/`. RustFS and Cloudflare R2
-   both speak S3, so one command fits either:
+They travel with the site until `NEXT_PUBLIC_MEDIA_URL` is set:
+
+1. Upload `public/img` and `public/film` to the bucket as `img/` and `film/`. RustFS
+   and Cloudflare R2 both speak S3, so one command fits either:
    `aws s3 sync public/img s3://BUCKET/img --endpoint-url https://…`
-2. Let the bucket allow `GET` from the site's address (CORS). The room behind the
-   doors is drawn with WebGL, which refuses pictures from elsewhere without it.
-3. Build with `NEXT_PUBLIC_MEDIA_URL=https://…` (the address above `img/`).
+2. Build with `NEXT_PUBLIC_MEDIA_URL=https://…` (the address above `img/`).
 
 Once a bucket exists, the client can also paste the link of an uploaded photo
 straight into the workbook.
@@ -91,8 +95,9 @@ straight into the workbook.
 1. **The page is finished without motion.** A script in `<head>` adds `.motion` to
    `<html>` only when the visitor welcomes it, and removes it after four seconds if
    the code never arrives. Only `.motion` may hide or pin anything.
-2. **Scrolling belongs to `Motion.tsx`.** Do not set `scroll-behavior: smooth`: it
-   would crawl through every pinned scene on the way to a link.
+2. **Links jump.** A link to a section goes straight there, and what is on the screen on
+   arrival has finished moving (`land` and `settle` in `Motion.tsx`). Do not set
+   `scroll-behavior: smooth`: it would crawl through every scene on the way.
 3. **The client's drawings are theirs.** The wordmark, the monogram, the frame and
    the glasses in `lib/art.ts` come from their printed bar card. Do not redraw them.
 
@@ -128,9 +133,16 @@ site.
 - **Spelling corrected from the print:** "geïnspireer de", "van chef", "gegaard
   Ribbetjes", and two dishes typed with a Cyrillic С.
 - **Not on the new menu, so not here:** the shrimp Caesar salad and the scampi burger.
+- **French and Spanish** are our translations, the menu and the allergens included. Please
+  let somebody who speaks them read the Excel file before launch.
+- **Phone.** The French and the Spanish pages show the English number. Who answers those?
+- **Mussel photographs** (17 December) are matched by what is on the table: lemon and
+  celery = natural, wine glass = wine, cream and garlic = garlic cream, curry = Tom Kha.
+  None shows beer, so the Antwerp mussels have a close-up of the pot. Right?
+  Two more show mussels with cheese and with tomatoes, which are not on the menu.
 - **Grimbergen (X-MAS)** is seasonal. Take it off in January.
 - **Photographs.** No recognisable faces are used, because nobody has confirmed that
-  staff and guests agreed. Still missing: mussels, cocktails, and the
+  staff and guests agreed. Still missing: cocktails and the
   doors closed. The fish burger picture in the menu PDF is small (353 px).
 - **The doors.** Who painted them, and do they want to be named?
 

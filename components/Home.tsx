@@ -1,31 +1,89 @@
-import { contact, hours, house, LOCALE, menu, picture, ROOT, words, type Lang } from '@/content';
-import { asset } from '@/lib/paths';
+import { contact, hours, house, LOCALE, menu, picture, ROOT, words, type Dish, type Lang } from '@/content';
+import { asset, mediaFilm } from '@/lib/paths';
 import { groupHours } from '@/lib/hours';
 import { Art, CardFrame, Icon } from './Art';
 import { Beer } from './Beer';
 import { Clock } from './Clock';
-import { Doors, Leaves } from './Doors';
+import { Film } from './Film';
 import { Fringe } from './Fringe';
+import { Hero } from './Hero';
 import { MapCard } from './MapCard';
 import { Motion } from './Motion';
-import { Mussel } from './Mussel';
 import { Photo } from './Photo';
 import { Prices } from './Prices';
 import { Rich } from './Rich';
+import { Slides } from './Slides';
 import { Status } from './Status';
 
 export function Home({ lang }: { lang: Lang }) {
   return (
     <>
-      <Doors lang={lang} />
+      <Arrival lang={lang} />
       <House lang={lang} />
-      <Roll lang={lang} />
+      <Burgers lang={lang} />
       <Classics lang={lang} />
       <Bar lang={lang} />
       <Visit lang={lang} />
       <Close lang={lang} />
       <Motion />
     </>
+  );
+}
+
+/* On phones the sizes below are about three quarters of the real width on purpose.
+   Screens with three pixels per point would otherwise fetch pictures twice as heavy
+   for a sharpness nobody can see. */
+
+/** The closed doors, upright for phones and lying down for everything else. */
+function ClosedDoors({ className, priority }: { className: string; priority?: boolean }) {
+  const tall = picture('door-tall')!;
+  const wide = picture('door-wide')!;
+  return (
+    <picture className={className}>
+      <source media="(max-aspect-ratio: 9/10)" srcSet={tall.srcSet} sizes="(max-width: 800px) 68vw, 100vw" />
+      <img src={wide.src} srcSet={wide.srcSet} sizes="(max-width: 800px) 68vw, 100vw" alt="" width={wide.width} height={wide.height} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} decoding="async" />
+    </picture>
+  );
+}
+
+/* --------------------------------------- the doors open on the dining room */
+function Arrival({ lang }: { lang: Lang }) {
+  const t = words(lang);
+  const c = contact(lang);
+  const tall = picture('room-tall')!;
+  const wide = picture('room-wide')!;
+  return (
+    <section className="hero" id="top">
+      <picture className="hero__room">
+        <source media="(max-aspect-ratio: 9/10)" srcSet={tall.srcSet} sizes="(max-width: 800px) 68vw, 100vw" />
+        <img src={wide.src} srcSet={wide.srcSet} sizes="(max-width: 800px) 68vw, 100vw" alt="" width={wide.width} height={wide.height} fetchPriority="high" />
+      </picture>
+      <ClosedDoors className="hero__doors" priority />
+      <Hero tall={mediaFilm('doors-tall.mp4')} wide={mediaFilm('doors-wide.mp4')} />
+      <div className="hero__text">
+        <h1 className="display display--xl">
+          <Rich>{t('hero.title')}</Rich>
+        </h1>
+        <p className="actions">
+          <a className="oval" href={c.book} target="_blank" rel="noopener">
+            <span>{t('nav.book')}</span>
+          </a>
+          <a className="oval oval--line" href={asset(`${ROOT[lang]}menu/`)}>
+            <span>{t('nav.menu')}</span>
+          </a>
+        </p>
+      </div>
+      <div className="hero__foot">
+        <Status hours={hours} locale={LOCALE[lang]} text={{ openNow: t('visit.openNow'), opensAt: t('visit.opensAt'), opensOn: t('visit.opensOn') }} />
+        <a className="hero__cue" href="#house">
+          {t('hero.cue')}
+          <Icon name="down" />
+        </a>
+        <a className="hero__address" href="#visit">
+          {c.street}, {c.town}
+        </a>
+      </div>
+    </section>
   );
 }
 
@@ -89,46 +147,30 @@ function House({ lang }: { lang: Lang }) {
   );
 }
 
-/* ---------------------------------------------------- ten burgers, rolling */
-function Roll({ lang }: { lang: Lang }) {
+/* ------------------------------------------------- ten burgers, one by one */
+function Burgers({ lang }: { lang: Lang }) {
   const t = words(lang);
   const sections = menu(lang);
   const burgers = (sections.find((s) => s.id === 'burgers')?.dishes ?? []).filter((d) => d.picture);
   const toppings = sections.find((s) => s.id === 'extra-toppings');
   return (
-    <section className="roll" id="burgers" data-roll style={{ '--count': burgers.length } as React.CSSProperties}>
-      <div className="roll__pin">
-      <div className="roll__stage">
-        <Photo picture={picture('roses')} sizes="30vw" className="roll__roses roll__roses--l" decorative />
-        <Photo picture={picture('roses')} sizes="30vw" className="roll__roses roll__roses--r" decorative />
-        <h2 className="display roll__title">
-          <Rich>{t('burgers.title')}</Rich>
-        </h2>
-        <ul className="roll__list" data-rolls>
-          {burgers.map((b) => (
-            <li key={b.id} className="bun" data-bun>
-              <h3 className="bun__name" style={{ '--len': b.name.length } as React.CSSProperties}>{b.name}</h3>
-              <div className="bun__pic" data-bun-pic>
-                <Photo picture={b.picture} sizes="(max-width: 760px) 78vw, 560px" decorative />
-              </div>
-              <div className="bun__text">
-                <p>{b.text}</p>
-                <Prices dish={b} label={t('a11y.allergens')} />
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p className="roll__nav">
-          <button type="button" data-roll-step="-1" aria-label={t('a11y.previous')}>
-            <Icon name="back" />
-          </button>
-          <button type="button" data-roll-step="1" aria-label={t('a11y.next')}>
-            <Icon name="arrow" />
-          </button>
-        </p>
-      </div>
-      </div>
-      <div className="roll__foot">
+    <section className="burgers" id="burgers">
+      <h2 className="display">
+        <Rich>{t('burgers.title')}</Rich>
+      </h2>
+      <Slides className="buns" label={t('nav.burgers')} next={t('a11y.next')} previous={t('a11y.previous')} names={burgers.map((b) => b.name)}>
+        {burgers.map((b) => (
+          <li key={b.id}>
+            <Photo picture={b.picture} sizes="(max-width: 800px) 60vw, 480px" decorative />
+            <div>
+              <h3>{b.name}</h3>
+              <p>{b.text}</p>
+              <Prices dish={b} label={t('a11y.allergens')} />
+            </div>
+          </li>
+        ))}
+      </Slides>
+      <div className="burgers__foot">
         <p>{t('burgers.note')}</p>
         {toppings && (
           <div>
@@ -148,13 +190,39 @@ function Roll({ lang }: { lang: Lang }) {
 }
 
 /* -------------------------------------------------------- favourite dishes */
+/** The photograph, whole, with the price on an oval like the labels of the bar card. */
+function Plate({ dish, label, sizes, as: H }: { dish: Dish; label: string; sizes: string; as: 'h3' | 'h4' }) {
+  const photo = <Photo picture={dish.picture} sizes={sizes} decorative />;
+  return (
+    <>
+      <div className="plate__pic">
+        {dish.film ? <Film src={dish.film}>{photo}</Film> : <div className="film">{photo}</div>}
+        <p className="plate__price">
+          {dish.prices.map((p) => (
+            <span key={p.size + p.label}>
+              {p.size} {p.label}
+            </span>
+          ))}
+        </p>
+      </div>
+      <H>{dish.name}</H>
+      <p>{dish.text}</p>
+      {dish.allergens.length > 0 && (
+        <p className="prices__al">
+          {label}: {dish.allergens.join(', ')}
+        </p>
+      )}
+    </>
+  );
+}
+
 function Classics({ lang }: { lang: Lang }) {
   const t = words(lang);
   const all = menu(lang).flatMap((s) => s.dishes);
-  const mussels = all.filter((d) => d.home === 'mussels');
+  const mussels = all.filter((d) => d.home === 'mussels' && d.picture);
   const classics = all.filter((d) => d.home === 'classic' && d.picture);
   return (
-    <section className="classics" id="dishes" data-classics>
+    <section className="classics" id="dishes">
       <div className="classics__head">
         <h2 className="display">
           <Rich>{t('classics.title')}</Rich>
@@ -163,29 +231,21 @@ function Classics({ lang }: { lang: Lang }) {
       </div>
       <div className="classics__plates">
         {classics.map((d) => (
-          <article key={d.id} className="plate" data-plate>
-            <div className="plate__pic">
-              <Photo picture={d.picture} sizes="(max-width: 760px) 86vw, 44vw" decorative />
-            </div>
-            <h3 className="display display--s">{d.name}</h3>
-            <p>{d.text}</p>
-            <Prices dish={d} label={t('a11y.allergens')} />
+          <article key={d.id} className="plate">
+            <Plate dish={d} label={t('a11y.allergens') + (lang === 'fr' ? '\u00a0' : '')} sizes="(max-width: 800px) 68vw, 46vw" as="h3" />
           </article>
         ))}
       </div>
       {mussels.length > 0 && (
-        <div className="mussels" data-mussels>
+        <div className="mussels" id="mussels">
           <div className="mussels__head">
             <h3 className="display">{t('classics.mussels')}</h3>
             <p>{t('classics.musselsNote')}</p>
           </div>
-          <ul>
-            {mussels.map((d, i) => (
-              <li key={d.id} className="mussel" data-mussel>
-                <Mussel seed={i} />
-                <h4>{d.name}</h4>
-                <p>{d.text}</p>
-                <Prices dish={d} label={t('a11y.allergens')} />
+          <ul tabIndex={0} aria-label={t('classics.mussels')}>
+            {mussels.map((d) => (
+              <li key={d.id} className="plate plate--small">
+                <Plate dish={d} label={t('a11y.allergens') + (lang === 'fr' ? '\u00a0' : '')} sizes="(max-width: 800px) 62vw, (max-width: 1400px) 46vw, 640px" as="h4" />
               </li>
             ))}
           </ul>
@@ -215,7 +275,7 @@ function Bar({ lang }: { lang: Lang }) {
           </p>
         </div>
       </div>
-      <div className="barcard" data-card>
+      <div className="barcard" data-card data-land>
         <CardFrame />
         <h2 className="display">
           <Rich>{t('bar.title')}</Rich>
@@ -249,7 +309,7 @@ function Visit({ lang }: { lang: Lang }) {
   return (
     <section className="visit" id="visit">
       <Clock body={picture('clock')} weight={picture('clock-weight')} text={t('visit.clock')} />
-      <div className="visit__text">
+      <div className="visit__text" data-land>
         <h2 className="display">
           <Rich>{t('visit.title')}</Rich>
         </h2>
@@ -311,26 +371,21 @@ function Visit({ lang }: { lang: Lang }) {
   );
 }
 
-/* --------------------------------------------------- and the doors close */
+/* ------------------------------------------- and the doors are closed again */
 function Close({ lang }: { lang: Lang }) {
   const t = words(lang);
   const c = contact(lang);
   return (
-    <section className="close" data-close>
-      <div className="close__stage">
-        <Photo picture={picture('room')} sizes="100vw" className="close__room" decorative />
-        <div className="doors__scene">
-          <Leaves />
-        </div>
-        <div className="close__words" data-close-words>
-          <h2 className="display display--xl">
-            <Rich>{t('close.title')}</Rich>
-          </h2>
-          <p>{t('close.text')}</p>
-          <a className="oval" href={c.book} target="_blank" rel="noopener">
-            <span>{t('nav.book')}</span>
-          </a>
-        </div>
+    <section className="close">
+      <ClosedDoors className="close__doors" />
+      <div className="close__words">
+        <h2 className="display display--xl">
+          <Rich>{t('close.title')}</Rich>
+        </h2>
+        <p>{t('close.text')}</p>
+        <a className="oval" href={c.book} target="_blank" rel="noopener">
+          <span>{t('nav.book')}</span>
+        </a>
       </div>
     </section>
   );

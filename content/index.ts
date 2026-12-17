@@ -1,19 +1,20 @@
 import images from './images.json';
 import site from './site.json';
-import { parseAllergens, parsePrice } from './registry.mjs';
-import { media } from '@/lib/paths';
+import { inLang, LANGUAGES, parseAllergens, parsePrice, type Lang } from './registry.mjs';
+import { media, mediaFilm } from '@/lib/paths';
 
-export type Lang = 'en' | 'nl';
-export const LANGS: Lang[] = ['en', 'nl'];
+export type { Lang };
+export const LANGS = LANGUAGES.map((l) => l.code);
+export const language = (lang: Lang) => LANGUAGES.find((l) => l.code === lang)!;
+const per = (key: 'locale' | 'root') => Object.fromEntries(LANGUAGES.map((l) => [l.code, l[key]])) as Record<Lang, string>;
 /** What goes in lang="" and hreflang="", and where each language lives. */
-export const LOCALE = { en: 'en', nl: 'nl-BE' } as const;
-export const ROOT = { en: '/', nl: '/nl-be/' } as const;
-export const OTHER = { en: 'nl', nl: 'en' } as const;
+export const LOCALE = per('locale');
+export const ROOT = per('root');
 
-type Entry = { en?: string; nl?: string; all?: string };
+type Entry = Partial<Record<Lang | 'all', string>>;
 const TEXT = site.text as Record<string, Entry>;
 
-/** Every word on the page comes through here. An empty Dutch text falls back to English. */
+/** Every word on the page comes through here. An empty text falls back to English. */
 export function words(lang: Lang) {
   return (path: string, fill?: Record<string, string | number>) => {
     const e = TEXT[path];
@@ -53,42 +54,52 @@ export type Dish = {
   prices: { size: string; amount: number; label: string }[];
   allergens: string[];
   picture: Picture | null;
+  film?: string;
   home: string;
 };
 export type Section = { id: string; name: string; side: 'food' | 'drinks'; icon: string; note: string; dishes: Dish[] };
 
+/** A field of a row in this language, or in English when that cell is empty. */
+const say = (row: object, field: string, lang: Lang) => {
+  const r = row as Record<string, string>;
+  return r[inLang(field, lang)] || r[inLang(field, 'en')] || '';
+};
+
+/** A dish whose picture has a short film: it plays once, then rests on the picture. */
+const FILMS: Record<string, string> = { 'stew-pour': 'stew.mp4' };
+
 export function menu(lang: Lang): Section[] {
-  const pick = (en: string, nl: string) => (lang === 'nl' && nl) || en;
-  const money = new Intl.NumberFormat(lang === 'en' ? 'en-IE' : 'nl-BE', { style: 'currency', currency: 'EUR' });
+  const money = new Intl.NumberFormat(language(lang).money, { style: 'currency', currency: 'EUR' });
   return site.sections
     .map((s) => ({
       id: slug(s.en),
-      name: pick(s.en, s.nl),
+      name: say(s, '', lang),
       side: s.side as 'food' | 'drinks',
       icon: s.icon,
-      note: pick(s.noteEn, s.noteNl),
+      note: say(s, 'note', lang),
       dishes: site.menu
         .filter((m) => m.section === s.en)
         .map((m) => ({
           id: slug(m.en),
-          name: pick(m.en, m.nl),
-          text: pick(m.textEn, m.textNl),
+          name: say(m, '', lang),
+          text: say(m, 'text', lang),
           prices: (parsePrice(m.price) ?? []).map((p: { size: string; amount: number }) => ({ ...p, label: money.format(p.amount) })),
           allergens: parseAllergens(m.allergens),
           picture: m.picture ? picture(m.picture) : null,
+          film: FILMS[m.picture] && mediaFilm(FILMS[m.picture]),
           home: m.home,
         })),
     }))
     .filter((s) => s.dishes.length);
 }
 
-export const allergens = (lang: Lang) => site.allergens.map((a) => ({ no: a.no, name: a[lang] }));
+export const allergens = (lang: Lang) => site.allergens.map((a) => ({ no: a.no, name: say(a, '', lang) }));
 export const hours = site.hours;
 
 export const house = (lang: Lang) =>
   site.house.flatMap((h) => {
-    const pic = picture(h.picture, lang === 'nl' ? h.altNl : h.altEn);
-    return pic ? [{ title: h[lang], text: lang === 'nl' ? h.textNl : h.textEn, frame: h.frame, picture: pic }] : [];
+    const pic = picture(h.picture, say(h, 'alt', lang));
+    return pic ? [{ title: say(h, '', lang), text: say(h, 'text', lang), frame: h.frame, picture: pic }] : [];
   });
 
 /* ---------------------------------------------------------------- contact */

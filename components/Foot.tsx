@@ -1,4 +1,4 @@
-import { contact, LOCALE, ROOT, words, type Lang } from '@/content';
+import { contact, language, LANGS, LOCALE, ROOT, words, type Lang } from '@/content';
 import { asset } from '@/lib/paths';
 import { Art } from './Art';
 
@@ -27,9 +27,9 @@ export function Foot({ lang }: { lang: Lang }) {
       </p>
       <p>
         <a href={asset(`${ROOT[lang]}menu/`)}>{t('nav.menu')}</a>
-        {(['en', 'nl'] as const).filter((l) => l !== lang).map((l) => (
+        {LANGS.filter((l) => l !== lang).map((l) => (
           <a key={l} href={asset(ROOT[l])} hrefLang={LOCALE[l]} lang={LOCALE[l]}>
-            {l === 'en' ? 'English' : 'Nederlands'}
+            {language(l).own}
           </a>
         ))}
       </p>

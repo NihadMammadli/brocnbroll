@@ -4,11 +4,27 @@
  * reads the spreadsheet back through it, and `content:check` validates
  * content/site.json against it. Add a field here and all three follow.
  *
- * Every text has an English and a Dutch version. `same: true` marks a value
- * that is identical in both languages (an email, a link): it has one cell.
+ * Every text exists in every language below. `same: true` marks a value that is
+ * identical in all of them (an email, a link): it has one cell.
  * `help` is what the client reads while editing, so write it for a restaurant
  * owner, not for a developer.
  */
+
+/**
+ * The languages of the site, English first: an empty cell falls back to it.
+ * locale: lang and hreflang. money: how prices are written. own: what it calls itself.
+ * A new language is a line here, its columns in the workbook, and a folder in app/.
+ */
+export const LANGUAGES = [
+  { code: 'en', name: 'English', own: 'English', locale: 'en', money: 'en-IE', og: 'en_GB', root: '/' },
+  { code: 'nl', name: 'Dutch', own: 'Nederlands', locale: 'nl-BE', money: 'nl-BE', og: 'nl_BE', root: '/nl-be/' },
+  { code: 'fr', name: 'French', own: 'Français', locale: 'fr', money: 'fr-BE', og: 'fr_BE', root: '/fr/' },
+  { code: 'es', name: 'Spanish', own: 'Español', locale: 'es', money: 'es-ES', og: 'es_ES', root: '/es/' },
+];
+/** The column of a text in a language: ('', 'nl') → nl, ('text', 'nl') → textNl. */
+export const inLang = (field, code) => (field ? field + code[0].toUpperCase() + code.slice(1) : code);
+/** The same column once per language. */
+const each = (field, header, rest) => LANGUAGES.map((l) => ({ ...rest, ...(l.code !== 'en' && rest.others), key: inLang(field, l.code), header: header.replace('{language}', l.name) }));
 
 const STARS = 'Words between *stars* are written in the curly handwriting of your logo.';
 
@@ -18,7 +34,7 @@ export const TEXT = [
   { path: 'brand.line', label: 'Line under the logo', help: 'As on your printed menu.' },
 
   { group: 'How people reach you' },
-  { path: 'contact.phone', label: 'Phone number', help: 'The English and the Dutch site each show their own number.' },
+  { path: 'contact.phone', label: 'Phone number', help: 'Each language can show its own number.' },
   { path: 'contact.email', label: 'Email address', same: true },
   { path: 'contact.bookingUrl', label: 'Online booking link', same: true, help: 'Every "Book a table" button opens this page.' },
   { path: 'contact.instagram', label: 'Instagram username', same: true, help: 'Without the @.' },
@@ -38,7 +54,7 @@ export const TEXT = [
 
   { group: 'First screen: the doors' },
   { path: 'hero.title', label: 'Main sentence', multiline: true, emphasis: true, help: `Appears when the doors open. Google reads this first. ${STARS}` },
-  { path: 'hero.cue', label: 'Words that invite people in', help: 'At the bottom of the closed doors.' },
+  { path: 'hero.cue', label: 'Words that invite people in', help: 'With an arrow, at the bottom of the first screen.' },
 
   { group: 'The house (the wall with the frames)' },
   { path: 'house.title', label: 'Heading', emphasis: true, help: STARS },
@@ -79,7 +95,7 @@ export const TEXT = [
   { path: 'visit.mapNote', label: 'Small print by the map button', required: false },
   { path: 'visit.mapsLink', label: 'Text on the link to Google Maps' },
 
-  { group: 'Last screen: the doors close' },
+  { group: 'Last screen: the closed doors' },
   { path: 'close.title', label: 'Heading', emphasis: true },
   { path: 'close.text', label: 'Line under it' },
   { path: 'footer.credit', label: 'Small line at the bottom', required: false },
@@ -132,27 +148,23 @@ export const SHEETS = [
     key: 'sections', name: 'Menu sections', spare: 6,
     intro: 'The headings of the menu, in the order they appear. The dishes are on the Menu sheet and use the English name to say where they belong.',
     columns: [
-      { key: 'en', header: 'Section in English', required: true, width: 24 },
-      { key: 'nl', header: 'Section in Dutch', required: true, width: 24 },
+      ...each('', 'Section in {language}', { required: true, width: 24 }),
       { key: 'side', header: 'Food or drinks', required: true, width: 16, choices: ['food', 'drinks'] },
       { key: 'icon', header: 'Drawing', width: 14, choices: ICONS.filter(Boolean), help: 'One of the drawings from your bar card. Drinks only.' },
-      { key: 'noteEn', header: 'Note in English', width: 52, wrap: true },
-      { key: 'noteNl', header: 'Note in Dutch', width: 52, wrap: true },
+      ...each('note', 'Note in {language}', { width: 52, wrap: true }),
     ],
   },
   {
-    key: 'menu', name: 'Menu', spare: 25,
-    intro: 'One row is one dish or drink. Add a row for a new one, delete a row to remove one. If a name or text is the same in Dutch, leave the Dutch cell empty. Allergens are a legal statement: copy them from the kitchen, never guess.',
+    key: 'menu', name: 'Menu', spare: 25, freeze: 2,
+    intro: 'One row is one dish or drink. Add a row for a new one, delete a row to remove one. If a name is the same in another language, leave that cell empty. Allergens are a legal statement: copy them from the kitchen, never guess.',
     columns: [
       { key: 'section', header: 'Section', required: true, width: 18, section: true, help: 'The English name from the Menu sections sheet.' },
-      { key: 'en', header: 'Name in English', required: true, width: 36 },
-      { key: 'nl', header: 'Name in Dutch', width: 36, help: 'Empty = the same as in English.' },
-      { key: 'textEn', header: 'Description in English', width: 56, wrap: true },
-      { key: 'textNl', header: 'Description in Dutch', width: 56, wrap: true },
+      ...each('', 'Name in {language}', { required: true, width: 36, others: { required: false, help: 'Empty = the same as in English.' } }),
+      ...each('text', 'Description in {language}', { width: 56, wrap: true }),
       { key: 'price', header: 'Price', required: true, width: 34, price: true, help: 'Just the number: 12.00. For sizes: 25cl 3.50 / 33cl 4.50. No € sign.' },
       { key: 'allergens', header: 'Allergens', width: 18, allergens: true, help: 'The numbers from the Allergens sheet, with commas: 1, 3, 7' },
       { key: 'picture', header: 'Picture', width: 24, image: true, help: 'A picture name, or the full link (https://…) of a picture you uploaded.' },
-      { key: 'home', header: 'Home page', width: 12, choices: ['mussels', 'classic'], help: 'mussels = in the mussels list on the home page. classic = with the large photo, needs a picture.' },
+      { key: 'home', header: 'Home page', width: 12, choices: ['mussels', 'classic'], help: 'mussels = with the mussels on the home page. classic = with the large photo. Both need a picture.' },
     ],
   },
   {
@@ -160,8 +172,7 @@ export const SHEETS = [
     intro: 'The numbers used behind the dishes, as on your printed menu.',
     columns: [
       { key: 'no', header: 'Number', required: true, width: 10 },
-      { key: 'en', header: 'In English', required: true, width: 52, wrap: true },
-      { key: 'nl', header: 'In Dutch', required: true, width: 52, wrap: true },
+      ...each('', 'In {language}', { required: true, width: 52, wrap: true }),
     ],
   },
   {
@@ -170,12 +181,9 @@ export const SHEETS = [
     columns: [
       { key: 'picture', header: 'Picture', required: true, width: 24, image: true, help: 'A picture name, or the full link (https://…) of a picture you uploaded.' },
       { key: 'frame', header: 'Frame', required: true, width: 12, choices: ['gold', 'oval'] },
-      { key: 'en', header: 'Title in English', required: true, width: 28 },
-      { key: 'nl', header: 'Title in Dutch', required: true, width: 28 },
-      { key: 'textEn', header: 'Text in English', width: 52, wrap: true },
-      { key: 'textNl', header: 'Text in Dutch', width: 52, wrap: true },
-      { key: 'altEn', header: 'What the photo shows, in English', required: true, width: 46, wrap: true },
-      { key: 'altNl', header: 'What the photo shows, in Dutch', required: true, width: 46, wrap: true },
+      ...each('', 'Title in {language}', { required: true, width: 28 }),
+      ...each('text', 'Text in {language}', { width: 52, wrap: true }),
+      ...each('alt', 'What the photo shows, in {language}', { required: true, width: 46, wrap: true }),
     ],
   },
 ];
