@@ -49,6 +49,7 @@ for (const f of FIELDS) {
 }
 for (const key of Object.keys(data.text ?? {})) if (!FIELDS.some((f) => f.path === key)) warn('Text', `"${key}" is not used by the site and is ignored.`);
 for (const p of ['contact.bookingUrl', 'address.mapsUrl']) if (!/^https:\/\/\S+$/.test(data.text?.[p]?.all ?? '')) err('Text', `${p} must be a full link that starts with https://`);
+if (!/^-?\d+\.\d{4,}, ?-?\d+\.\d{4,}$/.test(data.text?.['address.geo']?.all ?? '')) err('Text › Place on the map', 'must be two numbers such as 51.2207165, 4.4009742.');
 for (const { code: l } of LANGUAGES) if (!/^\+\d[\d\s]{8,}$/.test(data.text?.['contact.phone']?.[l] ?? '')) err('Text › Phone number', `"${data.text?.['contact.phone']?.[l]}" must start with + and the country code, such as +32 470 00 00 00.`);
 
 /* ------------------------------------------------------------------ lists */

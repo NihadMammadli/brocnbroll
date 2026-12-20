@@ -23,6 +23,7 @@ export function MenuPage({ lang }: { lang: Lang }) {
           filter: t('menu.filter'),
           help: t('menu.filterHelp'),
           clear: t('menu.filterClear'),
+          done: t('menu.filterDone'),
           hidden: t('menu.hidden'),
           list: t('menu.allergens'),
           advice: t('menu.advice'),

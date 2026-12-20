@@ -141,6 +141,10 @@ export function Motion() {
       let seen = false;
       const io = new IntersectionObserver(([e]) => (seen = e.isIntersecting));
       io.observe(house);
+      /* the wallpaper is the heaviest picture: it loads a screen before it is needed */
+      const near = new IntersectionObserver(([e]) => e.isIntersecting && ((house.dataset.near = ''), near.disconnect()), { rootMargin: '100% 0px' });
+      near.observe(house);
+      offs.push(() => near.disconnect());
       const swing = () => {
         if (!seen) return;
         const at = x || -track.scrollLeft;

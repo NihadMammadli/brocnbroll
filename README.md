@@ -116,9 +116,22 @@ site.
 - [ ] **Google Ads.** The old site loads Tag Manager `GTM-TRF7K83T` and Ads tag
       `AW-18518499973`. This draft loads neither. If a campaign is running, add them
       back behind a cookie consent before the switch, or it stops measuring.
-- [ ] Settle the content notes below.
-- [ ] Choose RustFS or R2, and move the pictures.
-- [ ] Deploy workflow, server user, DNS.
+- [ ] **Company name and VAT number** for the foot of the page (`footer.legal`, empty
+      now, so the line does not show). A Belgian business must show them on its site.
+- [ ] **A privacy note**, if the tags above come back.
+- [ ] Settle the content notes below, the opening hours first: Google reads them too.
+- [ ] Choose the server, then: deploy workflow, server user and key, DNS.
+- [ ] On the day: send `https://brocnbroll.be/sitemap.xml` to Google Search Console.
+- [ ] Later, if wanted: RustFS or R2 for the pictures. The site can open without it.
+
+### What search engines get
+
+`lib/seo.ts` writes it all from the content: title, description, canonical, the other
+languages (`hreflang`) and a share card per page, plus structured data (restaurant,
+hours, place, booking, and every dish with its price). `app/sitemap.ts` lists the pages
+with their pictures. The old site had only `/` and `/nl-be`, and `deploy/nginx.conf`
+sends `/nl-be`, `/nl` and `/en` to the right place. Titles and descriptions are in the
+workbook. Never add review scores from Google or Booking.com to the structured data.
 
 ## Content notes: to confirm with the client
 
@@ -138,6 +151,9 @@ site.
 - **Not on the new menu, so not here:** the shrimp Caesar salad and the scampi burger.
 - **French and Spanish** are our translations, the menu and the allergens included. Please
   let somebody who speaks them read the Excel file before launch.
+- **The place on the map** (`address.geo`) comes from OpenStreetMap.
+- **The clock's weight** was cut off in the photograph. `scripts/masters/weight.mjs`
+  completes it by mirroring its own upper half.
 - **Phone.** The French and the Spanish pages show the English number. Who answers those?
 - **Mussel photographs** (17 December) are matched by what is on the table: lemon and
   celery = natural, wine glass = wine, cream and garlic = garlic cream, curry = Tom Kha.

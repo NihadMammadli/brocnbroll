@@ -85,7 +85,8 @@ export function menu(lang: Lang): Section[] {
           text: say(m, 'text', lang),
           prices: (parsePrice(m.price) ?? []).map((p: { size: string; amount: number }) => ({ ...p, label: money.format(p.amount) })),
           allergens: parseAllergens(m.allergens),
-          picture: m.picture ? picture(m.picture) : null,
+          /* "Ardennes" alone says nothing to a search for pictures */
+          picture: m.picture ? picture(m.picture, s.en === 'Burgers' ? `${say(m, '', lang)}, ${say(s, '', lang)}` : say(m, '', lang)) : null,
           film: FILMS[m.picture] && mediaFilm(FILMS[m.picture]),
           home: m.home,
         })),

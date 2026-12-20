@@ -1,19 +1,15 @@
-import { ART, type ArtName } from '@/lib/art';
+import type { ArtName } from '@/lib/art';
+import { ART_SIZE } from '@/lib/art-size';
 
-/** One of the client's own drawings. Ink is the text colour, ground is --ground. */
+/**
+ * One of the client's own drawings. Ink is the text colour, ground is --ground. The
+ * lines themselves are on the page once, in ArtDefs: the wordmark alone is used seven times.
+ */
 export function Art({ name, className, label }: { name: ArtName; className?: string; label?: string }) {
-  const a = ART[name];
+  const [w, h] = ART_SIZE[name];
   return (
-    <svg className={className} viewBox={`0 0 ${a.w} ${a.h}`} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} focusable="false">
-      {(a.p as readonly { d: string; f?: number; s?: number; w?: number }[]).map((p, i) => (
-        <path
-          key={i}
-          d={p.d}
-          fill={p.f === undefined ? 'none' : p.f ? 'currentColor' : 'var(--ground)'}
-          stroke={p.s === undefined ? undefined : p.s ? 'currentColor' : 'var(--ground)'}
-          strokeWidth={p.w}
-        />
-      ))}
+    <svg className={className} viewBox={`0 0 ${w} ${h}`} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} focusable="false">
+      <use href={`#art-${name}`} />
     </svg>
   );
 }
@@ -39,6 +35,7 @@ const ICON = {
   close: 'M5 5l14 14M19 5L5 19',
   phone: 'M6.5 3.5h3l1.5 4-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.500 5.700 2 2 0 0 1 6.500 3.500z',
   down: 'M12 4v16M6 14l6 6 6-6',
+  chevron: 'M5 9l7 7 7-7',
 } as const;
 
 export function Icon({ name }: { name: keyof typeof ICON }) {

@@ -95,10 +95,11 @@
  },
  "clock-weight": {
   "widths": [
-   180
+   110,
+   220
   ],
-  "width": 180,
-  "height": 398
+  "width": 220,
+  "height": 528
  },
  "goat": {
   "widths": [
@@ -142,6 +143,7 @@
  "ardennes": {
   "widths": [
    320,
+   480,
    720
   ],
   "width": 720,
@@ -150,6 +152,7 @@
  "black-angus-tennessee": {
   "widths": [
    320,
+   480,
    720
   ],
   "width": 720,
@@ -158,6 +161,7 @@
  "chilli": {
   "widths": [
    320,
+   480,
    720
   ],
   "width": 720,
@@ -166,6 +170,7 @@
  "smash": {
   "widths": [
    320,
+   480,
    720
   ],
   "width": 720,
@@ -174,6 +179,7 @@
  "roquefort": {
   "widths": [
    320,
+   480,
    720
   ],
   "width": 720,
@@ -182,6 +188,7 @@
  "pulled-pork": {
   "widths": [
    320,
+   480,
    720
   ],
   "width": 720,
@@ -190,6 +197,7 @@
  "cheesy-melt": {
   "widths": [
    320,
+   480,
    720
   ],
   "width": 720,
@@ -198,6 +206,7 @@
  "chicken-avocado": {
   "widths": [
    320,
+   480,
    720
   ],
   "width": 720,
@@ -206,6 +215,7 @@
  "veggie": {
   "widths": [
    320,
+   480,
    720
   ],
   "width": 720,
@@ -214,6 +224,7 @@
  "fish-burger": {
   "widths": [
    320,
+   480,
    706
   ],
   "width": 706,

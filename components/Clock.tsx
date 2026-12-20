@@ -23,7 +23,7 @@ export function Clock({ body, weight, text }: { body: Picture | null; weight: Pi
     <figure className="clock" data-clock>
       <div className="clock__hang">
         <div className="clock__case">
-        <Photo picture={weight} className="clock__weight" decorative />
+        <Photo picture={weight} sizes="90px" className="clock__weight" decorative />
         <Photo picture={body} sizes="(max-width: 760px) 70vw, 420px" className="clock__body" decorative />
         <svg className="clock__dial" viewBox="-50 -50 100 100" aria-hidden focusable="false">
           <circle r="49" fill="#1d1a17" />

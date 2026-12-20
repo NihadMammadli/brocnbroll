@@ -40,6 +40,9 @@
    "fr": "Anvers",
    "es": "Amberes"
   },
+  "address.geo": {
+   "all": "51.2207165, 4.4009742"
+  },
   "address.mapsUrl": {
    "all": "https://maps.app.goo.gl/q9nSe4LXEiVCVwq47"
   },
@@ -277,6 +280,9 @@
    "fr": "Nous vous attendons !",
    "es": "¡Te esperamos!"
   },
+  "footer.legal": {
+   "all": ""
+  },
   "footer.credit": {
    "en": "A Damla Group restaurant",
    "nl": "Een restaurant van Damla Group",
@@ -319,6 +325,12 @@
    "fr": "Tout afficher",
    "es": "Mostrar todo"
   },
+  "menu.filterDone": {
+   "en": "Show the menu",
+   "nl": "Toon de menukaart",
+   "fr": "Voir la carte",
+   "es": "Ver la carta"
+  },
   "menu.hidden": {
    "en": "Dishes hidden: {n}",
    "nl": "Verborgen gerechten: {n}",
@@ -338,10 +350,10 @@
    "es": "¿Tienes alguna alergia? Avisa siempre a nuestro equipo antes de pedir."
   },
   "seo.homeTitle": {
-   "en": "Broc'n Broll | Burgers & Belgian Mussels in Antwerp",
-   "nl": "Broc'n Broll | Burgers & Belgische mosselen in Antwerpen",
-   "fr": "Broc'n Broll | Burgers & moules belges à Anvers",
-   "es": "Broc'n Broll | Hamburguesas y mejillones en Amberes"
+   "en": "Restaurant in Antwerp: burgers & mussels | Broc'n Broll",
+   "nl": "Restaurant in Antwerpen: burgers & mosselen | Broc'n Broll",
+   "fr": "Restaurant à Anvers : burgers & moules | Broc'n Broll",
+   "es": "Restaurante en Amberes: burgers y mejillones | Broc'n Broll"
   },
   "seo.homeText": {
    "en": "Belgian comfort food, ice-cold drinks and good vibes beside the Cathedral in Antwerp. Homemade buns, mussels, stew and 20+ Belgian beers. Book a table.",
@@ -3075,10 +3087,10 @@
   },
   {
    "no": "12",
-   "en": "Sulphur dioxide and sulphites in concentrations of more than 10 mg/kg or 10 mg/l",
-   "nl": "Zwaveldioxide en sulfieten in concentraties van meer dan 10 mg/kg of 10 mg/l",
-   "fr": "Anhydride sulfureux et sulfites en concentrations de plus de 10 mg/kg ou 10 mg/l",
-   "es": "Dióxido de azufre y sulfitos en concentraciones superiores a 10 mg/kg o 10 mg/l"
+   "en": "Sulphur dioxide and sulphites (more than 10 mg/kg or 10 mg/l)",
+   "nl": "Zwaveldioxide en sulfieten (meer dan 10 mg/kg of 10 mg/l)",
+   "fr": "Anhydride sulfureux et sulfites (plus de 10 mg/kg ou 10 mg/l)",
+   "es": "Dióxido de azufre y sulfitos (más de 10 mg/kg o 10 mg/l)"
   },
   {
    "no": "13",

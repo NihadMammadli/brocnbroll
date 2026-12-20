@@ -12,12 +12,13 @@
 
 /**
  * The languages of the site, English first: an empty cell falls back to it.
- * locale: lang and hreflang. money: how prices are written. own: what it calls itself.
+ * locale: lang and hreflang. also: other hreflangs it serves (Dutch is written for
+ * Flanders, but guests from the Netherlands read it too). money: how prices are written. own: what it calls itself.
  * A new language is a line here, its columns in the workbook, and a folder in app/.
  */
 export const LANGUAGES = [
   { code: 'en', name: 'English', own: 'English', locale: 'en', money: 'en-IE', og: 'en_GB', root: '/' },
-  { code: 'nl', name: 'Dutch', own: 'Nederlands', locale: 'nl-BE', money: 'nl-BE', og: 'nl_BE', root: '/nl-be/' },
+  { code: 'nl', name: 'Dutch', own: 'Nederlands', locale: 'nl-BE', also: ['nl'], money: 'nl-BE', og: 'nl_BE', root: '/nl-be/' },
   { code: 'fr', name: 'French', own: 'Français', locale: 'fr', money: 'fr-BE', og: 'fr_BE', root: '/fr/' },
   { code: 'es', name: 'Spanish', own: 'Español', locale: 'es', money: 'es-ES', og: 'es_ES', root: '/es/' },
 ];
@@ -42,6 +43,7 @@ export const TEXT = [
   { path: 'address.street', label: 'Street and number', same: true },
   { path: 'address.postcode', label: 'Postcode', same: true },
   { path: 'address.city', label: 'City' },
+  { path: 'address.geo', label: 'Place on the map', same: true, help: 'Latitude and longitude, for Google and for navigation. Only changes if you move.' },
   { path: 'address.mapsUrl', label: 'Google Maps link', same: true, help: 'Open your restaurant in Google Maps, press Share and paste the link here.' },
 
   { group: 'The bar at the top of every page' },
@@ -98,6 +100,7 @@ export const TEXT = [
   { group: 'Last screen: the closed doors' },
   { path: 'close.title', label: 'Heading', emphasis: true },
   { path: 'close.text', label: 'Line under it' },
+  { path: 'footer.legal', label: 'Company name and VAT number', same: true, required: false, help: 'Belgian law asks for it on every business website. For example: Company BV · BE 0123.456.789' },
   { path: 'footer.credit', label: 'Small line at the bottom', required: false },
 
   { group: 'The menu page' },
@@ -107,6 +110,7 @@ export const TEXT = [
   { path: 'menu.filter', label: 'Allergen button' },
   { path: 'menu.filterHelp', label: 'Text inside the allergen panel', multiline: true },
   { path: 'menu.filterClear', label: 'Button that clears the allergens' },
+  { path: 'menu.filterDone', label: 'Button that closes the allergen panel' },
   { path: 'menu.hidden', label: 'How many dishes are hidden', help: '{n} is filled in by the site.' },
   { path: 'menu.allergens', label: 'Heading above the allergen list' },
   { path: 'menu.advice', label: 'Advice under the allergen list', multiline: true },

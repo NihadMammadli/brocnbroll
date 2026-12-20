@@ -48,7 +48,7 @@ export function Header({ root, links, book, tel, langs, ui }: Props) {
       </nav>
       <div className="lintel__end">
         {language}
-        <a className="lintel__tel" href={tel.href}>
+        <a className="lintel__tel" href={tel.href} aria-label={tel.label}>
           <Icon name="phone" />
           <span>{tel.label}</span>
         </a>

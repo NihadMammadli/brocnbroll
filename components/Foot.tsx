@@ -33,6 +33,7 @@ export function Foot({ lang }: { lang: Lang }) {
           </a>
         ))}
       </p>
+      {t('footer.legal') && <p className="foot__legal">{t('footer.legal')}</p>}
       {t('footer.credit') && (
         <p className="foot__credit">
           <a href="https://damla-group.com" target="_blank" rel="noopener">

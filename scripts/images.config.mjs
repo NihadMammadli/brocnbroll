@@ -50,17 +50,17 @@ export const RECIPES = [
   photo('armchair', [0.45, 0.6]),
   photo('glass-roof', [0.5, 0.4]),
   photo('sofa', [0.4, 0.55]),
-  { name: 'wallpaper', src: 'textures/wallpaper-tile.png', widths: [760], quality: 66, origin: "The wallpaper on the client's own wall, made to repeat, November 2026" },
+  { name: 'wallpaper', src: 'textures/wallpaper-tile.png', widths: [760], quality: 48, origin: "The wallpaper on the client's own wall, made to repeat, November 2026" },
 
   object('frame', [420, 840]),
   object('clock', [420, 840]),
-  object('clock-weight', [180]),
+  { ...object('clock-weight', [110, 220]), src: 'cutouts/clock-weight-whole.png' },
   object('goat', [480, 960]),
   object('chandelier', [480, 960]),
   object('lamp', [360, 720]),
   object('squirrel', [320]),
   object('burger-pan', [560, 1100]),
 
-  ...['ardennes', 'black-angus-tennessee', 'chilli', 'smash', 'roquefort', 'pulled-pork', 'cheesy-melt', 'chicken-avocado', 'veggie', 'fish-burger'].map(fromMenu('burgers', [320, 720])),
+  ...['ardennes', 'black-angus-tennessee', 'chilli', 'smash', 'roquefort', 'pulled-pork', 'cheesy-melt', 'chicken-avocado', 'veggie', 'fish-burger'].map(fromMenu('burgers', [320, 480, 720])),
   ...['mayonnaise', 'ketchup', 'truffle-mayonnaise', 'barbecue', 'tartare', 'blue-cheese', 'burger-sauce', 'sriracha', 'sriracha-mayo', 'vegan-mayonnaise'].map(fromMenu('sauces', [160])),
 ];

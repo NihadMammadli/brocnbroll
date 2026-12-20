@@ -70,6 +70,10 @@ need('Text').eachRow((row, n) => {
   const f = FIELDS.find((x) => x.path === read(row, top.id)) ?? FIELDS.find((x) => x.label === read(row, 1) && !text[x.path]);
   if (f) text[f.path] = f.same ? { all: read(row, top.English) } : Object.fromEntries(LANGUAGES.map((l) => [l.code, top[l.own] ? read(row, top[l.own]) : (prev.text?.[f.path]?.[l.code] ?? '')]));
 });
+const newer = FIELDS.filter((f) => !text[f.path] && missing.length === 0 && prev.text?.[f.path]);
+if (newer.length > 4) stop(`${newer.length} rows are missing from the Text sheet:`, ...newer.slice(0, 8).map((f) => `• ${f.groupName} › ${f.label}`), 'Were rows deleted? Ask for the original workbook back.');
+for (const f of newer) text[f.path] = prev.text[f.path];
+if (missing.length) for (const f of FIELDS) text[f.path] ??= prev.text?.[f.path];
 const lost = FIELDS.filter((f) => !text[f.path]);
 if (lost.length) stop(`${lost.length} row(s) are missing from the Text sheet:`, ...lost.slice(0, 8).map((f) => `• ${f.groupName} › ${f.label}`), 'Was a row deleted? Ask for the original workbook back.');
 
@@ -104,6 +108,7 @@ if (check.status !== 0) {
 }
 
 const notes = [];
+if (newer.length) notes.push(`this workbook is older than ${newer.map((f) => `"${f.label}"`).join(' and ')}: unchanged`);
 if (missing.length) notes.push(`this workbook has no ${missing.map((l) => l.name).join(' or ')}: those texts stay as they were. Check them where the English changed`);
 for (const f of FIELDS) for (const l of f.same ? ['all'] : LANGUAGES.map((x) => x.code)) {
   if (tidy(prev.text?.[f.path]?.[l]) !== text[f.path][l]) notes.push(`${f.groupName} › ${f.label}${f.same ? '' : ` (${l.toUpperCase()})`}`);

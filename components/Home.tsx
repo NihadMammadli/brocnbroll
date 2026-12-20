@@ -104,7 +104,7 @@ function Burgers({ lang }: { lang: Lang }) {
       <Slides className="buns" label={t('nav.burgers')} next={t('a11y.next')} previous={t('a11y.previous')} names={burgers.map((b) => b.name)}>
         {burgers.map((b) => (
           <li key={b.id}>
-            <Photo picture={b.picture} sizes="(max-width: 800px) 60vw, 480px" decorative />
+            <Photo picture={b.picture} sizes="(max-width: 800px) 60vw, 480px" />
             <div>
               <h3>{b.name}</h3>
               <p>{b.text}</p>
@@ -135,7 +135,7 @@ function Burgers({ lang }: { lang: Lang }) {
 /* -------------------------------------------------------- favourite dishes */
 /** The photograph, whole, with the price on an oval like the labels of the bar card. */
 function Plate({ dish, label, sizes, as: H }: { dish: Dish; label: string; sizes: string; as: 'h3' | 'h4' }) {
-  const photo = <Photo picture={dish.picture} sizes={sizes} decorative />;
+  const photo = <Photo picture={dish.picture} sizes={sizes} />;
   return (
     <>
       <div className="plate__pic">
