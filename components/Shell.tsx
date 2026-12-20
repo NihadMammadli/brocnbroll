@@ -10,8 +10,13 @@ const deco = Voltaire({ weight: '400', subsets: ['latin', 'latin-ext'], display:
 const hand = Pinyon_Script({ weight: '400', subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-hand' });
 const type = Courier_Prime({ weight: ['400', '700'], subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-type' });
 
-/** Adds .motion only when motion is welcome, and takes it back if the bundle never comes. */
-const MOTION = `(function(){try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: no-preference)').matches)return;d.classList.add('motion');setTimeout(function(){if(!d.dataset.ready)d.classList.remove('motion')},4000)}catch(e){}})()`;
+/**
+ * Before the first paint: .motion when motion is welcome, and .arrive when somebody has
+ * just come to the home page (or reloads it), so that the closed doors are what they see
+ * first. Not for a visitor who comes back from the menu or changes the language. Both
+ * are taken back if the bundle never comes.
+ */
+const MOTION = `(function(){try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: no-preference)').matches)return;d.classList.add('motion');var n=(performance.getEntriesByType('navigation')[0]||{}).type;if(document.currentScript.dataset.page==='home'&&(!location.hash||location.hash==='#top')&&(n==='reload'||n!=='back_forward'&&document.referrer.indexOf(location.origin+'/')!==0))d.classList.add('arrive');setTimeout(function(){if(!d.dataset.ready)d.classList.remove('motion','arrive')},4000)}catch(e){}})()`;
 
 export const viewport: Viewport = { themeColor: '#4b1213', colorScheme: 'light' };
 
@@ -29,7 +34,7 @@ export function Shell({ lang, page, children }: { lang: Lang; page: 'home' | 'me
   return (
     <html lang={LOCALE[lang]} className={`${deco.variable} ${hand.variable} ${type.variable}`} style={{ '--boards': `url(${media('boards-238.webp')})`, '--paper': `url(${media('wallpaper-760.webp')})` } as React.CSSProperties} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: MOTION }} />
+        <script data-page={page} dangerouslySetInnerHTML={{ __html: MOTION }} />
       </head>
       <body data-page={page}>
         <a className="skip" href="#main">

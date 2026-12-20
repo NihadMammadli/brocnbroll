@@ -400,5 +400,15 @@
   "width": 238,
   "height": 1002,
   "blur": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAAAQAwCdASoQAEMAPu1yslMppqSipmgBMB2JZQDRRBJIJ8AA/u6laM/5HO9KkxWzzAAAAA=="
+ },
+ "terrace": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "width": 1200,
+  "height": 1600,
+  "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JYgCw7BjSEVrbIHjo8cKgAP6d0ahKknP/m8R43Cms/Refca0/0EYtEI/Qz0EsL3gFXY1YJ4PmcOjF0syMqRys7dDwuXIjNuHGT1YeGSGymebKSj5MQjsAAAA="
  }
 }

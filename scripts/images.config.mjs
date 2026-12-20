@@ -43,6 +43,7 @@ export const RECIPES = [
   mussels('mussels-tom-kha', 'curry'),
 
   photo('street', [0.45, 0.55]),
+  { ...photo('terrace'), crop: [0.36, 0, 0.5, 1], origin: "Client's own photograph, August 2026" },
   photo('dining-room', [0.5, 0.45]),
   photo('fireplace', [0.5, 0.6]),
   photo('bar', [0.5, 0.5]),

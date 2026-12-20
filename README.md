@@ -90,15 +90,19 @@ straight into the workbook.
 
 ## Design
 
-[PRODUCT.md](PRODUCT.md) has the facts. Three things are easy to break by accident:
+[PRODUCT.md](PRODUCT.md) has the facts. Four things are easy to break by accident:
 
 1. **The page is finished without motion.** A script in `<head>` adds `.motion` to
    `<html>` only when the visitor welcomes it, and removes it after four seconds if
    the code never arrives. Only `.motion` may hide or pin anything.
-2. **Links jump.** A link to a section goes straight there, and what is on the screen on
+2. **Nothing is half way.** The doors open once by themselves when somebody arrives, and
+   close once at the bottom. A scroll may start them, never steer them. Full-screen
+   scenes are `--tall`, their words stay within `--short` (see `globals.css`): phones
+   hide their address bar, and a scene of `100svh` then shows a strip under it.
+3. **Links jump.** A link to a section goes straight there, and what is on the screen on
    arrival has finished moving (`land` and `settle` in `Motion.tsx`). Do not set
    `scroll-behavior: smooth`: it would crawl through every scene on the way.
-3. **The client's drawings are theirs.** The wordmark, the monogram, the frame and
+4. **The client's drawings are theirs.** The wordmark, the monogram, the frame and
    the glasses in `lib/art.ts` come from their printed bar card. Do not redraw them.
 
 ## Going live
@@ -126,8 +130,7 @@ site.
   bar", "The quiet corner" and "Make yourself at home", the headings "Burgers with
   our name on them" and "Look for the roses", and the short text about the bar.
 - **"20+ Belgian beers"** comes from the chalkboard at the door. The bar card lists 21.
-- **Terrace.** The text is from the old site. The frame still shows the front door.
-  Photographs of the terrace arrived on 16 December: `media/originals/photos/terrace`.
+- **The bar has no seats** (20 December), so no text may promise one.
 - **Allergens.** Copied from the print. The stray 7 beside the heading "Side dishes"
   was left out: does it apply to every side dish?
 - **Spelling corrected from the print:** "geïnspireer de", "van chef", "gegaard

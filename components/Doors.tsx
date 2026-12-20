@@ -1,6 +1,5 @@
 import { contact, hours, LOCALE, picture, ROOT, words, type Lang } from '@/content';
 import { asset } from '@/lib/paths';
-import { groupHours } from '@/lib/hours';
 import { Art, Icon } from './Art';
 import { Photo } from './Photo';
 import { Rich } from './Rich';
@@ -46,53 +45,51 @@ export function Leaves({ priority }: { priority?: boolean }) {
   );
 }
 
+/**
+ * The first screen is the dining room with its words. On arrival the closed doors stand
+ * in front of it, open once by themselves, and are gone. `.arrive` (set in the head,
+ * before the first paint) is what puts them there; Motion.tsx opens them.
+ */
 export function Doors({ lang }: { lang: Lang }) {
   const t = words(lang);
   const c = contact(lang);
-  const status = { openNow: t('visit.openNow'), opensAt: t('visit.opensAt'), opensOn: t('visit.opensOn') };
   return (
     <section className="doors" id="top" data-doors>
-      <div className="doors__stage">
-        <div className="doors__room" id="inside" data-room>
-          <Room className="doors__pic" />
-          <span className="doors__dusk" data-dusk aria-hidden />
-          <div className="doors__hello" data-hello>
-            <h1 className="display display--xl">
-              <Rich>{t('hero.title')}</Rich>
-            </h1>
-            <p className="actions">
-              <a className="oval" href={c.book} target="_blank" rel="noopener">
-                <span>{t('nav.book')}</span>
-              </a>
-              <a className="oval oval--line" href={asset(`${ROOT[lang]}menu/`)}>
-                <span>{t('nav.menu')}</span>
-              </a>
-            </p>
-          </div>
-        </div>
-
-        <div className="doors__front">
-          <div className="doors__scene" data-scene>
-            <Leaves priority />
-          </div>
-          <span className="doors__glow" data-glow aria-hidden />
-          <div className="doors__sign" data-sign>
-            <p className="doors__line">{t('brand.line')}</p>
+      <div className="doors__room">
+        <Room className="doors__pic" />
+        <span className="doors__dusk" data-dusk aria-hidden />
+        <div className="doors__hello" data-hello>
+          <h1 className="display display--xl">
+            <Rich>{t('hero.title')}</Rich>
+          </h1>
+          <p className="actions">
             <a className="oval" href={c.book} target="_blank" rel="noopener">
               <span>{t('nav.book')}</span>
             </a>
-          </div>
-          <div className="doors__foot" data-sign>
-            <Status hours={hours} locale={LOCALE[lang]} text={status} fallback={groupHours(hours, LOCALE[lang])[0].label} />
-            <a className="doors__cue" href="#inside">
-              {t('hero.cue')}
-              <Icon name="down" />
+            <a className="oval oval--line" href={asset(`${ROOT[lang]}menu/`)}>
+              <span>{t('nav.menu')}</span>
             </a>
-            <a className="doors__address" href="#visit">
-              {c.street}, {c.town}
-            </a>
-          </div>
+          </p>
         </div>
+        <div className="doors__foot" data-hello>
+          <Status hours={hours} locale={LOCALE[lang]} text={{ openNow: t('visit.openNow'), opensAt: t('visit.opensAt'), opensOn: t('visit.opensOn') }} />
+          <a className="doors__cue" href="#house">
+            {t('hero.cue')}
+            <Icon name="down" />
+          </a>
+          <a className="doors__address" href="#visit">
+            {c.street}, {c.town}
+          </a>
+        </div>
+      </div>
+      <div className="doors__front" data-front aria-hidden>
+        <div className="doors__scene" data-scene>
+          <Leaves priority />
+        </div>
+        <span className="doors__glow" data-glow />
+        <p className="doors__line" data-sign>
+          {t('brand.line')}
+        </p>
       </div>
     </section>
   );

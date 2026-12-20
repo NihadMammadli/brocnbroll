@@ -320,21 +320,19 @@ function Close({ lang }: { lang: Lang }) {
   const c = contact(lang);
   return (
     <section className="close" data-close>
-      <div className="close__stage">
-        <Room className="close__room" lazy />
-        <span className="close__dusk" data-close-dusk aria-hidden />
-        <div className="doors__scene">
-          <Leaves />
-        </div>
-        <div className="close__words" data-close-words>
-          <h2 className="display display--xl">
-            <Rich>{t('close.title')}</Rich>
-          </h2>
-          <p>{t('close.text')}</p>
-          <a className="oval" href={c.book} target="_blank" rel="noopener">
-            <span>{t('nav.book')}</span>
-          </a>
-        </div>
+      <Room className="close__room" lazy />
+      <span className="close__dusk" data-close-dusk aria-hidden />
+      <div className="doors__scene">
+        <Leaves />
+      </div>
+      <div className="close__words" data-close-words>
+        <h2 className="display display--xl">
+          <Rich>{t('close.title')}</Rich>
+        </h2>
+        <p>{t('close.text')}</p>
+        <a className="oval" href={c.book} target="_blank" rel="noopener">
+          <span>{t('nav.book')}</span>
+        </a>
       </div>
     </section>
   );
