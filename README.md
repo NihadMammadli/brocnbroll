@@ -107,11 +107,49 @@ straight into the workbook.
 
 ## Going live
 
-`deploy/` holds the container and nginx files for the shared Hetzner server, after
-[the KERA pattern](../docs/infrastructure.md#how-a-static-site-is-deployed-the-kera-pattern).
-Here the bare domain is the main address and `www` redirects to it, as today. The
-deploy workflow is not written yet, because the server has no user or key for this
-site.
+The site runs on its own Hetzner server, 168.119.154.50 (ARM). **The domain still points
+at the old site, on Webflow**, until the client says so.
+
+| What happens | How |
+|---|---|
+| Publish | Every push to `main` runs `deploy.yml`: check, build, upload, confirm. Under a minute |
+| Publish again by hand | `gh workflow run deploy.yml` |
+| Go back a version | Open an older run of Deploy on GitHub and press "Re-run all jobs" |
+| Check a pull request | `ci.yml` does the same without publishing |
+| Change the container or nginx | By hand, see the top of `deploy/docker-compose.yml` |
+| See it before the domain moves | `curl -k --resolve brocnbroll.be:443:168.119.154.50 https://brocnbroll.be/` |
+
+The bare domain is the main address and `www` redirects to it, as today.
+
+### The day the domain moves
+
+At behostings.net, change two records and nothing else. `MX`, `mail` and the `TXT`
+record belong to the e-mail.
+
+| Name | Now | Becomes |
+|---|---|---|
+| `brocnbroll.be` | A `198.202.211.1` | A `168.119.154.50` |
+| `www.brocnbroll.be` | CNAME `cdn.webflow.com` | A `168.119.154.50` |
+
+The server notices within two minutes and gets the certificate by itself. Browsers that
+know the old site insist on one, so check `https://brocnbroll.be` straight away.
+Keep the Webflow site for a week.
+
+### Another website on the same server
+
+`deploy/server/` is the server itself: one Traefik in front of every site, at
+`/opt/proxy`. For a new site:
+
+1. `ssh root@168.119.154.50 "/opt/proxy/add-site.sh NAME 'ssh-ed25519 …'"` with the public
+   half of a new key. It makes `/opt/NAME` and a user that can only write there.
+2. Copy `deploy/docker-compose.yml`, `deploy/nginx.conf` and `deploy.yml` from here, and
+   change `brocnbroll` and the domain everywhere.
+3. Put the private key and the server's host key in that repository's secrets.
+
+Updating Traefik: change its version, copy `deploy/server/` to `/opt/proxy/` and run
+`/opt/proxy/setup.sh` again. The sites are away for a few seconds.
+
+### Still to do
 
 - [ ] **Google Ads.** The old site loads Tag Manager `GTM-TRF7K83T` and Ads tag
       `AW-18518499973`. This draft loads neither. If a campaign is running, add them
@@ -120,7 +158,8 @@ site.
       now, so the line does not show). A Belgian business must show them on its site.
 - [ ] **A privacy note**, if the tags above come back.
 - [ ] Settle the content notes below, the opening hours first: Google reads them too.
-- [ ] Choose the server, then: deploy workflow, server user and key, DNS.
+- [x] Server, deploy workflow, key (20 December 2026).
+- [ ] The domain, when the client says so (above).
 - [ ] On the day: send `https://brocnbroll.be/sitemap.xml` to Google Search Console.
 - [ ] Later, if wanted: RustFS or R2 for the pictures. The site can open without it.
 

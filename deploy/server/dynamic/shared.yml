@@ -1,0 +1,9 @@
+# Middlewares every site on this server may use, as name@file.
+http:
+  middlewares:
+    # the same name Dokploy defines on the other Damla server, so a site's
+    # docker-compose.yml works on both without a change
+    redirect-to-https:
+      redirectScheme:
+        scheme: https
+        permanent: true

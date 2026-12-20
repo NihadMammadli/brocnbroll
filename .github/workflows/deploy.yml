@@ -1,0 +1,102 @@
+# Builds the site and publishes it to the server, where nginx serves it behind the
+# server's Traefik (see deploy/).
+#
+#   push to main         typecheck, check the content, build, upload, check it is live
+#   workflow_dispatch    publish again by hand: gh workflow run deploy.yml
+#   go back a version    open an older run of this workflow and press "Re-run all jobs"
+#
+# The upload uses a key that can do one thing: put files into /opt/brocnbroll/site, as
+# the unprivileged brocnbroll-deploy user. It opens no shell and reaches no other site.
+#
+# Secrets: BROCNBROLL_DEPLOY_KEY (that private key) and BROCNBROLL_KNOWN_HOSTS (the
+# server's host key, so the upload refuses an impostor).
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never let two deploys race; a newer push waits for the current one.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  SERVER: 168.119.154.50
+  SITE: brocnbroll.be
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://brocnbroll.be/
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # the sitemap dates the pages from the git history
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Check the content and build the static export
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://${{ env.SITE }}
+
+      - name: Fail if this is not a build for search engines at the real address
+        run: |
+          grep -q "rel=\"canonical\" href=\"https://${SITE}/\"" out/index.html \
+            || { echo "::error::out/index.html does not carry the canonical https://${SITE}/."; exit 1; }
+          # every page in the sitemap; the 404 page is right to stay out of search
+          for page in $(grep -oP '<loc>\K[^<]+' out/sitemap.xml); do
+            ! grep -q 'name="robots" content="noindex' "out${page#https://"$SITE"}index.html" \
+              || { echo "::error::$page tells search engines to stay away."; exit 1; }
+          done
+
+      # unique to this run, so the last step cannot mistake an older deploy for this one
+      - name: Stamp the build
+        run: echo "${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" > out/version.txt
+
+      - name: Upload to the server
+        env:
+          KEY: ${{ secrets.BROCNBROLL_DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.BROCNBROLL_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # --delay-updates swaps the new files in together at the end, so a visitor
+          # mid-deploy does not get a page whose bundles are half there
+          rsync -az --delete --delay-updates \
+            -e "ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            out/ "brocnbroll-deploy@${SERVER}:/"
+
+      - name: Check the server is serving this build
+        run: |
+          # Straight to the server, so this works before the domain points there. Until
+          # then there is no real certificate either; from then on it must be valid.
+          k=-k
+          [ "$(dig +short A "$SITE" | tail -1)" = "$SERVER" ] && k=
+          get() { curl -sf $k --max-time 20 --retry 3 --retry-all-errors --resolve "${SITE}:443:${SERVER}" "$@"; }
+          test "$(get "https://${SITE}/version.txt")" = "$(cat out/version.txt)" \
+            || { echo "::error::The server is not serving this build."; exit 1; }
+          for page in $(grep -oP '<loc>\K[^<]+' out/sitemap.xml); do
+            get -o /dev/null "$page" || { echo "::error::$page does not answer."; exit 1; }
+            echo "ok $page"
+          done

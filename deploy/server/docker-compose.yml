@@ -1,0 +1,56 @@
+# The front door of the server: one Traefik for every website on it. It alone owns
+# ports 80 and 443, sends each domain to its container and gets the certificates.
+# Lives at /opt/proxy. A website never publishes a port: it joins dokploy-network and
+# describes its routes in labels, as ../docker-compose.yml does.
+#
+# The names dokploy-network, web, websecure, letsencrypt and redirect-to-https@file are
+# those of the other Damla server, where Dokploy made them.
+
+name: proxy
+
+services:
+  traefik:
+    image: traefik:v3.8
+    container_name: proxy-traefik
+    restart: unless-stopped
+    depends_on: [docker-api]
+    command:
+      - --global.checknewversion=false
+      - --global.sendanonymoususage=false
+      - --log.level=INFO
+      - --entrypoints.web.address=:80
+      - --entrypoints.websecure.address=:443
+      - --providers.docker.endpoint=tcp://docker-api:2375
+      - --providers.docker.exposedbydefault=false
+      - --providers.docker.network=dokploy-network
+      - --providers.file.directory=/etc/traefik/dynamic
+      - --certificatesresolvers.letsencrypt.acme.storage=/acme/acme.json
+      - --certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web
+    ports:
+      - 80:80
+      - 443:443
+    volumes:
+      - ./dynamic:/etc/traefik/dynamic:ro
+      - ./acme:/acme
+    networks: [dokploy-network, docker-api]
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: [no-new-privileges:true]
+
+  # Traefik has to ask Docker which sites there are, and whoever holds Docker's socket
+  # owns the server. This lets through reading the list of containers and nothing else.
+  docker-api:
+    image: tecnativa/docker-socket-proxy:v0.5.0
+    container_name: proxy-docker-api
+    restart: unless-stopped
+    environment:
+      CONTAINERS: 1
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks: [docker-api]
+
+networks:
+  dokploy-network:
+    external: true
+  docker-api:
+    internal: true
