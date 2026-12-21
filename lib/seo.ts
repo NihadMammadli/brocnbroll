@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { contact, hours, language, LANGS, LOCALE, menu, picture, ROOT, words, type Lang } from '@/content';
+import { contact, DEFAULT, faq, hours, language, LANGS, LOCALE, menu, picture, ROOT, words, type Lang } from '@/content';
 import { absolute, absoluteMedia } from './paths';
 
 export type Page = 'home' | 'menu';
@@ -21,7 +21,7 @@ export function pageMetadata(lang: Lang, page: Page): Metadata {
     title,
     description,
     applicationName: t('brand.name'),
-    alternates: { canonical: url, languages: { ...alternates(page), 'x-default': absolute(pagePath('en', page)) } },
+    alternates: { canonical: url, languages: { ...alternates(page), 'x-default': absolute(pagePath(DEFAULT, page)) } },
     openGraph: {
       type: 'website',
       url,
@@ -97,7 +97,14 @@ function webpage(lang: Lang, page: Page) {
   return { '@type': 'WebPage', '@id': `${url}#page`, url, name: m.title, description: m.description, inLanguage: LOCALE[lang], isPartOf: { '@id': WEBSITE }, about: { '@id': RESTAURANT }, primaryImageOfPage: { '@type': 'ImageObject', url: CARD[page], width: 1200, height: 630 } };
 }
 
-export const restaurantLd = (lang: Lang) => ({ '@context': 'https://schema.org', '@graph': [restaurant(lang), website(lang), webpage(lang, 'home')] });
+/** The questions, with the links in the answers spelled out. */
+function questions(lang: Lang) {
+  const c = contact(lang);
+  const fill: Record<string, string> = { '{book}': `<a href="${c.book}">${words(lang)('faq.book')}</a>`, '{phone}': c.whatsapp.number, '{whatsapp}': `<a href="${c.whatsapp.url}">WhatsApp</a>` };
+  return faq(lang).map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer.replace(/\{\w+\}/g, (m) => fill[m] ?? m) } }));
+}
+
+export const restaurantLd = (lang: Lang) => ({ '@context': 'https://schema.org', '@graph': [restaurant(lang), website(lang), { ...webpage(lang, 'home'), '@type': ['WebPage', 'FAQPage'], mainEntity: questions(lang) }] });
 
 export function menuLd(lang: Lang) {
   const t = words(lang);

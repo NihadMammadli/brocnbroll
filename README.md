@@ -1,7 +1,7 @@
 # Broc'n Broll
 
 The website of Broc'n Broll, a Belgian restaurant and vintage bar at
-Blauwmoezelstraat 7, Antwerp. English, Dutch, French and Spanish. It will replace the Webflow site
+Blauwmoezelstraat 7, Antwerp. Dutch, English, French and Spanish. It will replace the Webflow site
 at https://brocnbroll.be/.
 
 Next.js (App Router) + TypeScript, exported as plain files. GSAP for motion. No CMS and no backend: the client edits an Excel workbook.
@@ -22,10 +22,11 @@ npm run preview    # publishes to GitHub Pages from the gh-pages branch
 
 | Address | Page |
 |---|---|
-| `/` · `/nl-be/` · `/fr/` · `/es/` | Home: the doors, the house, burgers, favourite dishes and mussels, the bar, visit |
-| `/menu/` · `/nl-be/menu/` · `/fr/menu/` · `/es/menu/` | The whole menu with prices, and a filter that hides allergens |
+| `/` · `/en/` · `/fr/` · `/es/` | Home: the doors, the house, burgers, favourite dishes and mussels, the bar, the wine card in short, visit, questions, contact form |
+| `/menu/` · `/en/menu/` · `/fr/menu/` · `/es/menu/` | The whole menu with prices, the wine card, and a filter that hides allergens |
 
-`/` and `/nl-be/` exist on the old site, so links and search results keep working.
+**Dutch is the language of `/`** (since 21 December 2026). The old site had English there and
+Dutch at `/nl-be`, which now leads to `/`.
 
 The languages are one list, `LANGUAGES` in `content/registry.mjs`. The workbook, the
 checks, the language switch, the sitemap and the links between languages all read it.
@@ -38,9 +39,11 @@ npm run content:export                                       # → media/client/
 npm run content:update -- ~/Downloads/brocnbroll-content.xlsx   # ← when it comes back
 ```
 
-Every word lives in `content/site.json`, in both languages. Nobody edits that by
-hand: the workbook has a tab for texts (English and Dutch side by side), opening
-hours, menu sections, the menu, allergens, and the photographs in the gold frames.
+Every word lives in `content/site.json`, in four languages. Nobody edits that by
+hand: the workbook has a tab for texts (the languages side by side), opening hours,
+menu sections, the menu, allergens, the photographs in the gold frames, and the
+questions and answers. A workbook from before 21 December 2026 still comes back safely:
+the questions, the form and the wine card stay as they are on the site.
 
 `content:update` writes nothing until the workbook passes `content:check`, so a
 mistake leaves the site as it was and is explained in plain language:
@@ -54,6 +57,8 @@ mistake leaves the site as it was and is explained in plain language:
 | `Our *menu*` | Sets the words between stars in the handwriting of the logo |
 | An empty cell | Leaves that part out. An empty Dutch name falls back to English |
 | `25cl 3.50 / 33cl 4.50` | Shows a price per size |
+| `glass 5.00 / bottle 25.00` | A wine by the glass and by the bottle. A section marked `wine` is on the wine card |
+| `{book}`, `{phone}`, `{whatsapp}` in an answer | Become links |
 | `mussels` or `classic` under "Home page" | Puts the dish on the home page |
 | A picture name, or an `https://` link | Shows that picture |
 
@@ -107,20 +112,62 @@ straight into the workbook.
 
 ## Going live
 
-`deploy/` holds the container and nginx files for the shared Hetzner server, after
-[the KERA pattern](../docs/infrastructure.md#how-a-static-site-is-deployed-the-kera-pattern).
-Here the bare domain is the main address and `www` redirects to it, as today. The
-deploy workflow is not written yet, because the server has no user or key for this
-site.
+The site runs on its own Hetzner server, 168.119.154.50 (ARM). **The domain still points
+at the old site, on Webflow**, until the client says so.
+
+| What happens | How |
+|---|---|
+| Publish | Every push to `main` runs `deploy.yml`: check, build, upload, confirm. Under a minute |
+| Publish again by hand | `gh workflow run deploy.yml` |
+| Go back a version | Open an older run of Deploy on GitHub and press "Re-run all jobs" |
+| Check a pull request | `ci.yml` does the same without publishing |
+| Change the container or nginx | By hand, see the top of `deploy/docker-compose.yml` |
+| See it before the domain moves | `curl -k --resolve brocnbroll.be:443:168.119.154.50 https://brocnbroll.be/` |
+
+The bare domain is the main address and `www` redirects to it, as today.
+
+### The day the domain moves
+
+At behostings.net, change two records and nothing else. `MX`, `mail` and the `TXT`
+record belong to the e-mail.
+
+| Name | Now | Becomes |
+|---|---|---|
+| `brocnbroll.be` | A `198.202.211.1` | A `168.119.154.50` |
+| `www.brocnbroll.be` | CNAME `cdn.webflow.com` | A `168.119.154.50` |
+
+The server notices within two minutes and gets the certificate by itself. Browsers that
+know the old site insist on one, so check `https://brocnbroll.be` straight away.
+Keep the Webflow site for a week.
+
+### Another website on the same server
+
+`deploy/server/` is the server itself: one Traefik in front of every site, at
+`/opt/proxy`. For a new site:
+
+1. `ssh root@168.119.154.50 "/opt/proxy/add-site.sh NAME 'ssh-ed25519 …'"` with the public
+   half of a new key. It makes `/opt/NAME` and a user that can only write there.
+2. Copy `deploy/docker-compose.yml`, `deploy/nginx.conf` and `deploy.yml` from here, and
+   change `brocnbroll` and the domain everywhere.
+3. Put the private key and the server's host key in that repository's secrets.
+
+Updating Traefik: change its version, copy `deploy/server/` to `/opt/proxy/` and run
+`/opt/proxy/setup.sh` again. The sites are away for a few seconds.
+
+### Still to do
 
 - [ ] **Google Ads.** The old site loads Tag Manager `GTM-TRF7K83T` and Ads tag
       `AW-18518499973`. This draft loads neither. If a campaign is running, add them
       back behind a cookie consent before the switch, or it stops measuring.
 - [ ] **Company name and VAT number** for the foot of the page (`footer.legal`, empty
       now, so the line does not show). A Belgian business must show them on its site.
-- [ ] **A privacy note**, if the tags above come back.
+- [ ] **The contact form is not connected.** It checks what is typed, then says that nothing
+      was sent and offers the message as an email. Decide who receives the messages, connect
+      it in `components/ContactForm.tsx`, and change the text `form.off`.
+- [ ] **A privacy note**, once the form works or the tags above come back.
 - [ ] Settle the content notes below, the opening hours first: Google reads them too.
-- [ ] Choose the server, then: deploy workflow, server user and key, DNS.
+- [x] Server, deploy workflow, key (20 December 2026).
+- [ ] The domain, when the client says so (above).
 - [ ] On the day: send `https://brocnbroll.be/sitemap.xml` to Google Search Console.
 - [ ] Later, if wanted: RustFS or R2 for the pictures. The site can open without it.
 
@@ -128,9 +175,9 @@ site.
 
 `lib/seo.ts` writes it all from the content: title, description, canonical, the other
 languages (`hreflang`) and a share card per page, plus structured data (restaurant,
-hours, place, booking, and every dish with its price). `app/sitemap.ts` lists the pages
+hours, place, booking, the questions and answers, and every dish and wine with its price). `app/sitemap.ts` lists the pages
 with their pictures. The old site had only `/` and `/nl-be`, and `deploy/nginx.conf`
-sends `/nl-be`, `/nl` and `/en` to the right place. Titles and descriptions are in the
+sends `/nl-be` and `/nl` to `/`. Titles and descriptions are in the
 workbook. Never add review scores from Google or Booking.com to the structured data.
 
 ## Content notes: to confirm with the client
@@ -155,6 +202,15 @@ workbook. Never add review scores from Google or Booking.com to the structured d
 - **The clock's weight** was cut off in the photograph. `scripts/masters/weight.mjs`
   completes it by mirroring its own upper half.
 - **Phone.** The French and the Spanish pages show the English number. Who answers those?
+  The questions show +32 470 68 88 41 in every language, as the client wrote it, while the
+  English page shows +32 470 94 46 67 elsewhere. Is that right?
+- **Questions** (21 December) are the client's own text, translated by us. Two of them do
+  not quite agree: the entrance is shared with Hotel Mezonvin, and the hotel plaque at the
+  door belongs to the building next door. The note about groups now says 12 or more
+  everywhere, as in the answers (it was "more than 12").
+- **Wine card** (21 December) replaces the ten wines of the bar card. The sparkling
+  Chardonnay 0.0% went from €5 to €6. The card names no allergens. Wine nearly always
+  contains sulphites (12), so the filter does not hide it: ask the client.
 - **Mussel photographs** (17 December) are matched by what is on the table: lemon and
   celery = natural, wine glass = wine, cream and garlic = garlic cream, curry = Tom Kha.
   None shows beer, so the Antwerp mussels have a close-up of the pot. Right?

@@ -1,10 +1,12 @@
-import { contact, hours, house, LOCALE, menu, picture, ROOT, words, type Dish, type Lang } from '@/content';
+import { contact, hours, house, labels, LOCALE, menu, picture, ROOT, winePrices, words, type Dish, type Lang } from '@/content';
 import { asset } from '@/lib/paths';
 import { groupHours } from '@/lib/hours';
 import { Art, CardFrame, Icon } from './Art';
 import { Beer } from './Beer';
 import { Clock } from './Clock';
+import { ContactForm } from './ContactForm';
 import { Doors, Leaves, Room } from './Doors';
+import { Faq } from './Faq';
 import { Film } from './Film';
 import { Fringe } from './Fringe';
 import { MapCard } from './MapCard';
@@ -14,6 +16,7 @@ import { Prices } from './Prices';
 import { Rich } from './Rich';
 import { Slides } from './Slides';
 import { Status } from './Status';
+import { Wine } from './WineCard';
 
 export function Home({ lang }: { lang: Lang }) {
   return (
@@ -23,7 +26,10 @@ export function Home({ lang }: { lang: Lang }) {
       <Burgers lang={lang} />
       <Classics lang={lang} />
       <Bar lang={lang} />
+      <WineLabel lang={lang} />
       <Visit lang={lang} />
+      <Faq lang={lang} />
+      <Write lang={lang} />
       <Close lang={lang} />
       <Motion />
     </>
@@ -206,7 +212,7 @@ function Classics({ lang }: { lang: Lang }) {
 /* ----------------------------------------------------------------- the bar */
 function Bar({ lang }: { lang: Lang }) {
   const t = words(lang);
-  const drinks = menu(lang).filter((s) => s.side === 'drinks');
+  const drinks = labels(lang).filter((s) => s.side !== 'food');
   return (
     <section className="bar" id="bar">
       <div className="pour" data-pour>
@@ -235,12 +241,35 @@ function Bar({ lang }: { lang: Lang }) {
           ))}
         </ul>
         <p className="actions actions--centre">
-          <a className="oval" href={asset(`${ROOT[lang]}menu/#${drinks[0]?.id}`)}>
+          <a className="oval" href={asset(`${ROOT[lang]}menu/#${drinks.find((s) => s.side === 'drinks')?.id}`)}>
             <span>{t('bar.button')}</span>
           </a>
         </p>
       </div>
     </section>
+  );
+}
+
+/* ----------------------------------------------- the wine card, in short */
+function WineLabel({ lang }: { lang: Lang }) {
+  const t = words(lang);
+  return (
+    <Wine id="wine" className="wine--short" roses={[picture('wine-roses-left'), picture('wine-roses-right')]} label="wine-h">
+      <h2 className="display" id="wine-h">
+        <Rich>{t('wine.title')}</Rich>
+      </h2>
+      <ul>
+        {menu(lang)
+          .filter((s) => s.side === 'wine')
+          .map((s) => (
+            <li key={s.id}>{s.name}</li>
+          ))}
+      </ul>
+      <p>{t('wine.text', winePrices(lang))}</p>
+      <a className="oval oval--ink" href={asset(`${ROOT[lang]}menu/#wine`)}>
+        <span>{t('wine.button')}</span>
+      </a>
+    </Wine>
   );
 }
 
@@ -289,6 +318,8 @@ function Visit({ lang }: { lang: Lang }) {
               <a href={c.tel}>{c.phone}</a>
               <br />
               <a href={`mailto:${c.email}`}>{c.email}</a>
+              <br />
+              <a href="#contact">{t('nav.contact')}</a>
             </p>
           </div>
           <div>
@@ -310,6 +341,45 @@ function Visit({ lang }: { lang: Lang }) {
         </p>
       </div>
       <MapCard embed={c.embed} title={`${t('brand.name')}, ${c.street}, ${c.town}`} button={t('visit.mapButton')} note={t('visit.mapNote')} />
+    </section>
+  );
+}
+
+/* ------------------------------------------------- a note through the door */
+function Write({ lang }: { lang: Lang }) {
+  const t = words(lang);
+  const c = contact(lang);
+  return (
+    <section className="write" id="contact" data-write>
+      <div className="write__card" data-land>
+        <CardFrame />
+        <div className="write__side">
+          <h2 className="display">
+            <Rich>{t('form.title')}</Rich>
+          </h2>
+          <p>{t('form.text')}</p>
+          <p className="write__ways">
+            <a href={c.tel}>{c.phone}</a>
+            <a href={`mailto:${c.email}`}>{c.email}</a>
+          </p>
+        </div>
+        <ContactForm
+          email={c.email}
+          tel={{ href: c.tel, label: c.phone }}
+          text={{
+            first: t('form.first'),
+            last: t('form.last'),
+            phone: t('form.phone'),
+            email: t('form.email'),
+            subject: t('form.subject'),
+            message: t('form.message'),
+            optional: t('form.optional'),
+            send: t('form.send'),
+            off: t('form.off'),
+            mail: t('form.mail'),
+          }}
+        />
+      </div>
     </section>
   );
 }

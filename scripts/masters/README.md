@@ -15,6 +15,7 @@ converted with poppler, and a working folder called `.work/`.
 | `frame.py` | The empty gold frame, from the one around the goat |
 | `art.py`, `vec.py` | The wordmark, monogram and drink drawings in `lib/art.ts` |
 | `masters.py` | Everything above, cleaned and written to `media/masters/` |
+| `wine-roses.mjs` | The roses of the printed wine card, cut free from their dark ground (Node, sharp) |
 | `weight.mjs` | The lower end of the clock's weight and the rings of its chains, which the photograph cuts off (Node, sharp) |
 | `heal.py` | The repairs after the design review: mural joint and edge, ribs, burger shadows, depth map |
 

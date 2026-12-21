@@ -1,16 +1,17 @@
 import type { MetadataRoute } from 'next';
-import { words } from '@/content';
+import { DEFAULT, LOCALE, words } from '@/content';
 import { asset } from '@/lib/paths';
 
 export const dynamic = 'force-static';
 
 /** For whoever puts the restaurant on their home screen. */
 export default function manifest(): MetadataRoute.Manifest {
-  const t = words('en');
+  const t = words(DEFAULT);
   return {
     name: `${t('brand.name')} | ${t('brand.line')}`,
     short_name: t('brand.name'),
     description: t('seo.homeText'),
+    lang: LOCALE[DEFAULT],
     start_url: asset('/'),
     scope: asset('/'),
     display: 'browser',

@@ -71,15 +71,22 @@ need('Text').eachRow((row, n) => {
   if (f) text[f.path] = f.same ? { all: read(row, top.English) } : Object.fromEntries(LANGUAGES.map((l) => [l.code, top[l.own] ? read(row, top[l.own]) : (prev.text?.[f.path]?.[l.code] ?? '')]));
 });
 const newer = FIELDS.filter((f) => !text[f.path] && missing.length === 0 && prev.text?.[f.path]);
-if (newer.length > 4) stop(`${newer.length} rows are missing from the Text sheet:`, ...newer.slice(0, 8).map((f) => `• ${f.groupName} › ${f.label}`), 'Were rows deleted? Ask for the original workbook back.');
+if (newer.filter((f) => !f.since).length > 4) stop(`${newer.length} rows are missing from the Text sheet:`, ...newer.slice(0, 8).map((f) => `• ${f.groupName} › ${f.label}`), 'Were rows deleted? Ask for the original workbook back.');
 for (const f of newer) text[f.path] = prev.text[f.path];
 if (missing.length) for (const f of FIELDS) text[f.path] ??= prev.text?.[f.path];
 const lost = FIELDS.filter((f) => !text[f.path]);
 if (lost.length) stop(`${lost.length} row(s) are missing from the Text sheet:`, ...lost.slice(0, 8).map((f) => `• ${f.groupName} › ${f.label}`), 'Was a row deleted? Ask for the original workbook back.');
 
 const lists = {};
+/** Sheets that did not exist yet when this workbook was made. They stay as they are on the site. */
+const older = [];
 for (const sheet of SHEETS) {
   lists[sheet.key] = [];
+  if (sheet.since && !wb.getWorksheet(sheet.name)) {
+    lists[sheet.key] = prev[sheet.key];
+    older.push(sheet.name);
+    continue;
+  }
   const at = headings(need(sheet.name), 2);
   const gone = sheet.columns.filter((c) => !at[c.header]);
   if (gone.some((c) => !LANGUAGES.some((l) => c.header.includes(l.name)))) stop(`the sheet "${sheet.name}" has lost a column: ${gone.map((c) => c.header).join(', ')}.`, 'Ask for the original workbook back.');
@@ -97,6 +104,22 @@ for (const sheet of SHEETS) {
   });
 }
 
+/* Before the wine card (21 December 2026) the wines were one section among the drinks. */
+if (older.length && !lists.sections.some((s) => s.side === 'wine')) {
+  const card = prev.sections.filter((s) => s.side === 'wine');
+  const wines = prev.menu.filter((m) => card.some((s) => s.en === m.section));
+  const put = (list, isOld, isNext, rows) => {
+    const rest = list.filter((r) => !isOld(r));
+    const at = rest.findIndex(isNext);
+    rest.splice(at < 0 ? rest.length : at, 0, ...rows);
+    return rest;
+  };
+  lists.sections = put(lists.sections, (s) => s.en === 'Wine', (s) => s.side === 'drinks', card);
+  const drinks = lists.sections.filter((s) => s.side === 'drinks').map((s) => s.en);
+  lists.menu = put(lists.menu, (m) => m.section === 'Wine', (m) => drinks.includes(m.section), wines);
+  older.push('the wine card');
+}
+
 fs.writeFileSync(tmp, JSON.stringify({ schema: 1, text, ...lists }, null, 1) + '\n');
 const check = spawnSync('node', ['scripts/content-check.mjs', tmp], { encoding: 'utf8' });
 process.stdout.write(check.stdout ?? '');
@@ -108,7 +131,7 @@ if (check.status !== 0) {
 }
 
 const notes = [];
-if (newer.length) notes.push(`this workbook is older than ${newer.map((f) => `"${f.label}"`).join(' and ')}: unchanged`);
+if (older.length || newer.length) notes.push(`this workbook is older than ${[...older, ...newer.map((f) => `"${f.label}"`)].slice(0, 6).join(', ')}${older.length + newer.length > 6 ? ' and more' : ''}: those stay as they are on the site`);
 if (missing.length) notes.push(`this workbook has no ${missing.map((l) => l.name).join(' or ')}: those texts stay as they were. Check them where the English changed`);
 for (const f of FIELDS) for (const l of f.same ? ['all'] : LANGUAGES.map((x) => x.code)) {
   if (tidy(prev.text?.[f.path]?.[l]) !== text[f.path][l]) notes.push(`${f.groupName} › ${f.label}${f.same ? '' : ` (${l.toUpperCase()})`}`);

@@ -11,14 +11,15 @@
  */
 
 /**
- * The languages of the site, English first: an empty cell falls back to it.
+ * The languages of the site, English first: an empty cell falls back to it. The one
+ * whose root is / is what a visitor gets at brocnbroll.be.
  * locale: lang and hreflang. also: other hreflangs it serves (Dutch is written for
  * Flanders, but guests from the Netherlands read it too). money: how prices are written. own: what it calls itself.
  * A new language is a line here, its columns in the workbook, and a folder in app/.
  */
 export const LANGUAGES = [
-  { code: 'en', name: 'English', own: 'English', locale: 'en', money: 'en-IE', og: 'en_GB', root: '/' },
-  { code: 'nl', name: 'Dutch', own: 'Nederlands', locale: 'nl-BE', also: ['nl'], money: 'nl-BE', og: 'nl_BE', root: '/nl-be/' },
+  { code: 'en', name: 'English', own: 'English', locale: 'en', money: 'en-IE', og: 'en_GB', root: '/en/' },
+  { code: 'nl', name: 'Dutch', own: 'Nederlands', locale: 'nl-BE', also: ['nl'], money: 'nl-BE', og: 'nl_BE', root: '/' },
   { code: 'fr', name: 'French', own: 'Français', locale: 'fr', money: 'fr-BE', og: 'fr_BE', root: '/fr/' },
   { code: 'es', name: 'Spanish', own: 'Español', locale: 'es', money: 'es-ES', og: 'es_ES', root: '/es/' },
 ];
@@ -27,6 +28,7 @@ export const inLang = (field, code) => (field ? field + code[0].toUpperCase() + 
 /** The same column once per language. */
 const each = (field, header, rest) => LANGUAGES.map((l) => ({ ...rest, ...(l.code !== 'en' && rest.others), key: inLang(field, l.code), header: header.replace('{language}', l.name) }));
 
+/** since: 2 marks what came on 21 December 2026 (questions, form, wine card): a workbook from before then does not have it. */
 const STARS = 'Words between *stars* are written in the curly handwriting of your logo.';
 
 export const TEXT = [
@@ -36,6 +38,7 @@ export const TEXT = [
 
   { group: 'How people reach you' },
   { path: 'contact.phone', label: 'Phone number', help: 'Each language can show its own number.' },
+  { since: 2, path: 'contact.whatsapp', label: 'WhatsApp number', same: true, help: 'Used in the questions and answers, also for calls.' },
   { path: 'contact.email', label: 'Email address', same: true },
   { path: 'contact.bookingUrl', label: 'Online booking link', same: true, help: 'Every "Book a table" button opens this page.' },
   { path: 'contact.instagram', label: 'Instagram username', same: true, help: 'Without the @.' },
@@ -53,6 +56,8 @@ export const TEXT = [
   { path: 'nav.visit', label: 'Link: visit' },
   { path: 'nav.menu', label: 'Link: menu' },
   { path: 'nav.book', label: 'Text on the booking button' },
+  { since: 2, path: 'nav.faq', label: 'Link at the bottom: questions' },
+  { since: 2, path: 'nav.contact', label: 'Link at the bottom: contact form' },
 
   { group: 'First screen: the doors' },
   { path: 'hero.title', label: 'Main sentence', multiline: true, emphasis: true, help: `Appears when the doors open. Google reads this first. ${STARS}` },
@@ -80,6 +85,14 @@ export const TEXT = [
   { path: 'bar.text', label: 'Text', multiline: true },
   { path: 'bar.button', label: 'Text on the button to the drinks' },
 
+  { group: 'The wine card' },
+  { since: 2, path: 'wine.title', label: 'Heading', emphasis: true, help: 'The wines themselves come from the Menu sheet.' },
+  { since: 2, path: 'wine.name', label: 'Short name', help: 'In the bar of the menu page and on the drinks card.' },
+  { since: 2, path: 'wine.text', label: 'Line on the home page', help: '{glass} and {bottle} are the lowest prices, filled in by the site.' },
+  { since: 2, path: 'wine.button', label: 'Text on the button to the wine card' },
+  { since: 2, path: 'wine.glass', label: 'Word for a glass' },
+  { since: 2, path: 'wine.bottle', label: 'Word for a bottle' },
+
   { group: 'Visit' },
   { path: 'visit.title', label: 'Heading', emphasis: true },
   { path: 'visit.text', label: 'How to find you', multiline: true },
@@ -96,6 +109,26 @@ export const TEXT = [
   { path: 'visit.mapButton', label: 'Text on the map button' },
   { path: 'visit.mapNote', label: 'Small print by the map button', required: false },
   { path: 'visit.mapsLink', label: 'Text on the link to Google Maps' },
+
+  { group: 'Questions and answers' },
+  { since: 2, path: 'faq.title', label: 'Heading', emphasis: true, help: 'The questions are on the Questions sheet.' },
+  { since: 2, path: 'faq.book', label: 'Words of the booking link', help: 'Appear where an answer says {book}.' },
+  { since: 2, path: 'faq.more', label: 'Line under the questions' },
+  { since: 2, path: 'faq.button', label: 'Text on the button to the form' },
+
+  { group: 'Contact form' },
+  { since: 2, path: 'form.title', label: 'Heading', emphasis: true },
+  { since: 2, path: 'form.text', label: 'Text beside the form', multiline: true },
+  { since: 2, path: 'form.first', label: 'Field: name' },
+  { since: 2, path: 'form.last', label: 'Field: surname' },
+  { since: 2, path: 'form.phone', label: 'Field: phone number' },
+  { since: 2, path: 'form.email', label: 'Field: email' },
+  { since: 2, path: 'form.subject', label: 'Field: title' },
+  { since: 2, path: 'form.message', label: 'Field: description' },
+  { since: 2, path: 'form.optional', label: 'Word for a field that may stay empty' },
+  { since: 2, path: 'form.send', label: 'Text on the button' },
+  { since: 2, path: 'form.off', label: 'What it says while the form is not connected', multiline: true },
+  { since: 2, path: 'form.mail', label: 'Link that opens the message as an email' },
 
   { group: 'Last screen: the closed doors' },
   { path: 'close.title', label: 'Heading', emphasis: true },
@@ -153,7 +186,7 @@ export const SHEETS = [
     intro: 'The headings of the menu, in the order they appear. The dishes are on the Menu sheet and use the English name to say where they belong.',
     columns: [
       ...each('', 'Section in {language}', { required: true, width: 24 }),
-      { key: 'side', header: 'Food or drinks', required: true, width: 16, choices: ['food', 'drinks'] },
+      { key: 'side', header: 'Food or drinks', required: true, width: 16, choices: ['food', 'drinks', 'wine'], help: 'wine = on the wine card.' },
       { key: 'icon', header: 'Drawing', width: 14, choices: ICONS.filter(Boolean), help: 'One of the drawings from your bar card. Drinks only.' },
       ...each('note', 'Note in {language}', { width: 52, wrap: true }),
     ],
@@ -165,7 +198,7 @@ export const SHEETS = [
       { key: 'section', header: 'Section', required: true, width: 18, section: true, help: 'The English name from the Menu sections sheet.' },
       ...each('', 'Name in {language}', { required: true, width: 36, others: { required: false, help: 'Empty = the same as in English.' } }),
       ...each('text', 'Description in {language}', { width: 56, wrap: true }),
-      { key: 'price', header: 'Price', required: true, width: 34, price: true, help: 'Just the number: 12.00. For sizes: 25cl 3.50 / 33cl 4.50. No € sign.' },
+      { key: 'price', header: 'Price', required: true, width: 34, price: true, help: 'Just the number: 12.00. For sizes: 25cl 3.50 / 33cl 4.50. For wine: glass 5.00 / bottle 25.00. No € sign.' },
       { key: 'allergens', header: 'Allergens', width: 18, allergens: true, help: 'The numbers from the Allergens sheet, with commas: 1, 3, 7' },
       { key: 'picture', header: 'Picture', width: 24, image: true, help: 'A picture name, or the full link (https://…) of a picture you uploaded.' },
       { key: 'home', header: 'Home page', width: 12, choices: ['mussels', 'classic'], help: 'mussels = with the mussels on the home page. classic = with the large photo. Both need a picture.' },
@@ -191,6 +224,17 @@ export const SHEETS = [
     ],
   },
 ];
+
+SHEETS.push({
+  key: 'faq', name: 'Questions', spare: 8, since: 2,
+  intro: 'The questions and answers on the home page, in this order. In an answer, {book} becomes the booking link, {phone} the phone number and {whatsapp} a link to WhatsApp.',
+  columns: [
+    ...each('', 'Question in {language}', { required: true, width: 40, wrap: true }),
+    ...each('text', 'Answer in {language}', { required: true, width: 64, wrap: true }),
+  ],
+});
+/** What an answer may ask the site to fill in. */
+export const FILL = ['{book}', '{phone}', '{whatsapp}'];
 
 let group = '';
 for (const row of TEXT) {

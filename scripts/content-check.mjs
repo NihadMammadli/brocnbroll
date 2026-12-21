@@ -7,7 +7,7 @@
  * build; warnings are printed and let it through.
  */
 import fs from 'node:fs';
-import { FIELDS, LANGUAGES, SHEETS, parsePrice, parseAllergens } from '../content/registry.mjs';
+import { FIELDS, FILL, LANGUAGES, SHEETS, parsePrice, parseAllergens } from '../content/registry.mjs';
 
 const file = process.argv[2] ?? 'content/site.json';
 const pictures = JSON.parse(fs.readFileSync('content/images.json', 'utf8'));
@@ -52,6 +52,8 @@ for (const p of ['contact.bookingUrl', 'address.mapsUrl']) if (!/^https:\/\/\S+$
 if (!/^-?\d+\.\d{4,}, ?-?\d+\.\d{4,}$/.test(data.text?.['address.geo']?.all ?? '')) err('Text › Place on the map', 'must be two numbers such as 51.2207165, 4.4009742.');
 for (const { code: l } of LANGUAGES) if (!/^\+\d[\d\s]{8,}$/.test(data.text?.['contact.phone']?.[l] ?? '')) err('Text › Phone number', `"${data.text?.['contact.phone']?.[l]}" must start with + and the country code, such as +32 470 00 00 00.`);
 
+if (!/^\+\d[\d\s]{8,}$/.test(data.text?.['contact.whatsapp']?.all ?? '')) err('Text › WhatsApp number', 'must start with + and the country code, such as +32 470 00 00 00.');
+
 /* ------------------------------------------------------------------ lists */
 const sections = new Set((data.sections ?? []).map((s) => s.en));
 const numbers = new Set((data.allergens ?? []).map((a) => String(a.no)));
@@ -79,6 +81,7 @@ for (const sheet of SHEETS) {
       if (c.allergens) for (const n of parseAllergens(v)) if (!numbers.has(n)) err(where, `allergen "${n}" is not on the Allergens sheet.`);
       if (c.image && !/^https:\/\/\S+$/.test(v) && !pictures[v]) err(where, `there is no picture called "${v}". Use a full https:// link, or one of: ${Object.keys(pictures).join(', ')}.`);
     }
+    if (sheet.key === 'faq') for (const c of sheet.columns) for (const token of String(row[c.key] ?? '').match(/\{.*?\}/g) ?? []) if (!FILL.includes(token)) err(where, `"${c.header}" contains ${token}. The site can only fill in ${FILL.join(', ')}.`);
     if (sheet.key === 'hours' && Boolean(row.open) !== Boolean(row.close)) err(where, 'has only one of its two times. Fill in both, or clear both for a closed day.');
     if (sheet.key === 'menu' && row.home && !row.picture) err(where, `is marked "${row.home}" for the home page, which needs a picture.`);
   });

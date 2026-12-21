@@ -27,6 +27,10 @@ export function Foot({ lang }: { lang: Lang }) {
       </p>
       <p>
         <a href={asset(`${ROOT[lang]}menu/`)}>{t('nav.menu')}</a>
+        <a href={asset(`${ROOT[lang]}#faq`)}>{t('nav.faq')}</a>
+        <a href={asset(`${ROOT[lang]}#contact`)}>{t('nav.contact')}</a>
+      </p>
+      <p>
         {LANGS.filter((l) => l !== lang).map((l) => (
           <a key={l} href={asset(ROOT[l])} hrefLang={LOCALE[l]} lang={LOCALE[l]}>
             {language(l).own}

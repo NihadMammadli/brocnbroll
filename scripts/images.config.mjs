@@ -27,6 +27,10 @@ const mussels = (name, file, rest) => ({ name, src: `mussels/mussels-${file}.jpg
 export const RECIPES = [
   { name: 'roses', src: 'textures/door-roses.png', widths: [600, 1100], quality: 78, origin: "The client's own painted doors, straightened from a photograph, November 2026" },
 
+  /* the roses of the wine card, left and right of its label. Between them it is one colour, that of .wine */
+  { name: 'wine-roses-left', src: 'textures/wine-roses-cut.png', widths: [492], crop: [0, 0.135, 0.467, 0.865], quality: 72, origin: "Client's wine card, 21 December 2026" },
+  { name: 'wine-roses-right', src: 'textures/wine-roses-cut.png', widths: [561], crop: [0.467, 0.135, 0.533, 0.865], quality: 72, origin: "Client's wine card, 21 December 2026" },
+
   { name: 'boards', src: 'textures/door-boards.png', widths: [238], quality: 70, origin: "The client's own doors, November 2026" },
 
   /* the dining room behind the doors, on the first and the last screen */
@@ -50,6 +54,7 @@ export const RECIPES = [
   photo('armchair', [0.45, 0.6]),
   photo('glass-roof', [0.5, 0.4]),
   photo('sofa', [0.4, 0.55]),
+  { ...photo('lounge'), widths: [480, 800], crop: [0.45, 0.02, 0.36, 0.72] },   // the fire and the chairs around it, for the questions
   { name: 'wallpaper', src: 'textures/wallpaper-tile.png', widths: [760], quality: 48, origin: "The wallpaper on the client's own wall, made to repeat, November 2026" },
 
   object('frame', [420, 840]),

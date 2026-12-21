@@ -421,5 +421,28 @@
   "width": 1200,
   "height": 1600,
   "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JYgCw7BjSEVrbIHjo8cKgAP6d0ahKknP/m8R43Cms/Refca0/0EYtEI/Qz0EsL3gFXY1YJ4PmcOjF0syMqRys7dDwuXIjNuHGT1YeGSGymebKSj5MQjsAAAA="
+ },
+ "lounge": {
+  "widths": [
+   480,
+   800
+  ],
+  "width": 800,
+  "height": 1067,
+  "blur": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoQABUAPu1iqU2ppaQiMAgBMB2JaACdMoADTqJIyyd01N/hcLAA/cCFW2f6oE2Uc+MemKJP01ovOqZfQ55fOVDo3nyJeR7eNDqi2xl5/VOehj/Vz/Na6MK5NqJ4wlV6HVKcm3ccbVNIpYlKXRloc3+pwAA="
+ },
+ "wine-roses-left": {
+  "widths": [
+   492
+  ],
+  "width": 492,
+  "height": 1291
+ },
+ "wine-roses-right": {
+  "widths": [
+   561
+  ],
+  "width": 561,
+  "height": 1289
  }
 }

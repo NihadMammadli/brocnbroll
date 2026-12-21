@@ -142,8 +142,8 @@ export function Motion() {
       const io = new IntersectionObserver(([e]) => (seen = e.isIntersecting));
       io.observe(house);
       /* the wallpaper is the heaviest picture: it loads a screen before it is needed */
-      const near = new IntersectionObserver(([e]) => e.isIntersecting && ((house.dataset.near = ''), near.disconnect()), { rootMargin: '100% 0px' });
-      near.observe(house);
+      const near = new IntersectionObserver((seen) => seen.forEach((e) => e.isIntersecting && (((e.target as HTMLElement).dataset.near = ''), near.unobserve(e.target))), { rootMargin: '100% 0px' });
+      [house, ...$$('[data-write]')].forEach((el) => near.observe(el));
       offs.push(() => near.disconnect());
       const swing = () => {
         if (!seen) return;
@@ -234,9 +234,18 @@ export function Motion() {
         .fromTo('[data-close-words]', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 1);
     }
 
+    /* an answer that opens moves everything under it */
+    const asked = $('[data-faq]');
+    if (asked) {
+      let wait = 0;
+      const moved = () => (window.clearTimeout(wait), (wait = window.setTimeout(() => ScrollTrigger.refresh(), 350)));
+      asked.addEventListener('toggle', moved, true);
+      offs.push(() => (window.clearTimeout(wait), asked.removeEventListener('toggle', moved, true)));
+    }
+
     /* ------------------------------------- headings swing in like a sign */
     document.fonts.ready.then(() => {
-      $$('.burgers .display, .classics .display, .visit .display, .barcard .display').forEach((el) => {
+      $$('.burgers .display, .classics .display, .visit .display, .barcard .display, .wine .display, .faq .display, .write .display').forEach((el) => {
         const split = SplitText.create(el, { type: 'lines' });
         gsap.from(split.lines, { rotate: -5, yPercent: 50, autoAlpha: 0, transformOrigin: '0% 0%', duration: 0.7, ease: 'back.out(1.3)', stagger: 0.07, scrollTrigger: { trigger: el, start: 'top 84%', once: true } });
       });

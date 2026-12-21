@@ -1,15 +1,16 @@
-# Broc'n Broll on the shared Hetzner server, beside Damla Group.
+# Broc'n Broll on its Hetzner server (168.119.154.50, ARM), beside other websites.
 #
-# Traefik (run by Dokploy) already owns ports 80/443 and issues Let's Encrypt
-# certificates, so this publishes no ports: it joins Traefik's network and
-# describes its routes in labels. Lives at /opt/brocnbroll on the server; CI only
-# ever replaces /opt/brocnbroll/site.
+# The server's Traefik (server/docker-compose.yml) owns ports 80/443 and gets the
+# certificates, so this publishes no ports: it joins Traefik's network and describes
+# its routes in labels. Lives at /opt/brocnbroll on the server; CI only ever replaces
+# /opt/brocnbroll/site. After a change here or in nginx.conf:
 #
-#   cd /opt/brocnbroll && docker compose up -d
+#   scp deploy/docker-compose.yml deploy/nginx.conf root@168.119.154.50:/opt/brocnbroll/
+#   ssh root@168.119.154.50 'cd /opt/brocnbroll && docker compose up -d --force-recreate'
 
 services:
   web:
-    image: nginx:1.27-alpine
+    image: nginx:1.30-alpine
     container_name: brocnbroll-web
     restart: unless-stopped
     volumes:
@@ -28,7 +29,7 @@ services:
       - traefik.http.routers.brocnbroll.tls.certresolver=letsencrypt
       - traefik.http.routers.brocnbroll.service=brocnbroll
 
-      # http → https (middleware defined by Dokploy)
+      # http → https (server/dynamic/shared.yml)
       - traefik.http.routers.brocnbroll-http.rule=Host(`brocnbroll.be`)
       - traefik.http.routers.brocnbroll-http.entrypoints=web
       - traefik.http.routers.brocnbroll-http.middlewares=redirect-to-https@file
