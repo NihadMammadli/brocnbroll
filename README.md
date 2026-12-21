@@ -1,8 +1,8 @@
 # Broc'n Broll
 
 The website of Broc'n Broll, a Belgian restaurant and vintage bar at
-Blauwmoezelstraat 7, Antwerp. Dutch, English, French and Spanish. It will replace the Webflow site
-at https://brocnbroll.be/.
+Blauwmoezelstraat 7, Antwerp. Dutch, English, French and Spanish.
+Live at https://brocnbroll.be/ since 21 December 2026, in place of the old Webflow site.
 
 Next.js (App Router) + TypeScript, exported as plain files. GSAP for motion. No CMS and no backend: the client edits an Excel workbook.
 
@@ -112,8 +112,8 @@ straight into the workbook.
 
 ## Going live
 
-The site runs on its own Hetzner server, 168.119.154.50 (ARM). **The domain still points
-at the old site, on Webflow**, until the client says so.
+The site runs on its own Hetzner server, 168.119.154.50 (ARM), and **`brocnbroll.be` points
+there since 21 December 2026**.
 
 | What happens | How |
 |---|---|
@@ -122,23 +122,18 @@ at the old site, on Webflow**, until the client says so.
 | Go back a version | Open an older run of Deploy on GitHub and press "Re-run all jobs" |
 | Check a pull request | `ci.yml` does the same without publishing |
 | Change the container or nginx | By hand, see the top of `deploy/docker-compose.yml` |
-| See it before the domain moves | `curl -k --resolve brocnbroll.be:443:168.119.154.50 https://brocnbroll.be/` |
 
 The bare domain is the main address and `www` redirects to it, as today.
 
-### The day the domain moves
+### The domain
 
-At behostings.net, change two records and nothing else. `MX`, `mail` and the `TXT`
-record belong to the e-mail.
+The DNS is at behostings.net: `brocnbroll.be` and `www` are both A records to
+`168.119.154.50`. The certificate came by itself and renews by itself. `MX` and `TXT` belong
+to the e-mail (the `MX` names `mail.brocnbroll.be`, which does not exist, so no address at
+`@brocnbroll.be` can receive anything today).
 
-| Name | Now | Becomes |
-|---|---|---|
-| `brocnbroll.be` | A `198.202.211.1` | A `168.119.154.50` |
-| `www.brocnbroll.be` | CNAME `cdn.webflow.com` | A `168.119.154.50` |
-
-The server notices within two minutes and gets the certificate by itself. Browsers that
-know the old site insist on one, so check `https://brocnbroll.be` straight away.
-Keep the Webflow site for a week.
+To go back to the old site: A `198.202.211.1` for the bare domain, CNAME `cdn.webflow.com`
+for `www`. Keep the Webflow site until at least 28 December 2026.
 
 ### Another website on the same server
 
@@ -158,7 +153,7 @@ Updating Traefik: change its version, copy `deploy/server/` to `/opt/proxy/` and
 
 - [ ] **Google Ads.** The old site loads Tag Manager `GTM-TRF7K83T` and Ads tag
       `AW-18518499973`. This draft loads neither. If a campaign is running, add them
-      back behind a cookie consent before the switch, or it stops measuring.
+      back behind a cookie consent. Since the switch it measures nothing.
 - [ ] **Company name and VAT number** for the foot of the page (`footer.legal`, empty
       now, so the line does not show). A Belgian business must show them on its site.
 - [ ] **The contact form is not connected.** It checks what is typed, then says that nothing
@@ -167,8 +162,8 @@ Updating Traefik: change its version, copy `deploy/server/` to `/opt/proxy/` and
 - [ ] **A privacy note**, once the form works or the tags above come back.
 - [ ] Settle the content notes below, the opening hours first: Google reads them too.
 - [x] Server, deploy workflow, key (20 December 2026).
-- [ ] The domain, when the client says so (above).
-- [ ] On the day: send `https://brocnbroll.be/sitemap.xml` to Google Search Console.
+- [x] The domain (21 December 2026).
+- [ ] **Now:** send `https://brocnbroll.be/sitemap.xml` to Google Search Console.
 - [ ] Later, if wanted: RustFS or R2 for the pictures. The site can open without it.
 
 ### What search engines get
