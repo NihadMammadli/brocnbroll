@@ -59,8 +59,9 @@ familiar on purpose. Burgers have the house initials branded on the bun.
 
 ## Capabilities and Constraints
 
-**Four languages.** English at `/`, Dutch at `/nl-be/`, French at `/fr/`, Spanish at `/es/` (the last two since 17 December 2026). The first two addresses exist today
-and must keep working.
+**Four languages.** Dutch at `/`, the default since 21 December 2026, English at `/en/`,
+French at `/fr/`, Spanish at `/es/`. The old site had English at `/` and Dutch at
+`/nl-be`, which now leads to `/`.
 
 **Confirmed facts**
 

@@ -1,21 +1,25 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { Section } from '@/content';
+import type { Picture, Section } from '@/content';
 import { Art, CardFrame, Icon } from './Art';
 import { Photo } from './Photo';
 import { Prices } from './Prices';
+import { WineCard } from './WineCard';
 
 type Props = {
   sections: Section[];
+  /** what the bar shows: the wine card is one name there */
+  names: { id: string; name: string }[];
+  wine: { title: string; roses: (Picture | null)[]; glass: string; bottle: string };
   allergens: { no: string; name: string }[];
   text: { food: string; drinks: string; filter: string; help: string; clear: string; done: string; hidden: string; list: string; advice: string; label: string };
 };
 
-/** The whole menu: food on peach, drinks on the oxblood bar card, as they are printed. */
-export function MenuBoard({ sections, allergens, text }: Props) {
+/** The whole menu: food on peach, wine on its label, drinks on the oxblood bar card, as they are printed. */
+export function MenuBoard({ sections, names, wine, allergens, text }: Props) {
   const [off, setOff] = useState<string[]>([]);
-  const [here, setHere] = useState<string | undefined>(sections[0]?.id);
+  const [here, setHere] = useState<string | undefined>(names[0]?.id);
   const [open, setOpen] = useState(false);
   const filter = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLElement>(null);
@@ -78,7 +82,10 @@ export function MenuBoard({ sections, allergens, text }: Props) {
     };
   }, [open]);
 
-  const side = (name: 'food' | 'drinks') => sections.filter((s) => s.side === name);
+  const side = (name: Section['side']) => sections.filter((s) => s.side === name);
+  const wines = side('wine')
+    .map((s) => ({ ...s, dishes: s.dishes.filter((d) => !gone(d.allergens)) }))
+    .filter((s) => s.dishes.length);
   const course = (s: Section) => {
     const dishes = s.dishes.filter((d) => !gone(d.allergens));
     if (!dishes.length) return null;
@@ -111,7 +118,7 @@ export function MenuBoard({ sections, allergens, text }: Props) {
       <div className="filter__shade" data-open={open || undefined} aria-hidden />
       <div className="menubar">
         <nav ref={bar} aria-label={`${text.food} / ${text.drinks}`}>
-          {sections.map((s) => (
+          {names.map((s) => (
             <a key={s.id} href={`#${s.id}`} aria-current={here === s.id ? 'true' : undefined}>
               {s.name}
             </a>
@@ -152,6 +159,7 @@ export function MenuBoard({ sections, allergens, text }: Props) {
         </div>
       </div>
       <div className="food">{side('food').map(course)}</div>
+      {wines.length > 0 && <WineCard sections={wines} {...wine} />}
       <div className="drinks">
         <CardFrame />
         <div className="drinks__cols">{side('drinks').map(course)}</div>

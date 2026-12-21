@@ -4,7 +4,9 @@ import { inLang, LANGUAGES, parseAllergens, parsePrice, type Lang } from './regi
 import { media, mediaFilm } from '@/lib/paths';
 
 export type { Lang };
-export const LANGS = LANGUAGES.map((l) => l.code);
+/** What brocnbroll.be shows by itself. It comes first wherever the languages are listed. */
+export const DEFAULT = LANGUAGES.find((l) => l.root === '/')!.code;
+export const LANGS = [DEFAULT, ...LANGUAGES.map((l) => l.code).filter((l) => l !== DEFAULT)];
 export const language = (lang: Lang) => LANGUAGES.find((l) => l.code === lang)!;
 const per = (key: 'locale' | 'root') => Object.fromEntries(LANGUAGES.map((l) => [l.code, l[key]])) as Record<Lang, string>;
 /** What goes in lang="" and hreflang="", and where each language lives. */
@@ -51,13 +53,14 @@ export type Dish = {
   id: string;
   name: string;
   text: string;
-  prices: { size: string; amount: number; label: string }[];
+  /** of: a wine is sold by the glass and by the bottle */
+  prices: { size: string; amount: number; label: string; of?: 'glass' | 'bottle' }[];
   allergens: string[];
   picture: Picture | null;
   film?: string;
   home: string;
 };
-export type Section = { id: string; name: string; side: 'food' | 'drinks'; icon: string; note: string; dishes: Dish[] };
+export type Section = { id: string; name: string; side: 'food' | 'drinks' | 'wine'; icon: string; note: string; dishes: Dish[] };
 
 /** A field of a row in this language, or in English when that cell is empty. */
 const say = (row: object, field: string, lang: Lang) => {
@@ -70,11 +73,13 @@ const FILMS: Record<string, string> = { 'stew-pour': 'stew.mp4' };
 
 export function menu(lang: Lang): Section[] {
   const money = new Intl.NumberFormat(language(lang).money, { style: 'currency', currency: 'EUR' });
+  const t = words(lang);
+  const of = (size: string) => (size === 'glass' || size === 'bottle' ? { size: t(`wine.${size}`), of: size } : null);
   return site.sections
     .map((s) => ({
       id: slug(s.en),
       name: say(s, '', lang),
-      side: s.side as 'food' | 'drinks',
+      side: s.side as Section['side'],
       icon: s.icon,
       note: say(s, 'note', lang),
       dishes: site.menu
@@ -83,7 +88,7 @@ export function menu(lang: Lang): Section[] {
           id: slug(m.en),
           name: say(m, '', lang),
           text: say(m, 'text', lang),
-          prices: (parsePrice(m.price) ?? []).map((p: { size: string; amount: number }) => ({ ...p, label: money.format(p.amount) })),
+          prices: (parsePrice(m.price) ?? []).map((p: { size: string; amount: number }) => ({ ...p, ...of(p.size), label: money.format(p.amount) }) as Dish['prices'][number]),
           allergens: parseAllergens(m.allergens),
           /* "Ardennes" alone says nothing to a search for pictures */
           picture: m.picture ? picture(m.picture, s.en === 'Burgers' ? `${say(m, '', lang)}, ${say(s, '', lang)}` : say(m, '', lang)) : null,
@@ -93,6 +98,24 @@ export function menu(lang: Lang): Section[] {
     }))
     .filter((s) => s.dishes.length);
 }
+
+/** The names in the bar of the menu page and on the drinks card: the wine card is one of them. */
+export type Name = Pick<Section, 'id' | 'name' | 'icon' | 'side'>;
+export function labels(lang: Lang): Name[] {
+  const all = menu(lang);
+  const wine: Name = { id: 'wine', name: words(lang)('wine.name'), icon: 'wine', side: 'wine' };
+  const first = all.findIndex((s) => s.side === 'wine');
+  return all.flatMap((s, i): Name[] => (s.side !== 'wine' ? [{ id: s.id, name: s.name, icon: s.icon, side: s.side }] : i === first ? [wine] : []));
+}
+
+/** The lowest price of a glass and of a bottle of wine. */
+export function winePrices(lang: Lang) {
+  const all = menu(lang).filter((s) => s.side === 'wine').flatMap((s) => s.dishes.flatMap((d) => d.prices));
+  const low = (of: 'glass' | 'bottle') => all.filter((p) => p.of === of).sort((a, b) => a.amount - b.amount)[0]?.label ?? '';
+  return { glass: low('glass'), bottle: low('bottle') };
+}
+
+export const faq = (lang: Lang) => site.faq.map((f) => ({ question: say(f, '', lang), answer: say(f, 'text', lang) }));
 
 export const allergens = (lang: Lang) => site.allergens.map((a) => ({ no: a.no, name: say(a, '', lang) }));
 export const hours = site.hours;
@@ -111,6 +134,7 @@ export function contact(lang: Lang) {
   return {
     phone: t('contact.phone'),
     tel: `tel:${t('contact.phone').replace(/\s/g, '')}`,
+    whatsapp: { number: t('contact.whatsapp'), tel: `tel:${t('contact.whatsapp').replace(/\s/g, '')}`, url: `https://wa.me/${t('contact.whatsapp').replace(/\D/g, '')}` },
     email: t('contact.email'),
     book: t('contact.bookingUrl'),
     maps: t('address.mapsUrl'),

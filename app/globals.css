@@ -334,6 +334,91 @@ main:focus, [tabindex='-1']:focus { outline: none; }
 .map { grid-column: 1 / -1; display: grid; place-items: center; align-content: center; gap: 12px; min-height: 320px; margin-top: clamp(50px, 7vw, 90px); padding: 24px; text-align: center; background: var(--blush); overflow: hidden; }
 .map iframe { width: calc(100% + 48px); height: 460px; border: 0; margin: -24px; }
 
+/* -------------------------------------------------------------- wine card */
+/* the label of their printed card among its roses; the ground is the colour between them */
+.wine { --ground: var(--peach); position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; padding: clamp(56px, 6vw, 92px) 12px; background: #46141a; color: var(--ink); }
+.wine__roses { position: absolute; z-index: -1; top: 50%; left: 0; translate: 0 -50%; width: auto; height: max(100%, 860px); max-width: none; background: none !important; }
+.wine__roses--r { left: auto; right: 0; }
+.wine__roses--under { display: none; }
+.label { position: relative; width: 100%; max-width: 470px; text-align: center; }
+.label__shape { position: absolute; inset: 0; display: flex; flex-direction: column; filter: drop-shadow(0 22px 26px rgb(0 0 0 / 0.45)); }
+.label__cap { flex: none; width: 100%; }
+.label__cap--b { transform: scaleY(-1); }
+.label__side { position: relative; flex: 1; margin-block: -1px; background: var(--ground); }
+.label__side::before { content: ''; position: absolute; inset: 0 3.36%; border: solid currentColor; border-width: 0 1.5px; }
+.label__in { position: relative; display: grid; justify-items: center; padding: 10.5% 12% 9.5%; }
+/* the arch is not wide: the handwriting has a line of its own, as printed */
+.wine .display { font-size: clamp(2rem, 1.5rem + 2vw, 2.6rem); line-height: 1; }
+.wine .display em { display: block; font-size: 1.62em; line-height: 0.98; padding: 0; }
+.wine--short { scroll-margin-top: calc(var(--lintel) + 10px); }
+.wine--short ul { margin-top: 26px; font: 400 1.35rem/1.55 var(--deco); }
+.wine--short .label__in > p { margin: 12px 0 24px; text-wrap: balance; }
+.course.wine--card { scroll-margin-top: calc(var(--lintel) + 70px); }
+.wine--card .label { max-width: 860px; }
+.wine--card .display { font-size: clamp(2rem, 0.6rem + 5.6vw, 4.4rem); }
+.wine__mark { width: 38px; height: auto; margin-top: 26px; }
+.wine--card .wine__mark { width: clamp(38px, 7.5vw, 64px); margin-top: clamp(34px, 11vw, 124px); }
+.wines { width: 100%; text-align: left; scroll-margin-top: calc(var(--lintel) + 90px); }
+.wines__star { width: 100%; height: 16px; margin-block: 30px 18px; background: linear-gradient(currentColor, currentColor) 0 50% / calc(50% - 18px) 1px no-repeat, linear-gradient(currentColor, currentColor) 100% 50% / calc(50% - 18px) 1px no-repeat; }
+.wines header, .wines li { display: grid; grid-template-columns: minmax(0, 1fr) 5.6em 6.4em; align-items: end; }
+.wines h3 { font: 400 clamp(1.6rem, 1.3rem + 0.9vw, 2.1rem) / 1.1 var(--deco); text-transform: uppercase; }
+.wines__icon { justify-self: end; margin-right: 1.5em; }
+.wines__icon svg { height: 36px; width: auto; }
+.wines ul { margin-top: 10px; }
+.wines li { padding-block: 5px; }
+.wines h4 { display: flex; align-items: last baseline; gap: 10px; font: 400 1.0625rem/1.45 var(--type); }
+.wines h4::after { content: ''; flex: 1; min-width: 14px; border-bottom: 1.5px dashed rgb(67 22 25 / 0.4); }
+.wines small { font-size: 0.86em; white-space: nowrap; }
+.wines__price { justify-self: end; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wines__what { position: absolute; clip-path: inset(50%); }
+
+/* ------------------------------------------------------------- questions */
+.faq { --ground: var(--rose); display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: 34px clamp(34px, 6vw, 100px); padding: clamp(88px, 10vw, 140px) max(var(--gutter), (100% - 1280px) / 2); background: var(--rose); color: var(--ink); }
+.faq__side { position: sticky; top: calc(var(--lintel) + 48px); align-self: start; }
+.faq__frame { width: min(88%, 45svh, 350px); margin: 84px auto 0; }
+.faq__list { align-self: start; padding: 10px clamp(20px, 3.2vw, 46px); border-radius: 26px; background: var(--peach); box-shadow: 0 2px 6px rgb(67 22 25 / 0.16), 0 34px 56px -26px rgb(67 22 25 / 0.6); }
+.faq details { border-bottom: 1px solid rgb(67 22 25 / 0.26); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 76px; padding-block: 16px; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:focus-visible { outline-color: var(--ink); border-radius: 12px; }
+.faq h3 { font: 400 clamp(1.32rem, 1.15rem + 0.6vw, 1.6rem) / 1.22 var(--deco); letter-spacing: 0.01em; text-wrap: balance; }
+.faq__mark { flex: none; display: grid; place-items: center; width: 54px; height: 42px; border-radius: 50%; border: 1.5px solid var(--oxblood); color: var(--oxblood); transition: background-color 0.25s, color 0.25s; }
+.faq__mark .icon { width: 20px; height: 20px; transition: rotate 0.35s var(--ease); }
+.faq summary:hover .faq__mark, .faq [open] .faq__mark { background: var(--oxblood); color: var(--peach); }
+.faq [open] .faq__mark .icon { rotate: 180deg; }
+.faq details > p { max-width: 64ch; padding: 0 clamp(0px, 5vw, 72px) 26px 0; }
+/* where the browser can, an answer unrolls; elsewhere it is simply there */
+.motion .faq details { interpolate-size: allow-keywords; }
+.motion .faq details::details-content { block-size: 0; opacity: 0; overflow: clip; transition: block-size 0.35s var(--ease), opacity 0.25s ease, content-visibility 0.35s allow-discrete; }
+.motion .faq details[open]::details-content { block-size: auto; opacity: 1; }
+.faq__more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 22px 18px; font-weight: 700; }
+.nowrap { white-space: nowrap; }
+
+/* ---------------------------------------------------------- contact form */
+.write { --ground: var(--oxblood); position: relative; padding: clamp(56px, 8vw, 124px) clamp(12px, 5vw, 76px); background: var(--oxblood-deep) var(--paper) 50% 0 / auto 900px; color: var(--peach); }
+.motion .write:not([data-near]) { background-image: none; }
+.write::before { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(42 9 11 / 0.55), rgb(42 9 11 / 0.2) 30% 70%, rgb(42 9 11 / 0.75)); }
+.write__card { position: relative; scroll-margin-top: calc(var(--lintel) + 24px); display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: 34px clamp(34px, 5vw, 80px); max-width: 1240px; margin-inline: auto; padding: clamp(64px, 7vw, 108px) clamp(28px, 7vw, 108px); background: var(--oxblood); box-shadow: 0 30px 54px -18px rgb(0 0 0 / 0.8); }
+.write__card .cardframe { --c: clamp(84px, 9vw, 130px); }
+.write__side { position: relative; display: grid; gap: 20px; align-content: start; }
+.write__ways a { display: block; width: fit-content; padding-block: 4px; overflow-wrap: anywhere; }
+.form { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 22px; }
+.field { display: grid; gap: 7px; align-content: start; }
+.field--subject, .field--message, .form__end { grid-column: 1 / -1; }
+.field span { font: 400 1.2rem/1.15 var(--deco); letter-spacing: 0.02em; }
+.field small { font: 400 0.88rem/1 var(--type); letter-spacing: 0; }
+.field :is(input, textarea) { width: 100%; min-height: 56px; padding: 0.8em 1em; border: 1.5px solid rgb(254 236 220 / 0.6); border-radius: 14px; background: rgb(254 236 220 / 0.08); color: var(--peach); font: 400 1.0625rem/1.5 var(--type); caret-color: var(--amber); transition: border-color 0.2s, background-color 0.2s; }
+.field textarea { display: block; min-height: 150px; resize: vertical; }
+.field :is(input, textarea):hover { border-color: var(--peach); }
+.field :is(input, textarea):focus { outline: 3px solid var(--amber); outline-offset: 2px; border-color: var(--peach); background: rgb(254 236 220 / 0.13); }
+.field :is(input, textarea):user-invalid { border-color: var(--rose); }
+.field input:autofill { -webkit-text-fill-color: var(--peach); box-shadow: inset 0 0 0 99px #5a2122; }
+.form__end { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
+.form__end > [role='status'] { flex: 1 1 280px; font-size: 1rem; line-height: 1.5; }
+.form__end [role='status']:focus { outline: none; }
+.form__end [role='status'] p + p { display: flex; flex-wrap: wrap; gap: 2px 24px; margin-top: 6px; font-weight: 700; }
+.form__end [role='status'] a { padding-block: 4px; }
+
 /* ------------------------------------------------------------- doors close */
 .close { position: relative; height: var(--tall); min-height: 560px; overflow: hidden; background: var(--oxblood-deep); }
 .close__room img, .close__dusk { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -438,9 +523,15 @@ main:focus, [tabindex='-1']:focus { outline: none; }
   .lintel { grid-template-columns: auto 1fr; }
   .lintel__more { display: block; }
 }
+@media (max-width: 1000px) {
+  .wine--card .wine__roses { top: 0; translate: none; height: 900px; }
+  .wine--card .wine__roses--under { display: block; top: auto; bottom: 0; rotate: 180deg; }
+}
 @media (max-width: 900px) {
   .barcard__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .classics__head, .burgers__foot, .visit, .buns { grid-template-columns: minmax(0, 1fr); }
+  .classics__head, .burgers__foot, .visit, .buns, .faq, .write__card { grid-template-columns: minmax(0, 1fr); }
+  .faq__side { position: static; }
+  .faq__frame { display: none; }
   .slides__names { display: none; }
   .buns .slides__nav { grid-column: 1; }
   .clock { max-width: 330px; }
@@ -482,6 +573,22 @@ main:focus, [tabindex='-1']:focus { outline: none; }
   .barcard__oval { font-size: 1.15rem; height: 60px; }
   .barcard__list svg { height: 76px; }
   .foot__word { margin-right: 100%; }
+  .faq { padding-inline: 12px; }
+  .faq__side { padding-inline: calc(var(--gutter) - 12px); }
+  .faq summary { gap: 14px; min-height: 68px; padding-block: 14px; }
+  .faq__mark { width: 46px; height: 36px; }
+  .form { grid-template-columns: minmax(0, 1fr); }
+  /* a wine on its own line, and under it what a glass and a bottle cost, in words */
+  .wine__roses { height: max(100%, 640px); }
+  .wine--card .label__in { padding-inline: 10%; }
+  .wines header { display: block; }
+  .wines__icon { display: none; }
+  .wines li { display: flex; flex-wrap: wrap; gap: 0 14px; padding-block: 7px; }
+  .wines__price { font-size: 0.95rem; }
+  .wines h4 { flex: 1 0 100%; }
+  .wines h4::after { display: none; }
+  .wines__price:empty { display: none; }
+  .wines__what { position: static; clip-path: none; font-weight: 400; }
   .close .leaf__roses { height: calc(var(--short) * 0.68); top: calc(var(--short) * -0.09); }
   .close .leaf--r .leaf__roses { top: calc(var(--short) * -0.17); }
   .close__words { place-content: start center; padding-top: calc(var(--short) * 0.6); gap: 14px; }

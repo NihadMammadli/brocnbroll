@@ -1,4 +1,4 @@
-import { allergens, menu, picture, words, type Lang } from '@/content';
+import { allergens, labels, menu, picture, words, type Lang } from '@/content';
 import { MenuBoard } from './MenuBoard';
 import { Photo } from './Photo';
 import { Rich } from './Rich';
@@ -16,6 +16,8 @@ export function MenuPage({ lang }: { lang: Lang }) {
       </header>
       <MenuBoard
         sections={menu(lang)}
+        names={labels(lang)}
+        wine={{ title: t('wine.title'), roses: [picture('wine-roses-left'), picture('wine-roses-right')], glass: t('wine.glass'), bottle: t('wine.bottle') }}
         allergens={allergens(lang)}
         text={{
           food: t('menu.food'),

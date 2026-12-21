@@ -1,7 +1,7 @@
 # Broc'n Broll
 
 The website of Broc'n Broll, a Belgian restaurant and vintage bar at
-Blauwmoezelstraat 7, Antwerp. English, Dutch, French and Spanish. It will replace the Webflow site
+Blauwmoezelstraat 7, Antwerp. Dutch, English, French and Spanish. It will replace the Webflow site
 at https://brocnbroll.be/.
 
 Next.js (App Router) + TypeScript, exported as plain files. GSAP for motion. No CMS and no backend: the client edits an Excel workbook.
@@ -22,10 +22,11 @@ npm run preview    # publishes to GitHub Pages from the gh-pages branch
 
 | Address | Page |
 |---|---|
-| `/` · `/nl-be/` · `/fr/` · `/es/` | Home: the doors, the house, burgers, favourite dishes and mussels, the bar, visit |
-| `/menu/` · `/nl-be/menu/` · `/fr/menu/` · `/es/menu/` | The whole menu with prices, and a filter that hides allergens |
+| `/` · `/en/` · `/fr/` · `/es/` | Home: the doors, the house, burgers, favourite dishes and mussels, the bar, the wine card in short, visit, questions, contact form |
+| `/menu/` · `/en/menu/` · `/fr/menu/` · `/es/menu/` | The whole menu with prices, the wine card, and a filter that hides allergens |
 
-`/` and `/nl-be/` exist on the old site, so links and search results keep working.
+**Dutch is the language of `/`** (since 21 December 2026). The old site had English there and
+Dutch at `/nl-be`, which now leads to `/`.
 
 The languages are one list, `LANGUAGES` in `content/registry.mjs`. The workbook, the
 checks, the language switch, the sitemap and the links between languages all read it.
@@ -38,9 +39,11 @@ npm run content:export                                       # → media/client/
 npm run content:update -- ~/Downloads/brocnbroll-content.xlsx   # ← when it comes back
 ```
 
-Every word lives in `content/site.json`, in both languages. Nobody edits that by
-hand: the workbook has a tab for texts (English and Dutch side by side), opening
-hours, menu sections, the menu, allergens, and the photographs in the gold frames.
+Every word lives in `content/site.json`, in four languages. Nobody edits that by
+hand: the workbook has a tab for texts (the languages side by side), opening hours,
+menu sections, the menu, allergens, the photographs in the gold frames, and the
+questions and answers. A workbook from before 21 December 2026 still comes back safely:
+the questions, the form and the wine card stay as they are on the site.
 
 `content:update` writes nothing until the workbook passes `content:check`, so a
 mistake leaves the site as it was and is explained in plain language:
@@ -54,6 +57,8 @@ mistake leaves the site as it was and is explained in plain language:
 | `Our *menu*` | Sets the words between stars in the handwriting of the logo |
 | An empty cell | Leaves that part out. An empty Dutch name falls back to English |
 | `25cl 3.50 / 33cl 4.50` | Shows a price per size |
+| `glass 5.00 / bottle 25.00` | A wine by the glass and by the bottle. A section marked `wine` is on the wine card |
+| `{book}`, `{phone}`, `{whatsapp}` in an answer | Become links |
 | `mussels` or `classic` under "Home page" | Puts the dish on the home page |
 | A picture name, or an `https://` link | Shows that picture |
 
@@ -156,7 +161,10 @@ Updating Traefik: change its version, copy `deploy/server/` to `/opt/proxy/` and
       back behind a cookie consent before the switch, or it stops measuring.
 - [ ] **Company name and VAT number** for the foot of the page (`footer.legal`, empty
       now, so the line does not show). A Belgian business must show them on its site.
-- [ ] **A privacy note**, if the tags above come back.
+- [ ] **The contact form is not connected.** It checks what is typed, then says that nothing
+      was sent and offers the message as an email. Decide who receives the messages, connect
+      it in `components/ContactForm.tsx`, and change the text `form.off`.
+- [ ] **A privacy note**, once the form works or the tags above come back.
 - [ ] Settle the content notes below, the opening hours first: Google reads them too.
 - [x] Server, deploy workflow, key (20 December 2026).
 - [ ] The domain, when the client says so (above).
@@ -167,9 +175,9 @@ Updating Traefik: change its version, copy `deploy/server/` to `/opt/proxy/` and
 
 `lib/seo.ts` writes it all from the content: title, description, canonical, the other
 languages (`hreflang`) and a share card per page, plus structured data (restaurant,
-hours, place, booking, and every dish with its price). `app/sitemap.ts` lists the pages
+hours, place, booking, the questions and answers, and every dish and wine with its price). `app/sitemap.ts` lists the pages
 with their pictures. The old site had only `/` and `/nl-be`, and `deploy/nginx.conf`
-sends `/nl-be`, `/nl` and `/en` to the right place. Titles and descriptions are in the
+sends `/nl-be` and `/nl` to `/`. Titles and descriptions are in the
 workbook. Never add review scores from Google or Booking.com to the structured data.
 
 ## Content notes: to confirm with the client
@@ -194,6 +202,15 @@ workbook. Never add review scores from Google or Booking.com to the structured d
 - **The clock's weight** was cut off in the photograph. `scripts/masters/weight.mjs`
   completes it by mirroring its own upper half.
 - **Phone.** The French and the Spanish pages show the English number. Who answers those?
+  The questions show +32 470 68 88 41 in every language, as the client wrote it, while the
+  English page shows +32 470 94 46 67 elsewhere. Is that right?
+- **Questions** (21 December) are the client's own text, translated by us. Two of them do
+  not quite agree: the entrance is shared with Hotel Mezonvin, and the hotel plaque at the
+  door belongs to the building next door. The note about groups now says 12 or more
+  everywhere, as in the answers (it was "more than 12").
+- **Wine card** (21 December) replaces the ten wines of the bar card. The sparkling
+  Chardonnay 0.0% went from €5 to €6. The card names no allergens. Wine nearly always
+  contains sulphites (12), so the filter does not hide it: ask the client.
 - **Mussel photographs** (17 December) are matched by what is on the table: lemon and
   celery = natural, wine glass = wine, cream and garlic = garlic cream, curry = Tom Kha.
   None shows beer, so the Antwerp mussels have a close-up of the pot. Right?

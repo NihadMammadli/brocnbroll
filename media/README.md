@@ -22,7 +22,7 @@ them. They need a backup of their own.
 | `photos/food` | Burgers, stew, ribs, fries, buns, salad, ice cream |
 | `photos/people` | Staff and guests one can recognise. **Not for the site until they agree** |
 | `videos` | Five finished films, by date. People are recognisable in them too |
-| `menus` | The food menu and the bar card, as the printer got them |
+| `menus` | The food menu, the bar card and the wine card, as the printer got them |
 | `logo` | Three versions of the logo, as JPG on white |
 
 A few rooms and terrace pictures also show faces. Their names say so: `-with-waiter`,

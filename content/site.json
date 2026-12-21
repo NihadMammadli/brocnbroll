@@ -16,6 +16,9 @@
    "fr": "+32 470 94 46 67",
    "es": "+32 470 94 46 67"
   },
+  "contact.whatsapp": {
+   "all": "+32 470 68 88 41"
+  },
   "contact.email": {
    "all": "brocnbrollbe@gmail.com"
   },
@@ -82,6 +85,18 @@
    "fr": "Réserver une table",
    "es": "Reservar mesa"
   },
+  "nav.faq": {
+   "en": "Questions",
+   "nl": "Veelgestelde vragen",
+   "fr": "Questions fréquentes",
+   "es": "Preguntas frecuentes"
+  },
+  "nav.contact": {
+   "en": "Contact form",
+   "nl": "Contactformulier",
+   "fr": "Formulaire de contact",
+   "es": "Formulario de contacto"
+  },
   "hero.title": {
    "en": "Belgian comfort food, ice-cold drinks & *good vibes* in the heart of Antwerp.",
    "nl": "Belgische comfortfood, ijskoude drankjes & *goede vibes* in het hart van Antwerpen.",
@@ -113,8 +128,8 @@
    "es": "Tanto si vienes a comer algo sin prisas, a cenar tranquilamente o a tomar algo con amigos, nuestra casa está hecha para los buenos momentos y la buena compañía."
   },
   "burgers.title": {
-   "en": "Burgers with our *name on them*",
-   "nl": "Burgers met onze *naam erop*",
+   "en": "Burgers with *our name on them*",
+   "nl": "Burgers met *onze naam erop*",
    "fr": "Des burgers qui portent *notre nom*",
    "es": "Hamburguesas con *nuestro nombre*"
   },
@@ -178,6 +193,42 @@
    "fr": "Voir toutes les boissons",
    "es": "Ver todas las bebidas"
   },
+  "wine.title": {
+   "en": "*Wine* card",
+   "nl": "*Wijn*kaart",
+   "fr": "Carte *des vins*",
+   "es": "Carta *de vinos*"
+  },
+  "wine.name": {
+   "en": "Wine",
+   "nl": "Wijn",
+   "fr": "Vins",
+   "es": "Vinos"
+  },
+  "wine.text": {
+   "en": "From {glass} a glass and {bottle} a bottle.",
+   "nl": "Vanaf {glass} per glas en {bottle} per fles.",
+   "fr": "À partir de {glass} le verre et de {bottle} la bouteille.",
+   "es": "Desde {glass} la copa y {bottle} la botella."
+  },
+  "wine.button": {
+   "en": "See the wine card",
+   "nl": "Bekijk de wijnkaart",
+   "fr": "Voir la carte des vins",
+   "es": "Ver la carta de vinos"
+  },
+  "wine.glass": {
+   "en": "Glass",
+   "nl": "Glas",
+   "fr": "Verre",
+   "es": "Copa"
+  },
+  "wine.bottle": {
+   "en": "Bottle",
+   "nl": "Fles",
+   "fr": "Bouteille",
+   "es": "Botella"
+  },
   "visit.title": {
    "en": "Look for *the roses*",
    "nl": "Zoek *de rozen*",
@@ -215,10 +266,10 @@
    "es": "Síguenos"
   },
   "visit.booking": {
-   "en": "We hold your table for 15 minutes. Coming with more than 12 people? Give us a call.",
-   "nl": "We houden je tafel 15 minuten vrij. Kom je met meer dan 12 personen? Bel ons even.",
-   "fr": "Nous gardons votre table pendant 15 minutes. Vous êtes plus de 12 ? Appelez-nous.",
-   "es": "Guardamos tu mesa durante 15 minutos. ¿Sois más de 12? Llámanos."
+   "en": "We hold your table for 15 minutes. Coming with 12 people or more? Give us a call.",
+   "nl": "We houden je tafel 15 minuten vrij. Kom je met 12 personen of meer? Bel ons even.",
+   "fr": "Nous gardons votre table pendant 15 minutes. Vous êtes 12 ou plus ? Appelez-nous.",
+   "es": "Guardamos tu mesa durante 15 minutos. ¿Sois 12 o más? Llámanos."
   },
   "visit.openNow": {
    "en": "Open now, until {time}",
@@ -267,6 +318,102 @@
    "nl": "Open in Google Maps",
    "fr": "Ouvrir dans Google Maps",
    "es": "Abrir en Google Maps"
+  },
+  "faq.title": {
+   "en": "Frequently asked *questions*",
+   "nl": "Veelgestelde *vragen*",
+   "fr": "Questions *fréquentes*",
+   "es": "Preguntas *frecuentes*"
+  },
+  "faq.book": {
+   "en": "our booking page",
+   "nl": "onze reservatiepagina",
+   "fr": "notre page de réservation",
+   "es": "nuestra página de reservas"
+  },
+  "faq.more": {
+   "en": "Is your question not here?",
+   "nl": "Staat je vraag er niet bij?",
+   "fr": "Votre question n'est pas là ?",
+   "es": "¿No está tu pregunta?"
+  },
+  "faq.button": {
+   "en": "Write to us",
+   "nl": "Schrijf ons",
+   "fr": "Écrivez-nous",
+   "es": "Escríbenos"
+  },
+  "form.title": {
+   "en": "Write *to us*",
+   "nl": "Schrijf *ons*",
+   "fr": "Écrivez-*nous*",
+   "es": "*Escríbenos*"
+  },
+  "form.text": {
+   "en": "A question, a birthday or a dinner with the whole team? Tell us about it.",
+   "nl": "Een vraag, een verjaardag of een etentje met het hele team? Vertel het ons.",
+   "fr": "Une question, un anniversaire ou un dîner avec toute l'équipe ? Racontez-nous.",
+   "es": "¿Una pregunta, un cumpleaños o una cena con todo el equipo? Cuéntanoslo."
+  },
+  "form.first": {
+   "en": "Name",
+   "nl": "Voornaam",
+   "fr": "Prénom",
+   "es": "Nombre"
+  },
+  "form.last": {
+   "en": "Surname",
+   "nl": "Achternaam",
+   "fr": "Nom",
+   "es": "Apellidos"
+  },
+  "form.phone": {
+   "en": "Phone number",
+   "nl": "Telefoonnummer",
+   "fr": "Numéro de téléphone",
+   "es": "Número de teléfono"
+  },
+  "form.email": {
+   "en": "Email",
+   "nl": "E-mail",
+   "fr": "E-mail",
+   "es": "Correo electrónico"
+  },
+  "form.subject": {
+   "en": "Title",
+   "nl": "Titel",
+   "fr": "Titre",
+   "es": "Título"
+  },
+  "form.message": {
+   "en": "Description",
+   "nl": "Omschrijving",
+   "fr": "Description",
+   "es": "Descripción"
+  },
+  "form.optional": {
+   "en": "optional",
+   "nl": "optioneel",
+   "fr": "facultatif",
+   "es": "opcional"
+  },
+  "form.send": {
+   "en": "Send",
+   "nl": "Versturen",
+   "fr": "Envoyer",
+   "es": "Enviar"
+  },
+  "form.off": {
+   "en": "This form is not connected yet, so your message has not been sent. Please email or call us.",
+   "nl": "Dit formulier is nog niet aangesloten, dus je bericht is niet verstuurd. Mail of bel ons.",
+   "fr": "Ce formulaire n'est pas encore actif : votre message n'a pas été envoyé. Écrivez-nous par e-mail ou appelez-nous.",
+   "es": "Este formulario aún no está activo, así que tu mensaje no se ha enviado. Escríbenos por correo o llámanos."
+  },
+  "form.mail": {
+   "en": "Open my message as an email",
+   "nl": "Open mijn bericht als e-mail",
+   "fr": "Ouvrir mon message dans un e-mail",
+   "es": "Abrir mi mensaje como correo"
   },
   "close.title": {
    "en": "Come by *soon*",
@@ -368,10 +515,10 @@
    "es": "Carta: hamburguesas, mejillones y cervezas | Broc'n Broll"
   },
   "seo.menuText": {
-   "en": "The full menu of Broc'n Broll in Antwerp with prices and allergens: burgers on homemade buns, Belgian mussels, stew, ribs, cocktails and Belgian beers.",
-   "nl": "De volledige menukaart van Broc'n Broll in Antwerpen met prijzen en allergenen: burgers, mosselen, stoofvlees, ribbetjes, cocktails en Belgische bieren.",
-   "fr": "Toute la carte de Broc'n Broll à Anvers, avec prix et allergènes : burgers au pain maison, moules, carbonnade, ribs, cocktails et bières belges.",
-   "es": "Toda la carta de Broc'n Broll en Amberes, con precios y alérgenos: hamburguesas con pan casero, mejillones, estofado, costillas, cócteles y cervezas."
+   "en": "The full menu of Broc'n Broll in Antwerp with prices and allergens: burgers on homemade buns, Belgian mussels, stew, cocktails, wines and Belgian beers.",
+   "nl": "De volledige menukaart van Broc'n Broll in Antwerpen met prijzen en allergenen: burgers, mosselen, stoofvlees, cocktails, wijnen en Belgische bieren.",
+   "fr": "Toute la carte de Broc'n Broll à Anvers, avec prix et allergènes : burgers au pain maison, moules, carbonnade, cocktails, vins et bières belges.",
+   "es": "Toda la carta de Broc'n Broll en Amberes, con precios y alérgenos: hamburguesas con pan casero, mejillones, estofado, cócteles, vinos y cervezas."
   },
   "a11y.skip": {
    "en": "Skip to the content",
@@ -575,6 +722,54 @@
    "noteEs": "Nuestros helados son caseros."
   },
   {
+   "en": "Sparkling & Champagne",
+   "nl": "Bubbels & Champagne",
+   "fr": "Bulles & Champagne",
+   "es": "Espumosos y champán",
+   "side": "wine",
+   "icon": "",
+   "noteEn": "",
+   "noteNl": "",
+   "noteFr": "",
+   "noteEs": ""
+  },
+  {
+   "en": "White wine",
+   "nl": "Witte wijn",
+   "fr": "Vins blancs",
+   "es": "Vinos blancos",
+   "side": "wine",
+   "icon": "",
+   "noteEn": "",
+   "noteNl": "",
+   "noteFr": "",
+   "noteEs": ""
+  },
+  {
+   "en": "Rosé wine",
+   "nl": "Roséwijn",
+   "fr": "Vins rosés",
+   "es": "Vinos rosados",
+   "side": "wine",
+   "icon": "",
+   "noteEn": "",
+   "noteNl": "",
+   "noteFr": "",
+   "noteEs": ""
+  },
+  {
+   "en": "Red wine",
+   "nl": "Rode wijn",
+   "fr": "Vins rouges",
+   "es": "Vinos tintos",
+   "side": "wine",
+   "icon": "",
+   "noteEn": "",
+   "noteNl": "",
+   "noteFr": "",
+   "noteEs": ""
+  },
+  {
    "en": "Cocktails",
    "nl": "Cocktails",
    "fr": "Cocktails",
@@ -633,18 +828,6 @@
    "noteNl": "Cidernation A Cider, 100% Belgisch. Aanrader!",
    "noteFr": "Cidernation A Cider, 100 % belge. À goûter !",
    "noteEs": "Cidernation A Cider, 100 % belga. ¡Recomendada!"
-  },
-  {
-   "en": "Wine",
-   "nl": "Wijn",
-   "fr": "Vins",
-   "es": "Vinos",
-   "side": "drinks",
-   "icon": "wine",
-   "noteEn": "",
-   "noteNl": "",
-   "noteFr": "",
-   "noteEs": ""
   },
   {
    "en": "Digestif",
@@ -1462,6 +1645,201 @@
    "home": ""
   },
   {
+   "section": "Sparkling & Champagne",
+   "en": "Cava",
+   "nl": "",
+   "fr": "",
+   "es": "",
+   "textEn": "",
+   "textNl": "",
+   "textFr": "",
+   "textEs": "",
+   "price": "glass 8.00 / bottle 40.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Sparkling & Champagne",
+   "en": "Prosecco",
+   "nl": "",
+   "fr": "",
+   "es": "",
+   "textEn": "",
+   "textNl": "",
+   "textFr": "",
+   "textEs": "",
+   "price": "glass 6.00 / bottle 30.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Sparkling & Champagne",
+   "en": "Sparkling Chardonnay 0.0%",
+   "nl": "Bruisende Chardonnay 0.0%",
+   "fr": "Chardonnay pétillant 0.0%",
+   "es": "Chardonnay espumoso 0.0%",
+   "textEn": "",
+   "textNl": "",
+   "textFr": "",
+   "textEs": "",
+   "price": "glass 6.00 / bottle 30.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Sparkling & Champagne",
+   "en": "Ruinart Blanc de Blancs Champagne",
+   "nl": "",
+   "fr": "",
+   "es": "",
+   "textEn": "75cl",
+   "textNl": "",
+   "textFr": "",
+   "textEs": "",
+   "price": "bottle 120.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "White wine",
+   "en": "Chardonnay",
+   "nl": "",
+   "fr": "",
+   "es": "",
+   "textEn": "",
+   "textNl": "",
+   "textFr": "",
+   "textEs": "",
+   "price": "glass 5.00 / bottle 25.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "White wine",
+   "en": "Chenin Blanc",
+   "nl": "",
+   "fr": "",
+   "es": "",
+   "textEn": "",
+   "textNl": "",
+   "textFr": "",
+   "textEs": "",
+   "price": "glass 5.00 / bottle 25.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "White wine",
+   "en": "Gewürztraminer (sweet)",
+   "nl": "Gewürztraminer (zoet)",
+   "fr": "Gewürztraminer (doux)",
+   "es": "Gewürztraminer (dulce)",
+   "textEn": "",
+   "textNl": "",
+   "textFr": "",
+   "textEs": "",
+   "price": "glass 5.00 / bottle 25.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "White wine",
+   "en": "La Croix Grimault – Pouilly-Fumé",
+   "nl": "",
+   "fr": "",
+   "es": "",
+   "textEn": "75cl",
+   "textNl": "",
+   "textFr": "",
+   "textEs": "",
+   "price": "bottle 48.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "White wine",
+   "en": "Au Dessus de la Loi – Alsace Riesling",
+   "nl": "",
+   "fr": "",
+   "es": "",
+   "textEn": "75cl",
+   "textNl": "",
+   "textFr": "",
+   "textEs": "",
+   "price": "bottle 42.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Rosé wine",
+   "en": "Pinot Grigio Rosé",
+   "nl": "",
+   "fr": "",
+   "es": "",
+   "textEn": "",
+   "textNl": "",
+   "textFr": "",
+   "textEs": "",
+   "price": "glass 5.00 / bottle 25.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Red wine",
+   "en": "Merlot",
+   "nl": "",
+   "fr": "",
+   "es": "",
+   "textEn": "",
+   "textNl": "",
+   "textFr": "",
+   "textEs": "",
+   "price": "glass 5.00 / bottle 25.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Red wine",
+   "en": "Guerriero Nero",
+   "nl": "",
+   "fr": "",
+   "es": "",
+   "textEn": "75cl",
+   "textNl": "",
+   "textFr": "",
+   "textEs": "",
+   "price": "bottle 45.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
+   "section": "Red wine",
+   "en": "Château Les Donats – Asteriks Rouge",
+   "nl": "",
+   "fr": "",
+   "es": "",
+   "textEn": "75cl",
+   "textNl": "",
+   "textFr": "",
+   "textEs": "",
+   "price": "bottle 44.00",
+   "allergens": "",
+   "picture": "",
+   "home": ""
+  },
+  {
    "section": "Cocktails",
    "en": "Aperol Spritz",
    "nl": "",
@@ -2177,156 +2555,6 @@
    "textFr": "",
    "textEs": "",
    "price": "7.00",
-   "allergens": "",
-   "picture": "",
-   "home": ""
-  },
-  {
-   "section": "Wine",
-   "en": "Cava",
-   "nl": "",
-   "fr": "",
-   "es": "",
-   "textEn": "",
-   "textNl": "",
-   "textFr": "",
-   "textEs": "",
-   "price": "8.00",
-   "allergens": "",
-   "picture": "",
-   "home": ""
-  },
-  {
-   "section": "Wine",
-   "en": "Prosecco",
-   "nl": "",
-   "fr": "",
-   "es": "",
-   "textEn": "",
-   "textNl": "",
-   "textFr": "",
-   "textEs": "",
-   "price": "6.00",
-   "allergens": "",
-   "picture": "",
-   "home": ""
-  },
-  {
-   "section": "Wine",
-   "en": "White: Chardonnay",
-   "nl": "Wit: Chardonnay",
-   "fr": "Blanc : Chardonnay",
-   "es": "Blanco: Chardonnay",
-   "textEn": "",
-   "textNl": "",
-   "textFr": "",
-   "textEs": "",
-   "price": "5.00",
-   "allergens": "",
-   "picture": "",
-   "home": ""
-  },
-  {
-   "section": "Wine",
-   "en": "White: Chenin Blanc",
-   "nl": "Wit: Chenin Blanc",
-   "fr": "Blanc : Chenin Blanc",
-   "es": "Blanco: Chenin Blanc",
-   "textEn": "",
-   "textNl": "",
-   "textFr": "",
-   "textEs": "",
-   "price": "5.00",
-   "allergens": "",
-   "picture": "",
-   "home": ""
-  },
-  {
-   "section": "Wine",
-   "en": "Rosé: Pinot Grigio",
-   "nl": "",
-   "fr": "Rosé : Pinot Grigio",
-   "es": "Rosado: Pinot Grigio",
-   "textEn": "",
-   "textNl": "",
-   "textFr": "",
-   "textEs": "",
-   "price": "5.00",
-   "allergens": "",
-   "picture": "",
-   "home": ""
-  },
-  {
-   "section": "Wine",
-   "en": "Red: Merlot",
-   "nl": "Rood: Merlot",
-   "fr": "Rouge : Merlot",
-   "es": "Tinto: Merlot",
-   "textEn": "",
-   "textNl": "",
-   "textFr": "",
-   "textEs": "",
-   "price": "5.00",
-   "allergens": "",
-   "picture": "",
-   "home": ""
-  },
-  {
-   "section": "Wine",
-   "en": "Sweet wine: Gewürztraminer",
-   "nl": "Zoete wijn: Gewürztraminer",
-   "fr": "Vin doux : Gewürztraminer",
-   "es": "Vino dulce: Gewürztraminer",
-   "textEn": "",
-   "textNl": "",
-   "textFr": "",
-   "textEs": "",
-   "price": "5.00",
-   "allergens": "",
-   "picture": "",
-   "home": ""
-  },
-  {
-   "section": "Wine",
-   "en": "Sparkling 0.0%: Chardonnay",
-   "nl": "Bruisend 0.0%: Chardonnay",
-   "fr": "Pétillant 0.0% : Chardonnay",
-   "es": "Espumoso 0.0%: Chardonnay",
-   "textEn": "",
-   "textNl": "",
-   "textFr": "",
-   "textEs": "",
-   "price": "5.00",
-   "allergens": "",
-   "picture": "",
-   "home": ""
-  },
-  {
-   "section": "Wine",
-   "en": "House wine, bottle 75cl",
-   "nl": "Huiswijn, fles 75cl",
-   "fr": "Vin maison, bouteille 75cl",
-   "es": "Vino de la casa, botella 75cl",
-   "textEn": "",
-   "textNl": "",
-   "textFr": "",
-   "textEs": "",
-   "price": "25.00",
-   "allergens": "",
-   "picture": "",
-   "home": ""
-  },
-  {
-   "section": "Wine",
-   "en": "Ruinart Blanc de Blancs Champagne, bottle",
-   "nl": "Ruinart Blanc de Blancs Champagne, fles",
-   "fr": "Champagne Ruinart Blanc de Blancs, bouteille",
-   "es": "Champán Ruinart Blanc de Blancs, botella",
-   "textEn": "",
-   "textNl": "",
-   "textFr": "",
-   "textEs": "",
-   "price": "120.00",
    "allergens": "",
    "picture": "",
    "home": ""
@@ -3203,6 +3431,68 @@
    "altNl": "Een gele fluwelen sofa en een gesneden salontafel onder schilderijen in gouden lijsten",
    "altFr": "Un canapé en velours jaune et une table basse sculptée sous des tableaux aux cadres dorés",
    "altEs": "Un sofá de terciopelo amarillo y una mesa baja tallada bajo cuadros con marcos dorados"
+  }
+ ],
+ "faq": [
+  {
+   "en": "Where is Broc'n Broll and how do I find the entrance?",
+   "nl": "Waar is Broc'n Broll en hoe vind ik de ingang?",
+   "fr": "Où se trouve Broc'n Broll et comment trouver l'entrée ?",
+   "es": "¿Dónde está Broc'n Broll y cómo encuentro la entrada?",
+   "textEn": "We're at Blauwmoezelstraat 7 in the heart of Antwerp, a 2-minute walk from Groenplaats and Grote Markt. Our entrance is shared with Hotel Mezonvin: walk through the hotel door and follow the short corridor (about 10 metres) straight to the restaurant.",
+   "textNl": "Je vindt ons in de Blauwmoezelstraat 7, in het hart van Antwerpen, op 2 minuten wandelen van de Groenplaats en de Grote Markt. We delen onze ingang met Hotel Mezonvin: ga door de deur van het hotel en volg de korte gang (ongeveer 10 meter) rechtdoor naar het restaurant.",
+   "textFr": "Nous sommes au Blauwmoezelstraat 7, au cœur d'Anvers, à 2 minutes à pied de la Groenplaats et de la Grote Markt. Nous partageons notre entrée avec l'Hotel Mezonvin : passez la porte de l'hôtel et suivez le petit couloir (environ 10 mètres) tout droit jusqu'au restaurant.",
+   "textEs": "Estamos en Blauwmoezelstraat 7, en el corazón de Amberes, a 2 minutos a pie de Groenplaats y de la Grote Markt. Compartimos la entrada con el Hotel Mezonvin: pasa por la puerta del hotel y sigue el pasillo corto (unos 10 metros) todo recto hasta el restaurante."
+  },
+  {
+   "en": "Do I have to be a hotel guest to eat at Broc'n Broll?",
+   "nl": "Moet ik hotelgast zijn om bij Broc'n Broll te eten?",
+   "fr": "Faut-il être client de l'hôtel pour manger chez Broc'n Broll ?",
+   "es": "¿Tengo que ser huésped del hotel para comer en Broc'n Broll?",
+   "textEn": "No. Broc'n Broll is an independent restaurant open to everyone. The hotel plaque at the door belongs to the building next to us. Walk in, and our team will welcome you.",
+   "textNl": "Nee. Broc'n Broll is een zelfstandig restaurant dat voor iedereen open is. Het bordje van het hotel aan de deur hoort bij het gebouw naast ons. Loop gerust binnen, ons team heet je welkom.",
+   "textFr": "Non. Broc'n Broll est un restaurant indépendant, ouvert à tous. La plaque de l'hôtel à la porte est celle du bâtiment voisin. Entrez, notre équipe vous accueillera avec plaisir.",
+   "textEs": "No. Broc'n Broll es un restaurante independiente, abierto a todo el mundo. La placa del hotel que hay en la puerta es del edificio de al lado. Entra y nuestro equipo te dará la bienvenida."
+  },
+  {
+   "en": "Can I reserve a table, and do you take groups?",
+   "nl": "Kan ik een tafel reserveren, en ontvangen jullie groepen?",
+   "fr": "Puis-je réserver une table, et accueillez-vous les groupes ?",
+   "es": "¿Puedo reservar mesa? ¿Aceptáis grupos?",
+   "textEn": "Yes. You can book online via {book}, by phone at {phone} or on {whatsapp}. We seat up to 60 guests inside, including a lounge area for about 20, so we're a good place for groups, birthdays and team dinners. For 12 or more guests, please contact us in advance.",
+   "textNl": "Ja. Reserveren kan online via {book}, telefonisch op {phone} of via {whatsapp}. Binnen is er plaats voor 60 gasten, met een loungehoek voor een twintigtal. Dat maakt ons een goede plek voor groepen, verjaardagen en teametentjes. Kom je met 12 personen of meer? Neem dan vooraf contact met ons op.",
+   "textFr": "Oui. Vous pouvez réserver en ligne via {book}, par téléphone au {phone} ou sur {whatsapp}. Nous accueillons jusqu'à 60 personnes à l'intérieur, dont une vingtaine dans le salon : un bel endroit pour les groupes, les anniversaires et les dîners d'équipe. Vous êtes 12 ou plus ? Contactez-nous à l'avance.",
+   "textEs": "Sí. Puedes reservar en línea en {book}, por teléfono en el {phone} o por {whatsapp}. Dentro tenemos sitio para 60 personas, con una zona lounge para unas 20, así que somos un buen lugar para grupos, cumpleaños y cenas de equipo. Si sois 12 o más, contactad con nosotros con antelación."
+  },
+  {
+   "en": "Do you have a terrace?",
+   "nl": "Hebben jullie een terras?",
+   "fr": "Avez-vous une terrasse ?",
+   "es": "¿Tenéis terraza?",
+   "textEn": "Yes, in the warmer months we open a terrace for about 50 guests. Inside, the restaurant stays warm and cosy all year.",
+   "textNl": "Ja, in de warmere maanden openen we een terras voor ongeveer 50 gasten. Binnen blijft het restaurant het hele jaar door warm en gezellig.",
+   "textFr": "Oui, aux beaux jours, nous ouvrons une terrasse pour une cinquantaine de personnes. À l'intérieur, le restaurant reste chaleureux et confortable toute l'année.",
+   "textEs": "Sí, en los meses más cálidos abrimos una terraza para unas 50 personas. Dentro, el restaurante es cálido y acogedor todo el año."
+  },
+  {
+   "en": "Do you have a real fireplace, and is it warm and cosy inside?",
+   "nl": "Hebben jullie een echte haard, en is het binnen warm en gezellig?",
+   "fr": "Avez-vous une vraie cheminée, et fait-il bon à l'intérieur ?",
+   "es": "¿Tenéis una chimenea de verdad? ¿Se está bien dentro?",
+   "textEn": "Yes. We have a real fireplace with a live, crackling fire that warms the room and makes it the perfect place to escape the Antwerp winter. Settle into our vintage chairs: comfortable, one of a kind, and chosen piece by piece for the restaurant. Come in from the cold, pull up a chair near the fire and stay for a while.",
+   "textNl": "Ja. We hebben een echte haard met een levend, knetterend vuur dat de zaal verwarmt: de ideale plek om aan de Antwerpse winter te ontsnappen. Nestel je in onze vintage stoelen: comfortabel, uniek en stuk voor stuk gekozen voor het restaurant. Kom binnen uit de kou, schuif een stoel bij het vuur en blijf nog even.",
+   "textFr": "Oui. Nous avons une vraie cheminée, avec un feu vif qui crépite et réchauffe la salle : l'endroit parfait pour échapper à l'hiver anversois. Installez-vous dans nos fauteuils vintage : confortables, uniques et choisis un par un pour le restaurant. Laissez le froid dehors, approchez une chaise du feu et restez un moment.",
+   "textEs": "Sí. Tenemos una chimenea de verdad, con un fuego vivo que crepita y calienta la sala: el lugar perfecto para escapar del invierno de Amberes. Acomódate en nuestras sillas vintage: cómodas, únicas y elegidas una a una para el restaurante. Deja el frío fuera, acerca una silla al fuego y quédate un rato."
+  },
+  {
+   "en": "Do I need to reserve a table?",
+   "nl": "Moet ik een tafel reserveren?",
+   "fr": "Dois-je réserver une table ?",
+   "es": "¿Hace falta reservar mesa?",
+   "textEn": "No, a reservation isn't required, and walk-ins are always welcome. We do recommend booking, though. Knowing how many guests to expect lets us schedule the right number of staff, so you get the best service, food and atmosphere. You can reserve online via {book}, by phone at {phone} or on {whatsapp}.",
+   "textNl": "Nee, reserveren hoeft niet: je bent altijd welkom, ook zonder reservatie. We raden het wel aan. Als we weten hoeveel gasten er komen, kunnen we genoeg personeel inplannen en krijg je de beste service, het beste eten en de beste sfeer. Reserveren kan online via {book}, telefonisch op {phone} of via {whatsapp}.",
+   "textFr": "Non, la réservation n'est pas obligatoire : vous êtes toujours les bienvenus, même sans réserver. Nous la recommandons tout de même. Savoir combien de personnes nous attendons nous permet de prévoir assez de personnel et de vous offrir le meilleur service, la meilleure cuisine et la meilleure ambiance. Réservez en ligne via {book}, par téléphone au {phone} ou sur {whatsapp}.",
+   "textEs": "No, no es obligatorio reservar: siempre puedes venir sin reserva. Aun así, lo recomendamos. Saber cuántas personas esperamos nos permite organizar bien al equipo, para que tengas el mejor servicio, la mejor comida y el mejor ambiente. Puedes reservar en línea en {book}, por teléfono en el {phone} o por {whatsapp}."
   }
  ]
 }
