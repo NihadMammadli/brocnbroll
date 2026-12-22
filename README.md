@@ -159,12 +159,23 @@ Updating Traefik: change its version, copy `deploy/server/` to `/opt/proxy/` and
 - [ ] **The contact form is not connected.** It checks what is typed, then says that nothing
       was sent and offers the message as an email. Decide who receives the messages, connect
       it in `components/ContactForm.tsx`, and change the text `form.off`.
-- [ ] **A privacy note**, once the form works or the tags above come back.
+- [ ] **A privacy note.** Lightspeed's booking bar (below) loads Google reCAPTCHA, which sets
+      a Google cookie on every visit, also for people who do not book.
 - [ ] Settle the content notes below, the opening hours first: Google reads them too.
 - [x] Server, deploy workflow, key (20 December 2026).
 - [x] The domain (21 December 2026).
 - [ ] **Now:** send `https://brocnbroll.be/sitemap.xml` to Google Search Console.
 - [ ] Later, if wanted: RustFS or R2 for the pictures. The site can open without it.
+
+### Booking
+
+Every "Book a table" opens Lightspeed's own booking window on the site, from their script
+(`components/Booking.tsx`, asked for by the restaurant on 22 December 2026). It also puts a
+bar in the bottom right corner of every page. It loads 2.5 seconds after the page, so the
+doors open first; until then, or if it never comes, the buttons open the booking page in
+a new tab. Two of its faults are worked around there: on a phone it would stay narrow when
+our buttons open it, and when it closes it leaves `overflow: auto` on `<body>`, which stops
+the house wall and the beer from standing still. Check both after Lightspeed changes it.
 
 ### What search engines get
 
@@ -196,9 +207,10 @@ workbook. Never add review scores from Google or Booking.com to the structured d
 - **The place on the map** (`address.geo`) comes from OpenStreetMap.
 - **The clock's weight** was cut off in the photograph. `scripts/masters/weight.mjs`
   completes it by mirroring its own upper half.
-- **Phone.** The French and the Spanish pages show the English number. Who answers those?
-  The questions show +32 470 68 88 41 in every language, as the client wrote it, while the
-  English page shows +32 470 94 46 67 elsewhere. Is that right?
+- **Phone.** +32 470 94 46 67 is the restaurant's number (22 December): at the bottom of every
+  page and for Google. At the top and under Visit, the Dutch page still shows
+  +32 470 68 88 41, which the questions give for phone and WhatsApp. Should the Dutch top
+  show the restaurant's number too?
 - **Questions** (21 December) are the client's own text, translated by us. Two of them do
   not quite agree: the entrance is shared with Hotel Mezonvin, and the hotel plaque at the
   door belongs to the building next door. The note about groups now says 12 or more

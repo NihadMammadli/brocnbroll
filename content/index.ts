@@ -134,6 +134,9 @@ export function contact(lang: Lang) {
   return {
     phone: t('contact.phone'),
     tel: `tel:${t('contact.phone').replace(/\s/g, '')}`,
+    restaurant: { number: t('contact.restaurant'), tel: `tel:${t('contact.restaurant').replace(/\s/g, '')}` },
+    /** Lightspeed's number for the restaurant, read from the booking link */
+    merchant: t('contact.bookingUrl').match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/)?.[0] ?? '',
     whatsapp: { number: t('contact.whatsapp'), tel: `tel:${t('contact.whatsapp').replace(/\s/g, '')}`, url: `https://wa.me/${t('contact.whatsapp').replace(/\D/g, '')}` },
     email: t('contact.email'),
     book: t('contact.bookingUrl'),
