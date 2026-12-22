@@ -38,7 +38,6 @@ export function Leaves({ priority }: { priority?: boolean }) {
             </div>
             <span className="leaf__shade" />
           </div>
-          <span className="leaf__edge" />
         </div>
       ))}
     </div>
