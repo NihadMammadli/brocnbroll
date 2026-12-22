@@ -135,18 +135,23 @@ main:focus, [tabindex='-1']:focus { outline: none; }
 /* --name: how far down the name stands. --wide: how wide it is */
 .doors, .close { --name: 0.45; --wide: min(64vw, 1060px); }
 .leaves { position: absolute; inset: 0; transform-style: preserve-3d; }
-.leaf { position: absolute; top: 0; bottom: 0; width: 50.05%; transform-style: preserve-3d; }
+/* The leaves reach --over above and below the screen. A door swinging away shows its top
+   edge lower and lower; on a leaf only as tall as the screen that edge came into view at
+   once, with the ceiling over it, and the doors looked like panels standing in the room.
+   Everything painted on them is moved down by --over, so it stands where it always did. */
+.leaves { --over: calc(var(--short) * 0.5); }
+.leaf { position: absolute; top: calc(var(--over) * -1); bottom: calc(var(--over) * -1); width: 50.05%; transform-style: preserve-3d; }
 .leaf--l { left: 0; transform-origin: 0 50%; transform: rotateY(calc(var(--open) * 1deg)); }
 .leaf--r { right: 0; transform-origin: 100% 50%; transform: rotateY(calc(var(--open) * -1deg)); }
 .leaf__face { position: absolute; inset: 0; overflow: hidden; background: var(--door) var(--boards, none) 0 0/119px auto; }
-.leaf__edge { position: absolute; top: 0; bottom: 0; width: 34px; background: linear-gradient(90deg, #7c2432, #3a0c16); }
-.leaf--l .leaf__edge { right: 0; transform-origin: 100% 50%; transform: rotateY(90deg); }
-.leaf--r .leaf__edge { left: 0; transform-origin: 0 50%; transform: rotateY(-90deg); }
+/* No edge for the thickness of the wood: a door that opens away from you does not show
+   it, and one that stood out towards the visitor was cut off at the top as the scene
+   came close (22 December 2026). The shade gives the depth. */
 .leaf__shade { position: absolute; inset: 0; opacity: 0; background: linear-gradient(90deg, rgb(20 3 7 / 0.35), rgb(255 190 110 / 0.2)); }
 .leaf--r .leaf__shade { transform: scaleX(-1); }
-.leaf__roses { position: absolute; max-width: none; width: auto; height: calc(var(--short) * 1.46); top: calc(var(--short) * -0.09); left: -0.5vw; }
-.leaf--r .leaf__roses { left: auto; right: -0.5vw; top: calc(var(--short) * -0.43); transform: scaleX(-1); }
-.leaf__word { position: absolute; top: calc(var(--short) * var(--name)); width: var(--wide); translate: -50% -50%; color: var(--peach); filter: drop-shadow(0 2px 2px rgb(30 4 10 / 0.5)); }
+.leaf__roses { position: absolute; max-width: none; width: auto; height: calc(var(--short) * 1.46); top: calc(var(--over) + var(--short) * -0.09); left: -0.5vw; }
+.leaf--r .leaf__roses { left: auto; right: -0.5vw; top: calc(var(--over) + var(--short) * -0.43); transform: scaleX(-1); }
+.leaf__word { position: absolute; top: calc(var(--over) + var(--short) * var(--name)); width: var(--wide); translate: -50% -50%; color: var(--peach); filter: drop-shadow(0 2px 2px rgb(30 4 10 / 0.5)); }
 .leaf--l .leaf__word { left: 100%; }
 .leaf--r .leaf__word { left: 0; }
 .leaf__word svg { width: 100%; overflow: visible; }
@@ -549,8 +554,8 @@ main:focus, [tabindex='-1']:focus { outline: none; }
   .lintel__home svg:first-child { height: 44px; }
   .lintel__tel { padding: 10px; }
   .doors, .close { --name: 0.645; --wide: 88vw; }
-  .leaf__roses { height: calc(var(--short) * 0.84); top: calc(var(--short) * -0.2); left: -6vw; } /* the last petal ends above the name */
-  .leaf--r .leaf__roses { right: -6vw; top: calc(var(--short) * -0.25); }
+  .leaf__roses { height: calc(var(--short) * 0.84); top: calc(var(--over) + var(--short) * -0.2); left: -6vw; } /* the last petal ends above the name */
+  .leaf--r .leaf__roses { right: -6vw; top: calc(var(--over) + var(--short) * -0.25); }
   .doors__pic::after { background: linear-gradient(rgb(42 9 11 / 0.06), rgb(42 9 11 / 0.3) 26%, rgb(42 9 11 / 0.78) 52%, rgb(42 9 11 / 0.95) 86%); }
   .doors__foot { grid-template-columns: 1fr auto; padding-block: 8px 12px; }
   .doors__foot .status { font-size: 1rem; line-height: 1.4; }
@@ -596,8 +601,8 @@ main:focus, [tabindex='-1']:focus { outline: none; }
   .wines h4::after { display: none; }
   .wines__price:empty { display: none; }
   .wines__what { position: static; clip-path: none; font-weight: 400; }
-  .close .leaf__roses { height: calc(var(--short) * 0.68); top: calc(var(--short) * -0.09); }
-  .close .leaf--r .leaf__roses { top: calc(var(--short) * -0.17); }
+  .close .leaf__roses { height: calc(var(--short) * 0.68); top: calc(var(--over) + var(--short) * -0.09); }
+  .close .leaf--r .leaf__roses { top: calc(var(--over) + var(--short) * -0.17); }
   .close__words { place-content: start center; padding-top: calc(var(--short) * 0.6); gap: 14px; }
 }
 @media (max-width: 350px) {

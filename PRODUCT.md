@@ -65,8 +65,8 @@ French at `/fr/`, Spanish at `/es/`. The old site had English at `/` and Dutch a
 
 **Confirmed facts**
 
-- Phone: `+32 470 94 46 67` on the English site, `+32 470 68 88 41` on the Dutch
-  site. Different people answer, so the two numbers stay different.
+- Phone: `+32 470 94 46 67`, the restaurant's number, everywhere and in every language,
+  WhatsApp included (22 December 2026). The old Dutch site had `+32 470 68 88 41`.
 - Email `brocnbrollbe@gmail.com`. Instagram and TikTok `@brocnbroll`.
 - Booking: Lightspeed restaurant `3b1a8bab-43d0-4874-be60-0a5669f03938`.
 - The menu, prices and allergens come from the two PDFs dated 1 and 3 December
