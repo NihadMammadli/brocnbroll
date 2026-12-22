@@ -207,10 +207,9 @@ workbook. Never add review scores from Google or Booking.com to the structured d
 - **The place on the map** (`address.geo`) comes from OpenStreetMap.
 - **The clock's weight** was cut off in the photograph. `scripts/masters/weight.mjs`
   completes it by mirroring its own upper half.
-- **Phone.** +32 470 94 46 67 is the restaurant's number (22 December): at the bottom of every
-  page and for Google. At the top and under Visit, the Dutch page still shows
-  +32 470 68 88 41, which the questions give for phone and WhatsApp. Should the Dutch top
-  show the restaurant's number too?
+- **Phone.** +32 470 94 46 67 everywhere, in every language, also for WhatsApp (22 December).
+  Is that number on WhatsApp? Until 22 December the Dutch page and the questions had
+  +32 470 68 88 41.
 - **Questions** (21 December) are the client's own text, translated by us. Two of them do
   not quite agree: the entrance is shared with Hotel Mezonvin, and the hotel plaque at the
   door belongs to the building next door. The note about groups now says 12 or more
