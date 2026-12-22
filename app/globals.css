@@ -419,6 +419,13 @@ main:focus, [tabindex='-1']:focus { outline: none; }
 .form__end [role='status'] p + p { display: flex; flex-wrap: wrap; gap: 2px 24px; margin-top: 6px; font-weight: 700; }
 .form__end [role='status'] a { padding-block: 4px; }
 
+/* ------------------------------------------------------- Lightspeed's bar */
+/* Their booking bar stands in the bottom right corner, 57 px high and 15 px from the edges.
+   What is ours keeps clear of it, and it steps aside for the allergen panel. */
+:root:has(#ls-reservation-widget) .doors__foot { padding-bottom: 90px; }
+:root:has(#ls-reservation-widget) .foot { padding-bottom: 110px; }
+:root:has(.filter[data-open]) #ls-reservation-widget { visibility: hidden; }
+
 /* ------------------------------------------------------------- doors close */
 .close { position: relative; height: var(--tall); min-height: 560px; overflow: hidden; background: var(--oxblood-deep); }
 .close__room img, .close__dusk { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

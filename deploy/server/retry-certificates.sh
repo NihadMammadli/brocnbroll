@@ -13,14 +13,17 @@ STAMP=/run/retry-certificates
 here=$(ip -4 route get 1.1.1.1 | grep -oP 'src \K\S+')
 have=$(jq -r '.letsencrypt.Certificates[]?.domain | .main, .sans[]?' "$PROXY/acme/acme.json" 2>/dev/null)
 
-# Asks the domain's own name servers. Others may remember the old address for hours.
+# Asks every name server of the domain itself, and all must agree: Let's Encrypt may ask
+# any of them, and the second one often follows half an hour behind the first. Public
+# resolvers may remember the old address for hours.
 points_here() {
-  local zone=$1 ns=
-  while [[ -z $ns && $zone == *.* ]]; do
-    ns=$(dig +noall +answer NS "$zone" | awk -v z="$zone." '$4 == "NS" && $1 == z { print $5; exit }')
+  local zone=$1 all='' ns
+  while [[ -z $all && $zone == *.* ]]; do
+    all=$(dig +noall +answer NS "$zone" | awk -v z="$zone." '$4 == "NS" && $1 == z { print $5 }')
     zone=${zone#*.}
   done
-  [[ -n $ns ]] && dig +short A "$1" "@$ns" | grep -qxF "$here"
+  [[ -n $all ]] || return 1
+  for ns in $all; do dig +short +time=4 +tries=2 A "$1" "@$ns" | grep -qxF "$here" || return 1; done
 }
 
 waiting=()

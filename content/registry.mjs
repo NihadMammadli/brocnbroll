@@ -37,10 +37,11 @@ export const TEXT = [
   { path: 'brand.line', label: 'Line under the logo', help: 'As on your printed menu.' },
 
   { group: 'How people reach you' },
-  { path: 'contact.phone', label: 'Phone number', help: 'Each language can show its own number.' },
+  { path: 'contact.phone', label: 'Phone number', help: 'At the top of the page and under Visit. Each language can show its own number.' },
+  { since: 2, path: 'contact.restaurant', label: 'Phone number of the restaurant', same: true, help: 'At the bottom of every page, and for Google.' },
   { since: 2, path: 'contact.whatsapp', label: 'WhatsApp number', same: true, help: 'Used in the questions and answers, also for calls.' },
   { path: 'contact.email', label: 'Email address', same: true },
-  { path: 'contact.bookingUrl', label: 'Online booking link', same: true, help: 'Every "Book a table" button opens this page.' },
+  { path: 'contact.bookingUrl', label: 'Online booking link', same: true, help: 'Every "Book a table" button opens this booking, in a window on the site itself.' },
   { path: 'contact.instagram', label: 'Instagram username', same: true, help: 'Without the @.' },
   { path: 'contact.tiktok', label: 'TikTok username', same: true, required: false, help: 'Without the @.' },
   { path: 'address.street', label: 'Street and number', same: true },

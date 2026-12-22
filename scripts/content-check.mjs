@@ -52,6 +52,7 @@ for (const p of ['contact.bookingUrl', 'address.mapsUrl']) if (!/^https:\/\/\S+$
 if (!/^-?\d+\.\d{4,}, ?-?\d+\.\d{4,}$/.test(data.text?.['address.geo']?.all ?? '')) err('Text › Place on the map', 'must be two numbers such as 51.2207165, 4.4009742.');
 for (const { code: l } of LANGUAGES) if (!/^\+\d[\d\s]{8,}$/.test(data.text?.['contact.phone']?.[l] ?? '')) err('Text › Phone number', `"${data.text?.['contact.phone']?.[l]}" must start with + and the country code, such as +32 470 00 00 00.`);
 
+for (const [p, name] of [['contact.restaurant', 'Phone number of the restaurant']]) if (!/^\+\d[\d\s]{8,}$/.test(data.text?.[p]?.all ?? '')) err(`Text › ${name}`, 'must start with + and the country code, such as +32 470 00 00 00.');
 if (!/^\+\d[\d\s]{8,}$/.test(data.text?.['contact.whatsapp']?.all ?? '')) err('Text › WhatsApp number', 'must start with + and the country code, such as +32 470 00 00 00.');
 
 /* ------------------------------------------------------------------ lists */

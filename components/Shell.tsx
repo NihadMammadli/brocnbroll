@@ -4,6 +4,7 @@ import { Courier_Prime, Pinyon_Script, Voltaire } from 'next/font/google';
 import { contact, language, LANGS, LOCALE, ROOT, words, type Lang } from '@/content';
 import { NOINDEX, SITE_URL, asset, media } from '@/lib/paths';
 import { ArtDefs } from './ArtDefs';
+import { Booking } from './Booking';
 import { Foot } from './Foot';
 import { Header } from './Header';
 
@@ -65,6 +66,7 @@ export function Shell({ lang, page, children }: { lang: Lang; page: 'home' | 'me
           {children}
         </main>
         <Foot lang={lang} />
+        <Booking merchant={c.merchant} url={c.book} />
       </body>
     </html>
   );

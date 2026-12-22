@@ -62,7 +62,7 @@ function restaurant(lang: Lang) {
     url: absolute('/'),
     logo: absolute('/icon-512.png'),
     image: [CARD.home, ...['room-wide', 'mussels-natural', 'stew-pour', 'terrace'].map(file)].filter(Boolean),
-    telephone: c.phone,
+    telephone: c.restaurant.number,
     email: c.email,
     servesCuisine: ['Belgian', 'Burgers', 'Seafood'],
     priceRange: `€${Math.min(...mains)} - €${Math.max(...mains)}`,

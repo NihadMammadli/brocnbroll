@@ -14,7 +14,7 @@ export function Foot({ lang }: { lang: Lang }) {
         {c.town}
       </p>
       <p>
-        <a href={c.tel}>{c.phone}</a>
+        <a href={c.restaurant.tel}>{c.restaurant.number}</a>
         <br />
         <a href={`mailto:${c.email}`}>{c.email}</a>
       </p>
